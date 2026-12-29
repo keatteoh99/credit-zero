@@ -1,0 +1,2030 @@
+{
+ "data": {
+  "applicants": 20000,
+  "default_rate": 0.0964,
+  "thin_file_share": 0.3546,
+  "default_rate_thin": 0.12295544275239707,
+  "default_rate_history": 0.08180973039975209,
+  "train": 12012,
+  "valid": 4002,
+  "test": 3986
+ },
+ "extraction": {
+  "documents": 20000,
+  "auto_processed_share": 0.9287,
+  "sent_to_human_share": 0.0713,
+  "field_accuracy": {
+   "avg_monthly_inflow": 1.0,
+   "avg_monthly_outflow": 1.0,
+   "avg_balance": 1.0,
+   "monthly_rent": 0.9096586626467105,
+   "inflow_volatility": 1.0,
+   "bounced_count": 0.9608054269408851
+  },
+  "by_layout": [
+   {
+    "layout": "A",
+    "documents": 10898,
+    "sent_to_human": 0.0
+   },
+   {
+    "layout": "B",
+    "documents": 7676,
+    "sent_to_human": 0.0
+   },
+   {
+    "layout": "C",
+    "documents": 1426,
+    "sent_to_human": 1.0
+   }
+  ],
+  "red_flag": {
+   "recall": 0.9791356184798807,
+   "precision": 0.8887385864051404
+  }
+ },
+ "models": [
+  {
+   "model": "Logistic regression, form + bureau only",
+   "overall": {
+    "auc": 0.6901808271279388,
+    "ks": 0.2821270820549392,
+    "brier": 0.08674485922196797,
+    "n": 3986,
+    "default_rate": 0.10135474159558455
+   },
+   "thin_file": {
+    "auc": 0.6709644465132373,
+    "ks": 0.2777546640522983,
+    "brier": 0.10821854608448957,
+    "n": 1462,
+    "default_rate": 0.13064295485636115
+   },
+   "with_history": {
+    "auc": 0.6846862220488662,
+    "ks": 0.3085752362146338,
+    "brier": 0.07430645581744871,
+    "n": 2524,
+    "default_rate": 0.08438985736925515
+   }
+  },
+  {
+   "model": "LightGBM, form + bureau only",
+   "overall": {
+    "auc": 0.6846018458629783,
+    "ks": 0.2892722689354362,
+    "brier": 0.0869055999066449,
+    "n": 3986,
+    "default_rate": 0.10135474159558455
+   },
+   "thin_file": {
+    "auc": 0.6698151680047455,
+    "ks": 0.25310902492575005,
+    "brier": 0.10809842585001354,
+    "n": 1462,
+    "default_rate": 0.13064295485636115
+   },
+   "with_history": {
+    "auc": 0.6767033761780259,
+    "ks": 0.3170994813537216,
+    "brier": 0.07462988218508984,
+    "n": 2524,
+    "default_rate": 0.08438985736925515
+   }
+  },
+  {
+   "model": "LightGBM + bank statement data",
+   "overall": {
+    "auc": 0.7678615851534901,
+    "ks": 0.4069163197726807,
+    "brier": 0.0810913555060191,
+    "n": 3986,
+    "default_rate": 0.10135474159558455
+   },
+   "thin_file": {
+    "auc": 0.7564827134506779,
+    "ks": 0.3623234374549454,
+    "brier": 0.10058805940663713,
+    "n": 1462,
+    "default_rate": 0.13064295485636115
+   },
+   "with_history": {
+    "auc": 0.7616898564326969,
+    "ks": 0.40126319724201254,
+    "brier": 0.0697980983337911,
+    "n": 2524,
+    "default_rate": 0.08438985736925515
+   }
+  }
+ ],
+ "calibration": {
+  "raw": [
+   {
+    "predicted": 0.023152786594431117,
+    "observed": 0.022556390977443608,
+    "n": 399
+   },
+   {
+    "predicted": 0.03303355611998588,
+    "observed": 0.020050125313283207,
+    "n": 399
+   },
+   {
+    "predicted": 0.04248387529025362,
+    "observed": 0.04773869346733668,
+    "n": 398
+   },
+   {
+    "predicted": 0.05278059789181386,
+    "observed": 0.020050125313283207,
+    "n": 399
+   },
+   {
+    "predicted": 0.06376552826139861,
+    "observed": 0.06281407035175879,
+    "n": 398
+   },
+   {
+    "predicted": 0.07705210478435753,
+    "observed": 0.06265664160401002,
+    "n": 399
+   },
+   {
+    "predicted": 0.09519958654535364,
+    "observed": 0.11557788944723618,
+    "n": 398
+   },
+   {
+    "predicted": 0.12171717667619981,
+    "observed": 0.12781954887218044,
+    "n": 399
+   },
+   {
+    "predicted": 0.1655710961039889,
+    "observed": 0.17839195979899497,
+    "n": 398
+   },
+   {
+    "predicted": 0.2963185091363485,
+    "observed": 0.3558897243107769,
+    "n": 399
+   }
+  ],
+  "calibrated": [
+   {
+    "predicted": 0.007011421916178661,
+    "observed": 0.02102803738317757,
+    "n": 428
+   },
+   {
+    "predicted": 0.027963719719836147,
+    "observed": 0.02823920265780731,
+    "n": 602
+   },
+   {
+    "predicted": 0.051490514905149054,
+    "observed": 0.04411764705882353,
+    "n": 340
+   },
+   {
+    "predicted": 0.05908471898641009,
+    "observed": 0.032818532818532815,
+    "n": 518
+   },
+   {
+    "predicted": 0.06994051997581281,
+    "observed": 0.08041958041958042,
+    "n": 286
+   },
+   {
+    "predicted": 0.10252920257003555,
+    "observed": 0.08481262327416174,
+    "n": 507
+   },
+   {
+    "predicted": 0.11860940695296524,
+    "observed": 0.12842105263157894,
+    "n": 475
+   },
+   {
+    "predicted": 0.1332929051855075,
+    "observed": 0.16793893129770993,
+    "n": 262
+   },
+   {
+    "predicted": 0.15778853914447133,
+    "observed": 0.1977401129943503,
+    "n": 177
+   },
+   {
+    "predicted": 0.27606819743200395,
+    "observed": 0.35805626598465473,
+    "n": 391
+   }
+  ]
+ },
+ "importance": [
+  {
+   "feature": "bureau_late_ratio",
+   "label": "Late payments in bureau history",
+   "mean_abs_shap": 0.2828,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "dsr_actual",
+   "label": "Debt service ratio (actual inflow)",
+   "mean_abs_shap": 0.2478,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "bounced_count",
+   "label": "Bounced payments",
+   "mean_abs_shap": 0.2261,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "avg_balance",
+   "label": "Average account balance",
+   "mean_abs_shap": 0.1941,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "ext_score",
+   "label": "External credit score",
+   "mean_abs_shap": 0.1794,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "inflow_volatility",
+   "label": "Income volatility",
+   "mean_abs_shap": 0.1495,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "income_gap",
+   "label": "Declared vs actual income gap",
+   "mean_abs_shap": 0.12,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "age",
+   "label": "Age",
+   "mean_abs_shap": 0.066,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "monthly_rent",
+   "label": "Monthly rent",
+   "mean_abs_shap": 0.0517,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "dsr_declared",
+   "label": "Debt service ratio (declared income)",
+   "mean_abs_shap": 0.048,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "installment",
+   "label": "Monthly instalment",
+   "mean_abs_shap": 0.0396,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "tenure_months",
+   "label": "Loan tenure",
+   "mean_abs_shap": 0.0365,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "declared_income",
+   "label": "Declared income",
+   "mean_abs_shap": 0.0347,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "is_gig",
+   "label": "Gig worker",
+   "mean_abs_shap": 0.0243,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "loan_amount",
+   "label": "Loan amount",
+   "mean_abs_shap": 0.0222,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "avg_monthly_inflow",
+   "label": "Average monthly inflow",
+   "mean_abs_shap": 0.0115,
+   "source": "Bank statement"
+  },
+  {
+   "feature": "n_prior_loans",
+   "label": "Number of past loans",
+   "mean_abs_shap": 0.0052,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "has_bureau",
+   "label": "Has credit bureau history",
+   "mean_abs_shap": 0.0049,
+   "source": "Form + bureau"
+  },
+  {
+   "feature": "is_self_employed",
+   "label": "Self-employed",
+   "mean_abs_shap": 0.0014,
+   "source": "Form + bureau"
+  }
+ ],
+ "policy": {
+  "assumptions": {
+   "margin": 0.08,
+   "lgd": 0.6,
+   "break_even_pd": 0.11764705882352942
+  },
+  "sweep": [
+   {
+    "cutoff": 0.01,
+    "approval_rate": 0.10762669342699448,
+    "thin_file_approval_rate": 0.014363885088919288,
+    "default_rate_approved": 0.02097902097902098,
+    "profit": 600540.0,
+    "loss": 80100.0,
+    "approved": 429
+   },
+   {
+    "cutoff": 0.015,
+    "approval_rate": 0.1440040140491721,
+    "thin_file_approval_rate": 0.030095759233926128,
+    "default_rate_approved": 0.020905923344947737,
+    "profit": 757880.0,
+    "loss": 126600.0,
+    "approved": 574
+   },
+   {
+    "cutoff": 0.02,
+    "approval_rate": 0.15980933266432515,
+    "thin_file_approval_rate": 0.03625170998632011,
+    "default_rate_approved": 0.02197802197802198,
+    "profit": 832400.0,
+    "loss": 148800.0,
+    "approved": 637
+   },
+   {
+    "cutoff": 0.025,
+    "approval_rate": 0.15980933266432515,
+    "thin_file_approval_rate": 0.03625170998632011,
+    "default_rate_approved": 0.02197802197802198,
+    "profit": 832400.0,
+    "loss": 148800.0,
+    "approved": 637
+   },
+   {
+    "cutoff": 0.03,
+    "approval_rate": 0.17210235825388862,
+    "thin_file_approval_rate": 0.04445964432284542,
+    "default_rate_approved": 0.02040816326530612,
+    "profit": 893640.0,
+    "loss": 148800.0,
+    "approved": 686
+   },
+   {
+    "cutoff": 0.035,
+    "approval_rate": 0.17210235825388862,
+    "thin_file_approval_rate": 0.04445964432284542,
+    "default_rate_approved": 0.02040816326530612,
+    "profit": 893640.0,
+    "loss": 148800.0,
+    "approved": 686
+   },
+   {
+    "cutoff": 0.04,
+    "approval_rate": 0.2584044154540893,
+    "thin_file_approval_rate": 0.106703146374829,
+    "default_rate_approved": 0.02524271844660194,
+    "profit": 1302820.0,
+    "loss": 243300.0,
+    "approved": 1030
+   },
+   {
+    "cutoff": 0.045,
+    "approval_rate": 0.2584044154540893,
+    "thin_file_approval_rate": 0.106703146374829,
+    "default_rate_approved": 0.02524271844660194,
+    "profit": 1302820.0,
+    "loss": 243300.0,
+    "approved": 1030
+   },
+   {
+    "cutoff": 0.05,
+    "approval_rate": 0.2584044154540893,
+    "thin_file_approval_rate": 0.106703146374829,
+    "default_rate_approved": 0.02524271844660194,
+    "profit": 1302820.0,
+    "loss": 243300.0,
+    "approved": 1030
+   },
+   {
+    "cutoff": 0.055,
+    "approval_rate": 0.3437029603612644,
+    "thin_file_approval_rate": 0.16963064295485636,
+    "default_rate_approved": 0.029927007299270073,
+    "profit": 1637320.0,
+    "loss": 456000.0,
+    "approved": 1370
+   },
+   {
+    "cutoff": 0.06,
+    "approval_rate": 0.47390868038133466,
+    "thin_file_approval_rate": 0.2872777017783858,
+    "default_rate_approved": 0.03070407623080995,
+    "profit": 2277820.0,
+    "loss": 620100.0,
+    "approved": 1889
+   },
+   {
+    "cutoff": 0.065,
+    "approval_rate": 0.4744104365278475,
+    "thin_file_approval_rate": 0.28796169630642954,
+    "default_rate_approved": 0.03120042305658382,
+    "profit": 2277860.0,
+    "loss": 621900.0,
+    "approved": 1891
+   },
+   {
+    "cutoff": 0.07,
+    "approval_rate": 0.4744104365278475,
+    "thin_file_approval_rate": 0.28796169630642954,
+    "default_rate_approved": 0.03120042305658382,
+    "profit": 2277860.0,
+    "loss": 621900.0,
+    "approved": 1891
+   },
+   {
+    "cutoff": 0.075,
+    "approval_rate": 0.5454089312594079,
+    "thin_file_approval_rate": 0.36730506155950754,
+    "default_rate_approved": 0.037258509659613616,
+    "profit": 2460360.0,
+    "loss": 840000.0,
+    "approved": 2174
+   },
+   {
+    "cutoff": 0.08,
+    "approval_rate": 0.5454089312594079,
+    "thin_file_approval_rate": 0.36730506155950754,
+    "default_rate_approved": 0.037258509659613616,
+    "profit": 2460360.0,
+    "loss": 840000.0,
+    "approved": 2174
+   },
+   {
+    "cutoff": 0.085,
+    "approval_rate": 0.5454089312594079,
+    "thin_file_approval_rate": 0.36730506155950754,
+    "default_rate_approved": 0.037258509659613616,
+    "profit": 2460360.0,
+    "loss": 840000.0,
+    "approved": 2174
+   },
+   {
+    "cutoff": 0.09,
+    "approval_rate": 0.5454089312594079,
+    "thin_file_approval_rate": 0.36730506155950754,
+    "default_rate_approved": 0.037258509659613616,
+    "profit": 2460360.0,
+    "loss": 840000.0,
+    "approved": 2174
+   },
+   {
+    "cutoff": 0.095,
+    "approval_rate": 0.5454089312594079,
+    "thin_file_approval_rate": 0.36730506155950754,
+    "default_rate_approved": 0.037258509659613616,
+    "profit": 2460360.0,
+    "loss": 840000.0,
+    "approved": 2174
+   },
+   {
+    "cutoff": 0.1,
+    "approval_rate": 0.5617160060210737,
+    "thin_file_approval_rate": 0.3898768809849521,
+    "default_rate_approved": 0.03796337650736936,
+    "profit": 2512020.0,
+    "loss": 876300.0,
+    "approved": 2239
+   },
+   {
+    "cutoff": 0.105,
+    "approval_rate": 0.6726041144004014,
+    "thin_file_approval_rate": 0.5348837209302325,
+    "default_rate_approved": 0.04625139873181649,
+    "profit": 2672860.0,
+    "loss": 1347300.0,
+    "approved": 2681
+   },
+   {
+    "cutoff": 0.11,
+    "approval_rate": 0.6726041144004014,
+    "thin_file_approval_rate": 0.5348837209302325,
+    "default_rate_approved": 0.04625139873181649,
+    "profit": 2672860.0,
+    "loss": 1347300.0,
+    "approved": 2681
+   },
+   {
+    "cutoff": 0.115,
+    "approval_rate": 0.6726041144004014,
+    "thin_file_approval_rate": 0.5348837209302325,
+    "default_rate_approved": 0.04625139873181649,
+    "profit": 2672860.0,
+    "loss": 1347300.0,
+    "approved": 2681
+   },
+   {
+    "cutoff": 0.12,
+    "approval_rate": 0.7917711991971902,
+    "thin_file_approval_rate": 0.6963064295485636,
+    "default_rate_approved": 0.05861850443599493,
+    "profit": 2656020.0,
+    "loss": 2033100.0,
+    "approved": 3156
+   },
+   {
+    "cutoff": 0.125,
+    "approval_rate": 0.7920220772704466,
+    "thin_file_approval_rate": 0.6963064295485636,
+    "default_rate_approved": 0.058599936648717134,
+    "profit": 2656580.0,
+    "loss": 2033100.0,
+    "approved": 3157
+   },
+   {
+    "cutoff": 0.13,
+    "approval_rate": 0.7920220772704466,
+    "thin_file_approval_rate": 0.6963064295485636,
+    "default_rate_approved": 0.058599936648717134,
+    "profit": 2656580.0,
+    "loss": 2033100.0,
+    "approved": 3157
+   },
+   {
+    "cutoff": 0.135,
+    "approval_rate": 0.8575012543903663,
+    "thin_file_approval_rate": 0.7859097127222983,
+    "default_rate_approved": 0.06699824458747805,
+    "profit": 2475380.0,
+    "loss": 2567100.0,
+    "approved": 3418
+   },
+   {
+    "cutoff": 0.14,
+    "approval_rate": 0.8575012543903663,
+    "thin_file_approval_rate": 0.7859097127222983,
+    "default_rate_approved": 0.06699824458747805,
+    "profit": 2475380.0,
+    "loss": 2567100.0,
+    "approved": 3418
+   },
+   {
+    "cutoff": 0.145,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.15,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.155,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.16,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.165,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.17,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.175,
+    "approval_rate": 0.8833416959357752,
+    "thin_file_approval_rate": 0.8248974008207934,
+    "default_rate_approved": 0.0724226072138597,
+    "profit": 2226880.0,
+    "loss": 2937600.0,
+    "approved": 3521
+   },
+   {
+    "cutoff": 0.18,
+    "approval_rate": 0.9019066733567486,
+    "thin_file_approval_rate": 0.8508891928864569,
+    "default_rate_approved": 0.07343532684283727,
+    "profit": 2216360.0,
+    "loss": 3046800.0,
+    "approved": 3595
+   },
+   {
+    "cutoff": 0.185,
+    "approval_rate": 0.9041645760160562,
+    "thin_file_approval_rate": 0.8549931600547196,
+    "default_rate_approved": 0.07380688124306327,
+    "profit": 2214980.0,
+    "loss": 3059100.0,
+    "approved": 3604
+   },
+   {
+    "cutoff": 0.19,
+    "approval_rate": 0.9041645760160562,
+    "thin_file_approval_rate": 0.8549931600547196,
+    "default_rate_approved": 0.07380688124306327,
+    "profit": 2214980.0,
+    "loss": 3059100.0,
+    "approved": 3604
+   },
+   {
+    "cutoff": 0.195,
+    "approval_rate": 0.9041645760160562,
+    "thin_file_approval_rate": 0.8549931600547196,
+    "default_rate_approved": 0.07380688124306327,
+    "profit": 2214980.0,
+    "loss": 3059100.0,
+    "approved": 3604
+   },
+   {
+    "cutoff": 0.2,
+    "approval_rate": 0.9307576517812344,
+    "thin_file_approval_rate": 0.8898768809849521,
+    "default_rate_approved": 0.08059299191374664,
+    "profit": 1865800.0,
+    "loss": 3529800.0,
+    "approved": 3710
+   },
+   {
+    "cutoff": 0.205,
+    "approval_rate": 0.9317611640742599,
+    "thin_file_approval_rate": 0.8919288645690835,
+    "default_rate_approved": 0.08077544426494346,
+    "profit": 1857740.0,
+    "loss": 3543300.0,
+    "approved": 3714
+   },
+   {
+    "cutoff": 0.21,
+    "approval_rate": 0.9405418966382338,
+    "thin_file_approval_rate": 0.905608755129959,
+    "default_rate_approved": 0.08162176580421446,
+    "profit": 1786840.0,
+    "loss": 3660600.0,
+    "approved": 3749
+   },
+   {
+    "cutoff": 0.215,
+    "approval_rate": 0.9405418966382338,
+    "thin_file_approval_rate": 0.905608755129959,
+    "default_rate_approved": 0.08162176580421446,
+    "profit": 1786840.0,
+    "loss": 3660600.0,
+    "approved": 3749
+   },
+   {
+    "cutoff": 0.22,
+    "approval_rate": 0.9407927747114903,
+    "thin_file_approval_rate": 0.9062927496580028,
+    "default_rate_approved": 0.0816,
+    "profit": 1789720.0,
+    "loss": 3660600.0,
+    "approved": 3750
+   },
+   {
+    "cutoff": 0.225,
+    "approval_rate": 0.9410436527847467,
+    "thin_file_approval_rate": 0.9062927496580028,
+    "default_rate_approved": 0.0815782458011197,
+    "profit": 1790720.0,
+    "loss": 3660600.0,
+    "approved": 3751
+   },
+   {
+    "cutoff": 0.23,
+    "approval_rate": 0.941294530858003,
+    "thin_file_approval_rate": 0.9069767441860465,
+    "default_rate_approved": 0.0818230277185501,
+    "profit": 1787120.0,
+    "loss": 3664200.0,
+    "approved": 3752
+   },
+   {
+    "cutoff": 0.235,
+    "approval_rate": 0.9417962870045158,
+    "thin_file_approval_rate": 0.9076607387140903,
+    "default_rate_approved": 0.08177943526904635,
+    "profit": 1789680.0,
+    "loss": 3664200.0,
+    "approved": 3754
+   },
+   {
+    "cutoff": 0.24,
+    "approval_rate": 0.9417962870045158,
+    "thin_file_approval_rate": 0.9076607387140903,
+    "default_rate_approved": 0.08177943526904635,
+    "profit": 1789680.0,
+    "loss": 3664200.0,
+    "approved": 3754
+   },
+   {
+    "cutoff": 0.245,
+    "approval_rate": 0.9643753135975915,
+    "thin_file_approval_rate": 0.9404924760601915,
+    "default_rate_approved": 0.08688865764828303,
+    "profit": 1609140.0,
+    "loss": 3956100.0,
+    "approved": 3844
+   },
+   {
+    "cutoff": 0.25,
+    "approval_rate": 0.9643753135975915,
+    "thin_file_approval_rate": 0.9404924760601915,
+    "default_rate_approved": 0.08688865764828303,
+    "profit": 1609140.0,
+    "loss": 3956100.0,
+    "approved": 3844
+   },
+   {
+    "cutoff": 0.255,
+    "approval_rate": 0.9643753135975915,
+    "thin_file_approval_rate": 0.9404924760601915,
+    "default_rate_approved": 0.08688865764828303,
+    "profit": 1609140.0,
+    "loss": 3956100.0,
+    "approved": 3844
+   },
+   {
+    "cutoff": 0.26,
+    "approval_rate": 0.9643753135975915,
+    "thin_file_approval_rate": 0.9404924760601915,
+    "default_rate_approved": 0.08688865764828303,
+    "profit": 1609140.0,
+    "loss": 3956100.0,
+    "approved": 3844
+   },
+   {
+    "cutoff": 0.265,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.27,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.275,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.28,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.285,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.29,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.295,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.3,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.305,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.31,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.315,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.32,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.325,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.33,
+    "approval_rate": 0.979177119919719,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09121188829105815,
+    "profit": 1441540.0,
+    "loss": 4187100.0,
+    "approved": 3903
+   },
+   {
+    "cutoff": 0.335,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.34,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.345,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.35,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.355,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.36,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.365,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.37,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.375,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.38,
+    "approval_rate": 0.9799297541394882,
+    "thin_file_approval_rate": 0.9651162790697675,
+    "default_rate_approved": 0.09165386584741424,
+    "profit": 1403900.0,
+    "loss": 4226100.0,
+    "approved": 3906
+   },
+   {
+    "cutoff": 0.385,
+    "approval_rate": 0.9819367787255394,
+    "thin_file_approval_rate": 0.9678522571819426,
+    "default_rate_approved": 0.09299948901379662,
+    "profit": 1313160.0,
+    "loss": 4319400.0,
+    "approved": 3914
+   },
+   {
+    "cutoff": 0.39,
+    "approval_rate": 0.9819367787255394,
+    "thin_file_approval_rate": 0.9678522571819426,
+    "default_rate_approved": 0.09299948901379662,
+    "profit": 1313160.0,
+    "loss": 4319400.0,
+    "approved": 3914
+   },
+   {
+    "cutoff": 0.395,
+    "approval_rate": 0.9819367787255394,
+    "thin_file_approval_rate": 0.9678522571819426,
+    "default_rate_approved": 0.09299948901379662,
+    "profit": 1313160.0,
+    "loss": 4319400.0,
+    "approved": 3914
+   },
+   {
+    "cutoff": 0.4,
+    "approval_rate": 0.9819367787255394,
+    "thin_file_approval_rate": 0.9678522571819426,
+    "default_rate_approved": 0.09299948901379662,
+    "profit": 1313160.0,
+    "loss": 4319400.0,
+    "approved": 3914
+   }
+  ],
+  "best_cutoff": 0.105,
+  "rules": {
+   "approve_below": 0.073,
+   "decline_from": 0.105
+  },
+  "rule_based": {
+   "approval_rate": 0.4144505770195685,
+   "thin_file_approval_rate": 0.0,
+   "default_rate_approved": 0.07021791767554479,
+   "profit": 1056740.0
+  },
+  "decision_summary": [
+   {
+    "decision": "Approve",
+    "applications": 1882,
+    "actual_default_rate": 0.035600425079702444
+   },
+   {
+    "decision": "Decline",
+    "applications": 1305,
+    "actual_default_rate": 0.21455938697318008
+   },
+   {
+    "decision": "Refer",
+    "applications": 799,
+    "actual_default_rate": 0.07133917396745933
+   }
+  ]
+ },
+ "memo_check": {
+  "memos": 3986,
+  "with_unsupported_numbers": 0
+ },
+ "statement_features": [
+  "avg_monthly_inflow",
+  "avg_balance",
+  "monthly_rent",
+  "bounced_count",
+  "inflow_volatility",
+  "dsr_actual",
+  "income_gap"
+ ],
+ "labels": {
+  "age": "Age",
+  "is_gig": "Gig worker",
+  "is_self_employed": "Self-employed",
+  "has_bureau": "Has credit bureau history",
+  "bureau_late_ratio": "Late payments in bureau history",
+  "n_prior_loans": "Number of past loans",
+  "ext_score": "External credit score",
+  "declared_income": "Declared income",
+  "loan_amount": "Loan amount",
+  "tenure_months": "Loan tenure",
+  "installment": "Monthly instalment",
+  "dsr_declared": "Debt service ratio (declared income)",
+  "avg_monthly_inflow": "Average monthly inflow",
+  "avg_balance": "Average account balance",
+  "monthly_rent": "Monthly rent",
+  "bounced_count": "Bounced payments",
+  "inflow_volatility": "Income volatility",
+  "dsr_actual": "Debt service ratio (actual inflow)",
+  "income_gap": "Declared vs actual income gap"
+ },
+ "showcase": [
+  {
+   "facts": {
+    "applicant_id": "A00120",
+    "age": 57,
+    "employment_label": "salaried employee",
+    "loan_amount": 13500.0,
+    "tenure_months": 60,
+    "installment": 300.3,
+    "is_thin_file": true,
+    "n_prior_loans": 0,
+    "bureau_late_ratio": NaN,
+    "needs_review": false,
+    "avg_monthly_inflow": 4024.84,
+    "declared_income": 4200.0,
+    "avg_balance": 29895.302954545456,
+    "bounced_count": 1.0,
+    "red_flag": false,
+    "income_gap": 1.0435197423996978,
+    "pd": 0.00804289544235925,
+    "reasons_up": [
+     "no credit bureau history",
+     "bounced payments",
+     "loan amount"
+    ],
+    "reasons_down": [
+     "average account balance",
+     "debt service ratio (actual inflow)",
+     "income volatility"
+    ],
+    "decision": "Approve",
+    "suggested_amount": 13500.0
+   },
+   "memo": "Applicant A00120, 57 years old, salaried employee, requests RM13,500 over 60 months (instalment RM300 a month).\nCredit history: none on the credit bureau (thin-file).\nBank statement: average inflow RM4,025 a month against declared income RM4,200; average balance RM29,895; 1 bounced payment in six months.\nModel estimate: 0.8% probability of default. Main risk drivers: no credit bureau history, bounced payments, loan amount. Mitigating: average account balance, debt service ratio (actual inflow), income volatility.\nRecommendation: Approve.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "bureau_late_ratio",
+      "label": "No credit bureau history",
+      "impact": 0.209
+     },
+     {
+      "feature": "bounced_count",
+      "label": "Bounced payments",
+      "impact": 0.165
+     },
+     {
+      "feature": "loan_amount",
+      "label": "Loan amount",
+      "impact": 0.017
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": -0.56
+     },
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": -0.206
+     },
+     {
+      "feature": "inflow_volatility",
+      "label": "Income volatility",
+      "impact": -0.2
+     }
+    ],
+    "all": {
+     "age": -0.1428,
+     "is_gig": -0.0161,
+     "is_self_employed": -0.0005,
+     "has_bureau": 0.002,
+     "bureau_late_ratio": 0.2086,
+     "n_prior_loans": -0.0002,
+     "ext_score": -0.0499,
+     "declared_income": -0.029,
+     "loan_amount": 0.0165,
+     "tenure_months": -0.0315,
+     "installment": -0.025,
+     "dsr_declared": -0.0313,
+     "avg_monthly_inflow": -0.0059,
+     "avg_balance": -0.5602,
+     "monthly_rent": 0.0117,
+     "bounced_count": 0.1651,
+     "inflow_volatility": -0.1997,
+     "dsr_actual": -0.2059,
+     "income_gap": -0.1119
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "BANK STATEMENT\nACCOUNT HOLDER: APPLICANT A00120\nPERIOD: 2026-01-01 TO 2026-06-30\nDATE | DESCRIPTION | DEBIT | CREDIT | BALANCE\n2026-01-01 | TNB ELECTRICITY | 285.72 |  | 25,595.95\n2026-01-04 | GAJI / SALARY PAYROLL |  | 4,201.42 | 29,797.37\n2026-01-05 | SEWA RUMAH / RENT | 1,040.00 |  | 28,757.37\n2026-01-07 | ATM WITHDRAWAL | 194.43 |  | 28,562.94\n2026-01-09 | PETRONAS FUEL | 286.76 |  | 28,276.18\n2026-01-11 | MAXIS POSTPAID | 435.93 |  | 27,840.25\n2026-01-17 | RETURNED ITEM - INSUFFICIENT FUNDS | 10.00 |  | 27,830.25\n2026-01-23 | SHOPEE PURCHASE | 338.27 |  | 27,491.98\n2026-02-05 | SEWA RUMAH / RENT | 1,040.00 |  | 26,451.98\n2026-02-05 | 99 SPEEDMART | 176.35 |  | 26,275.63\n2026-02-06 | TNB ELECTRICITY | 251.36 |  | 26,024.27\n2026-02-09 | TNG EWALLET RELOAD | 313.39 |  | 25,710.88",
+   "truth": {
+    "avg_monthly_inflow": 4024.840167653536,
+    "avg_monthly_outflow": 2474.5750000000003,
+    "avg_balance": 29895.302954545452,
+    "monthly_rent": 1040.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.048561813569090166,
+    "layout": "A"
+   },
+   "inflates_income": false,
+   "extracted": {
+    "avg_monthly_inflow": 4024.84,
+    "avg_monthly_outflow": 2474.5750000000003,
+    "avg_balance": 29895.302954545456,
+    "monthly_rent": 1040.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.04856204883336613,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00024",
+    "age": 27,
+    "employment_label": "salaried employee",
+    "loan_amount": 31500.0,
+    "tenure_months": 24,
+    "installment": 1482.81,
+    "is_thin_file": false,
+    "n_prior_loans": 4,
+    "bureau_late_ratio": 0.05,
+    "needs_review": false,
+    "avg_monthly_inflow": 5112.593333333333,
+    "declared_income": 4900.0,
+    "avg_balance": 2103.9002040816326,
+    "bounced_count": 1.0,
+    "red_flag": false,
+    "income_gap": 0.9584177110377121,
+    "pd": 0.07003891050583658,
+    "reasons_up": [
+     "average account balance",
+     "debt service ratio (actual inflow)",
+     "bounced payments"
+    ],
+    "reasons_down": [
+     "late payments in bureau history",
+     "external credit score",
+     "income volatility"
+    ],
+    "decision": "Approve",
+    "suggested_amount": 31500.0
+   },
+   "memo": "Applicant A00024, 27 years old, salaried employee, requests RM31,500 over 24 months (instalment RM1,483 a month).\nCredit history: 4 past loans, 5.0% of payments late.\nBank statement: average inflow RM5,113 a month against declared income RM4,900; average balance RM2,104; 1 bounced payment in six months.\nModel estimate: 7.0% probability of default. Main risk drivers: average account balance, debt service ratio (actual inflow), bounced payments. Mitigating: late payments in bureau history, external credit score, income volatility.\nRecommendation: Approve.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": 0.374
+     },
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": 0.208
+     },
+     {
+      "feature": "bounced_count",
+      "label": "Bounced payments",
+      "impact": 0.127
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "bureau_late_ratio",
+      "label": "Late payments in bureau history",
+      "impact": -0.359
+     },
+     {
+      "feature": "ext_score",
+      "label": "External credit score",
+      "impact": -0.255
+     },
+     {
+      "feature": "inflow_volatility",
+      "label": "Income volatility",
+      "impact": -0.189
+     }
+    ],
+    "all": {
+     "age": 0.0586,
+     "is_gig": -0.0131,
+     "is_self_employed": -0.0007,
+     "has_bureau": -0.0019,
+     "bureau_late_ratio": -0.3588,
+     "n_prior_loans": -0.0074,
+     "ext_score": -0.255,
+     "declared_income": 0.0169,
+     "loan_amount": 0.0043,
+     "tenure_months": -0.0124,
+     "installment": 0.0267,
+     "dsr_declared": 0.0163,
+     "avg_monthly_inflow": -0.0031,
+     "avg_balance": 0.3745,
+     "monthly_rent": 0.0443,
+     "bounced_count": 0.1268,
+     "inflow_volatility": -0.1886,
+     "dsr_actual": 0.2077,
+     "income_gap": -0.0268
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "BANK STATEMENT\nACCOUNT HOLDER: APPLICANT A00024\nPERIOD: 2026-01-01 TO 2026-06-30\nDATE | DESCRIPTION | DEBIT | CREDIT | BALANCE\n2026-01-01 | ATM WITHDRAWAL | 797.53 |  | -446.72\n2026-01-01 | MAXIS POSTPAID | 375.39 |  | -822.11\n2026-01-03 | RETURNED ITEM - INSUFFICIENT FUNDS | 10.00 |  | -832.11\n2026-01-05 | SEWA RUMAH / RENT | 1,150.00 |  | -1,982.11\n2026-01-05 | 99 SPEEDMART | 212.16 |  | -2,194.27\n2026-01-08 | PETRONAS FUEL | 786.82 |  | -2,981.09\n2026-01-11 | SHOPEE PURCHASE | 296.27 |  | -3,277.36\n2026-01-13 | TNB ELECTRICITY | 735.60 |  | -4,012.96\n2026-01-19 | SALARY CREDIT |  | 5,004.26 | 991.30\n2026-02-01 | ATM WITHDRAWAL | 159.04 |  | 832.26\n2026-02-04 | SHOPEE PURCHASE | 440.96 |  | 391.30\n2026-02-05 | SEWA RUMAH / RENT | 1,150.00 |  | -758.70",
+   "truth": {
+    "avg_monthly_inflow": 5112.59210269977,
+    "avg_monthly_outflow": 3938.985,
+    "avg_balance": 2103.9002040816317,
+    "monthly_rent": 1150.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.027523631919140666,
+    "layout": "A"
+   },
+   "inflates_income": false,
+   "extracted": {
+    "avg_monthly_inflow": 5112.593333333333,
+    "avg_monthly_outflow": 3938.985,
+    "avg_balance": 2103.9002040816326,
+    "monthly_rent": 1150.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.027523499008063928,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00002",
+    "age": 38,
+    "employment_label": "self-employed",
+    "loan_amount": 37000.0,
+    "tenure_months": 36,
+    "installment": 1228.93,
+    "is_thin_file": true,
+    "n_prior_loans": 0,
+    "bureau_late_ratio": NaN,
+    "needs_review": false,
+    "avg_monthly_inflow": 6346.97,
+    "declared_income": 10100.0,
+    "avg_balance": 29131.079999999998,
+    "bounced_count": 0.0,
+    "red_flag": true,
+    "income_gap": 1.5913104993406302,
+    "pd": 0.0967741935483871,
+    "reasons_up": [
+     "declared vs actual income gap",
+     "no credit bureau history",
+     "declared income"
+    ],
+    "reasons_down": [
+     "average account balance",
+     "debt service ratio (actual inflow)",
+     "no bounced payments"
+    ],
+    "decision": "Refer",
+    "suggested_amount": 18500.0
+   },
+   "memo": "Applicant A00002, 38 years old, self-employed, requests RM37,000 over 36 months (instalment RM1,229 a month).\nCredit history: none on the credit bureau (thin-file).\nBank statement: average inflow RM6,347 a month against declared income RM10,100; average balance RM29,131; 0 bounced payments in six months.\nRed flag: declared income is 1.6 times the actual inflow.\nModel estimate: 9.7% probability of default. Main risk drivers: declared vs actual income gap, no credit bureau history, declared income. Mitigating: average account balance, debt service ratio (actual inflow), no bounced payments.\nRecommendation: Refer, with a reduced limit of RM18,500.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "income_gap",
+      "label": "Declared vs actual income gap",
+      "impact": 0.342
+     },
+     {
+      "feature": "bureau_late_ratio",
+      "label": "No credit bureau history",
+      "impact": 0.296
+     },
+     {
+      "feature": "declared_income",
+      "label": "Declared income",
+      "impact": 0.178
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": -0.703
+     },
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": -0.21
+     },
+     {
+      "feature": "bounced_count",
+      "label": "No bounced payments",
+      "impact": -0.184
+     }
+    ],
+    "all": {
+     "age": 0.0373,
+     "is_gig": -0.0224,
+     "is_self_employed": -0.0048,
+     "has_bureau": 0.0011,
+     "bureau_late_ratio": 0.296,
+     "n_prior_loans": 0.0153,
+     "ext_score": 0.1528,
+     "declared_income": 0.1782,
+     "loan_amount": 0.0118,
+     "tenure_months": -0.0253,
+     "installment": 0.0686,
+     "dsr_declared": -0.0258,
+     "avg_monthly_inflow": -0.0091,
+     "avg_balance": -0.7027,
+     "monthly_rent": -0.0078,
+     "bounced_count": -0.1841,
+     "inflow_volatility": 0.1336,
+     "dsr_actual": -0.2097,
+     "income_gap": 0.3419
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "BANK STATEMENT\nACCOUNT HOLDER: APPLICANT A00002\nPERIOD: 2026-01-01 TO 2026-06-30\nDATE | DESCRIPTION | DEBIT | CREDIT | BALANCE\n2026-01-02 | SHOPEE PURCHASE | 175.29 |  | 20,404.27\n2026-01-05 | SEWA RUMAH / RENT | 820.00 |  | 19,584.27\n2026-01-11 | CASH DEPOSIT CDM |  | 1,013.70 | 20,597.97\n2026-01-11 | MAXIS POSTPAID | 342.65 |  | 20,255.32\n2026-01-16 | PETRONAS FUEL | 400.75 |  | 19,854.57\n2026-01-17 | CASH DEPOSIT CDM |  | 792.01 | 20,646.58\n2026-01-22 | ATM WITHDRAWAL | 379.16 |  | 20,267.42\n2026-01-25 | TNB ELECTRICITY | 582.07 |  | 19,685.35\n2026-01-26 | DUITNOW QR SALES |  | 4,350.33 | 24,035.68\n2026-01-26 | 99 SPEEDMART | 593.61 |  | 23,442.07\n2026-02-01 | CASH DEPOSIT CDM |  | 1,423.59 | 24,865.66\n2026-02-04 | 99 SPEEDMART | 322.74 |  | 24,542.92",
+   "truth": {
+    "avg_monthly_inflow": 6346.972883391561,
+    "avg_monthly_outflow": 3284.8333333333335,
+    "avg_balance": 29131.079999999998,
+    "monthly_rent": 820.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.34046705211690825,
+    "layout": "A"
+   },
+   "inflates_income": true,
+   "extracted": {
+    "avg_monthly_inflow": 6346.97,
+    "avg_monthly_outflow": 3284.8333333333335,
+    "avg_balance": 29131.079999999998,
+    "monthly_rent": 820.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.3404672072075083,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00083",
+    "age": 41,
+    "employment_label": "salaried employee",
+    "loan_amount": 28500.0,
+    "tenure_months": 24,
+    "installment": 1341.59,
+    "is_thin_file": true,
+    "n_prior_loans": 0,
+    "bureau_late_ratio": NaN,
+    "needs_review": false,
+    "avg_monthly_inflow": 3892.5316666666663,
+    "declared_income": 4200.0,
+    "avg_balance": 10536.186,
+    "bounced_count": 0.0,
+    "red_flag": false,
+    "income_gap": 1.0789892953129476,
+    "pd": 0.10337552742616032,
+    "reasons_up": [
+     "debt service ratio (actual inflow)",
+     "no credit bureau history",
+     "monthly instalment"
+    ],
+    "reasons_down": [
+     "average account balance",
+     "no bounced payments",
+     "declared vs actual income gap"
+    ],
+    "decision": "Refer",
+    "suggested_amount": 14000.0
+   },
+   "memo": "Applicant A00083, 41 years old, salaried employee, requests RM28,500 over 24 months (instalment RM1,342 a month).\nCredit history: none on the credit bureau (thin-file).\nBank statement: average inflow RM3,893 a month against declared income RM4,200; average balance RM10,536; 0 bounced payments in six months.\nModel estimate: 10.3% probability of default. Main risk drivers: debt service ratio (actual inflow), no credit bureau history, monthly instalment. Mitigating: average account balance, no bounced payments, declared vs actual income gap.\nRecommendation: Refer, with a reduced limit of RM14,000.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": 0.549
+     },
+     {
+      "feature": "bureau_late_ratio",
+      "label": "No credit bureau history",
+      "impact": 0.213
+     },
+     {
+      "feature": "installment",
+      "label": "Monthly instalment",
+      "impact": 0.076
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": -0.21
+     },
+     {
+      "feature": "bounced_count",
+      "label": "No bounced payments",
+      "impact": -0.172
+     },
+     {
+      "feature": "income_gap",
+      "label": "Declared vs actual income gap",
+      "impact": -0.15
+     }
+    ],
+    "all": {
+     "age": 0.0394,
+     "is_gig": -0.0117,
+     "is_self_employed": -0.0019,
+     "has_bureau": 0.0203,
+     "bureau_late_ratio": 0.2133,
+     "n_prior_loans": 0.0011,
+     "ext_score": -0.0004,
+     "declared_income": -0.0579,
+     "loan_amount": 0.0062,
+     "tenure_months": -0.0242,
+     "installment": 0.0758,
+     "dsr_declared": 0.0368,
+     "avg_monthly_inflow": -0.0127,
+     "avg_balance": -0.2101,
+     "monthly_rent": 0.0413,
+     "bounced_count": -0.1725,
+     "inflow_volatility": -0.1277,
+     "dsr_actual": 0.5489,
+     "income_gap": -0.1503
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "BANK STATEMENT\nACCOUNT HOLDER: APPLICANT A00083\nPERIOD: 2026-01-01 TO 2026-06-30\nDATE | DESCRIPTION | DEBIT | CREDIT | BALANCE\n2026-01-03 | SALARY CREDIT |  | 3,581.75 | 10,766.09\n2026-01-05 | SEWA RUMAH / RENT | 1,210.00 |  | 9,556.09\n2026-01-07 | ATM WITHDRAWAL | 154.64 |  | 9,401.45\n2026-01-11 | 99 SPEEDMART | 230.59 |  | 9,170.86\n2026-01-18 | PETRONAS FUEL | 111.84 |  | 9,059.02\n2026-01-24 | SHOPEE PURCHASE | 172.05 |  | 8,886.97\n2026-02-05 | SEWA RUMAH / RENT | 1,210.00 |  | 7,676.97\n2026-02-09 | TNB ELECTRICITY | 216.32 |  | 7,460.65\n2026-02-10 | MAXIS POSTPAID | 653.38 |  | 6,807.27\n2026-02-10 | ATM WITHDRAWAL | 212.06 |  | 6,595.21\n2026-02-15 | GAJI / SALARY PAYROLL |  | 4,253.50 | 10,848.71\n2026-02-22 | TNG EWALLET RELOAD | 312.33 |  | 10,536.38",
+   "truth": {
+    "avg_monthly_inflow": 3892.5310824359153,
+    "avg_monthly_outflow": 2649.4666666666667,
+    "avg_balance": 10536.186000000002,
+    "monthly_rent": 1210.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.07762199009902485,
+    "layout": "A"
+   },
+   "inflates_income": false,
+   "extracted": {
+    "avg_monthly_inflow": 3892.5316666666663,
+    "avg_monthly_outflow": 2649.4666666666667,
+    "avg_balance": 10536.186,
+    "monthly_rent": 1210.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.07762210902312565,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00015",
+    "age": 23,
+    "employment_label": "gig worker",
+    "loan_amount": 7500.0,
+    "tenure_months": 36,
+    "installment": 249.11,
+    "is_thin_file": true,
+    "n_prior_loans": 0,
+    "bureau_late_ratio": NaN,
+    "needs_review": true,
+    "avg_monthly_inflow": NaN,
+    "declared_income": 3800.0,
+    "avg_balance": NaN,
+    "bounced_count": NaN,
+    "red_flag": false,
+    "income_gap": NaN,
+    "pd": 0.07003891050583658,
+    "reasons_up": [
+     "no credit bureau history",
+     "average account balance not available",
+     "age"
+    ],
+    "reasons_down": [
+     "monthly instalment",
+     "debt service ratio (declared income)",
+     "loan amount"
+    ],
+    "decision": "Refer",
+    "suggested_amount": 7500.0
+   },
+   "memo": "Applicant A00015, 23 years old, gig worker, requests RM7,500 over 36 months (instalment RM249 a month).\nCredit history: none on the credit bureau (thin-file).\nBank statement could not be read automatically; an underwriter must review it.\nModel estimate: 7.0% probability of default. Main risk drivers: no credit bureau history, average account balance not available, age. Mitigating: monthly instalment, debt service ratio (declared income), loan amount.\nRecommendation: Refer.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "bureau_late_ratio",
+      "label": "No credit bureau history",
+      "impact": 0.228
+     },
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance not available",
+      "impact": 0.094
+     },
+     {
+      "feature": "age",
+      "label": "Age",
+      "impact": 0.054
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "installment",
+      "label": "Monthly instalment",
+      "impact": -0.121
+     },
+     {
+      "feature": "dsr_declared",
+      "label": "Debt service ratio (declared income)",
+      "impact": -0.076
+     },
+     {
+      "feature": "loan_amount",
+      "label": "Loan amount",
+      "impact": -0.052
+     }
+    ],
+    "all": {
+     "age": 0.0542,
+     "is_gig": 0.0401,
+     "is_self_employed": -0.0008,
+     "has_bureau": 0.0032,
+     "bureau_late_ratio": 0.2283,
+     "n_prior_loans": 0.0005,
+     "ext_score": -0.0315,
+     "declared_income": -0.0398,
+     "loan_amount": -0.0524,
+     "tenure_months": -0.0493,
+     "installment": -0.1208,
+     "dsr_declared": -0.076,
+     "avg_monthly_inflow": -0.0152,
+     "avg_balance": 0.0944,
+     "monthly_rent": -0.0179,
+     "bounced_count": 0.0284,
+     "inflow_volatility": -0.0392,
+     "dsr_actual": 0.0245,
+     "income_gap": -0.0303
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "e-Statement (scanned copy)\nCustomer: APPLICANT A00015\n01.01.26 Tng Ewallet Reload -RM293.33 bal RM810.20\n06.01.26 Lalamove Payout +RM1535.88 bal RM2346.08\n11.01.26 99 Speedmart -RM512.54 bal RM1833.54\n15.01.26 Lalamove Payout +RM1867.53 bal RM3701.07\n16.01.26 Duitnow Trf From Foodpanda +RM131.25 bal RM3832.32\n16.01.26 Lalamove Payout +RM546.90 bal RM4379.22\n16.01.26 Maxis Postpaid -RM316.49 bal RM4062.73\n16.01.26 Atm Withdrawal -RM470.92 bal RM3591.81\n26.01.26 Tnb Electricity -RM534.25 bal RM3057.56\n03.02.26 Duitnow Trf From Grab +RM154.03 bal RM3211.59\n06.02.26 99 Speedmart -RM71.83 bal RM3139.76\n11.02.26 Lalamove Payout +RM300.41 bal RM3440.17\n15.02.26 Maxis Postpaid -RM59.39 bal RM3380.78\n15.02.26 Shopee Purchase -RM41.43 bal RM3339.35",
+   "truth": {
+    "avg_monthly_inflow": 2575.4967121081404,
+    "avg_monthly_outflow": 1669.2666666666667,
+    "avg_balance": 4777.112711864406,
+    "monthly_rent": 0.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.4366103263062453,
+    "layout": "C"
+   },
+   "inflates_income": true,
+   "extracted": {
+    "avg_monthly_inflow": NaN,
+    "avg_monthly_outflow": NaN,
+    "avg_balance": NaN,
+    "monthly_rent": NaN,
+    "bounced_count": NaN,
+    "inflow_volatility": NaN,
+    "confidence": 0.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00279",
+    "age": 46,
+    "employment_label": "self-employed",
+    "loan_amount": 19500.0,
+    "tenure_months": 12,
+    "installment": 1732.55,
+    "is_thin_file": true,
+    "n_prior_loans": 0,
+    "bureau_late_ratio": NaN,
+    "needs_review": false,
+    "avg_monthly_inflow": 2350.616666666667,
+    "declared_income": 2600.0,
+    "avg_balance": 5743.884838709678,
+    "bounced_count": 1.0,
+    "red_flag": false,
+    "income_gap": 1.106092727440317,
+    "pd": 0.46511627906976744,
+    "reasons_up": [
+     "debt service ratio (actual inflow)",
+     "debt service ratio (declared income)",
+     "no credit bureau history"
+    ],
+    "reasons_down": [
+     "declared vs actual income gap",
+     "monthly rent",
+     "gig worker"
+    ],
+    "decision": "Decline",
+    "suggested_amount": 0.0
+   },
+   "memo": "Applicant A00279, 46 years old, self-employed, requests RM19,500 over 12 months (instalment RM1,733 a month).\nCredit history: none on the credit bureau (thin-file).\nBank statement: average inflow RM2,351 a month against declared income RM2,600; average balance RM5,744; 1 bounced payment in six months.\nModel estimate: 46.5% probability of default. Main risk drivers: debt service ratio (actual inflow), debt service ratio (declared income), no credit bureau history. Mitigating: declared vs actual income gap, monthly rent, gig worker.\nRecommendation: Decline.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": 0.863
+     },
+     {
+      "feature": "dsr_declared",
+      "label": "Debt service ratio (declared income)",
+      "impact": 0.353
+     },
+     {
+      "feature": "bureau_late_ratio",
+      "label": "No credit bureau history",
+      "impact": 0.317
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "income_gap",
+      "label": "Declared vs actual income gap",
+      "impact": -0.118
+     },
+     {
+      "feature": "monthly_rent",
+      "label": "Monthly rent",
+      "impact": -0.014
+     },
+     {
+      "feature": "is_gig",
+      "label": "Gig worker",
+      "impact": -0.01
+     }
+    ],
+    "all": {
+     "age": -0.0018,
+     "is_gig": -0.01,
+     "is_self_employed": -0.0063,
+     "has_bureau": 0.0319,
+     "bureau_late_ratio": 0.3167,
+     "n_prior_loans": 0.001,
+     "ext_score": 0.059,
+     "declared_income": 0.0273,
+     "loan_amount": 0.0284,
+     "tenure_months": 0.1212,
+     "installment": 0.0902,
+     "dsr_declared": 0.3529,
+     "avg_monthly_inflow": 0.0402,
+     "avg_balance": 0.109,
+     "monthly_rent": -0.0138,
+     "bounced_count": 0.1782,
+     "inflow_volatility": 0.2796,
+     "dsr_actual": 0.8634,
+     "income_gap": -0.1182
+    }
+   },
+   "default": 1,
+   "statement_excerpt": "BANK STATEMENT\nACCOUNT HOLDER: APPLICANT A00279\nPERIOD: 2026-01-01 TO 2026-06-30\nDATE | DESCRIPTION | DEBIT | CREDIT | BALANCE\n2026-01-05 | SEWA RUMAH / RENT | 740.00 |  | 2,435.91\n2026-01-08 | CASH DEPOSIT CDM |  | 283.07 | 2,718.98\n2026-01-09 | ATM WITHDRAWAL | 128.12 |  | 2,590.86\n2026-01-15 | MAXIS POSTPAID | 202.78 |  | 2,388.08\n2026-01-17 | SHOPEE PURCHASE | 208.20 |  | 2,179.88\n2026-01-18 | DUITNOW QR SALES |  | 327.35 | 2,507.23\n2026-01-21 | IBG TRF FROM CUSTOMER |  | 1,951.51 | 4,458.74\n2026-01-22 | PETRONAS FUEL | 404.47 |  | 4,054.27\n2026-01-23 | 99 SPEEDMART | 174.04 |  | 3,880.23\n2026-01-26 | CASH DEPOSIT CDM |  | 768.10 | 4,648.33\n2026-02-02 | IBG TRF FROM CUSTOMER |  | 193.73 | 4,842.06\n2026-02-03 | ATM WITHDRAWAL | 52.92 |  | 4,789.14",
+   "truth": {
+    "avg_monthly_inflow": 2350.6146100511146,
+    "avg_monthly_outflow": 1565.3583333333336,
+    "avg_balance": 5743.884838709676,
+    "monthly_rent": 740.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.36786325499603034,
+    "layout": "A"
+   },
+   "inflates_income": false,
+   "extracted": {
+    "avg_monthly_inflow": 2350.616666666667,
+    "avg_monthly_outflow": 1565.3583333333333,
+    "avg_balance": 5743.884838709678,
+    "monthly_rent": 740.0,
+    "bounced_count": 1.0,
+    "inflow_volatility": 0.3678635202867116,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00040",
+    "age": 42,
+    "employment_label": "salaried employee",
+    "loan_amount": 6500.0,
+    "tenure_months": 24,
+    "installment": 305.98,
+    "is_thin_file": false,
+    "n_prior_loans": 7,
+    "bureau_late_ratio": 0.148,
+    "needs_review": false,
+    "avg_monthly_inflow": 3841.536666666667,
+    "declared_income": 7700.0,
+    "avg_balance": 2005.4566666666665,
+    "bounced_count": 2.0,
+    "red_flag": true,
+    "income_gap": 2.004406222856999,
+    "pd": 0.13333333333333336,
+    "reasons_up": [
+     "bounced payments",
+     "declared vs actual income gap",
+     "average account balance"
+    ],
+    "reasons_down": [
+     "debt service ratio (actual inflow)",
+     "income volatility",
+     "monthly rent"
+    ],
+    "decision": "Decline",
+    "suggested_amount": 0.0
+   },
+   "memo": "Applicant A00040, 42 years old, salaried employee, requests RM6,500 over 24 months (instalment RM306 a month).\nCredit history: 7 past loans, 14.8% of payments late.\nBank statement: average inflow RM3,842 a month against declared income RM7,700; average balance RM2,005; 2 bounced payments in six months.\nRed flag: declared income is 2.0 times the actual inflow.\nModel estimate: 13.3% probability of default. Main risk drivers: bounced payments, declared vs actual income gap, average account balance. Mitigating: debt service ratio (actual inflow), income volatility, monthly rent.\nRecommendation: Decline.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "bounced_count",
+      "label": "Bounced payments",
+      "impact": 0.682
+     },
+     {
+      "feature": "income_gap",
+      "label": "Declared vs actual income gap",
+      "impact": 0.499
+     },
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": 0.351
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": -0.356
+     },
+     {
+      "feature": "inflow_volatility",
+      "label": "Income volatility",
+      "impact": -0.19
+     },
+     {
+      "feature": "monthly_rent",
+      "label": "Monthly rent",
+      "impact": -0.045
+     }
+    ],
+    "all": {
+     "age": 0.0604,
+     "is_gig": -0.0204,
+     "is_self_employed": 0.0019,
+     "has_bureau": -0.001,
+     "bureau_late_ratio": -0.0101,
+     "n_prior_loans": -0.0081,
+     "ext_score": 0.0037,
+     "declared_income": 0.0531,
+     "loan_amount": -0.0438,
+     "tenure_months": -0.0106,
+     "installment": -0.0437,
+     "dsr_declared": -0.0306,
+     "avg_monthly_inflow": 0.0081,
+     "avg_balance": 0.3506,
+     "monthly_rent": -0.0449,
+     "bounced_count": 0.6818,
+     "inflow_volatility": -0.1898,
+     "dsr_actual": -0.3558,
+     "income_gap": 0.4994
+    }
+   },
+   "default": 0,
+   "statement_excerpt": "PENYATA AKAUN / ACCOUNT STATEMENT\nNAMA / NAME: APPLICANT A00040\nTARIKH  KETERANGAN                               AMAUN          BAKI\n02/01/2026  TNB ELECTRICITY                                555.54 DR        210.43\n03/01/2026  99 SPEEDMART                                   250.31 DR        -39.88\n06/01/2026  PETRONAS FUEL                                  643.08 DR       -682.96\n09/01/2026  ATM WITHDRAWAL                                 296.72 DR       -979.68\n13/01/2026  SHOPEE PURCHASE                                634.02 DR     -1,613.70\n15/01/2026  MAXIS POSTPAID                                 296.62 DR     -1,910.32\n16/01/2026  TNG EWALLET RELOAD                             715.44 DR     -2,625.76\n23/01/2026  SALARY CREDIT                                3,850.80 CR      1,225.04\n03/02/2026  SHOPEE PURCHASE                                610.29 DR        614.75\n03/02/2026  MAXIS POSTPAID                                 256.74 DR        358.01\n03/02/2026  TNB ELECTRICITY                                611.37 DR       -253.36\n08/02/2026  TNG EWALLET RELOAD                             739.40 DR       -992.76\n17/02/2026  ATM WITHDRAWAL                                 557.69 DR     -1,550.45",
+   "truth": {
+    "avg_monthly_inflow": 3841.5342897961054,
+    "avg_monthly_outflow": 2742.851666666667,
+    "avg_balance": 2005.4566666666672,
+    "monthly_rent": 0.0,
+    "bounced_count": 2.0,
+    "inflow_volatility": 0.018800755288253992,
+    "layout": "B"
+   },
+   "inflates_income": true,
+   "extracted": {
+    "avg_monthly_inflow": 3841.536666666667,
+    "avg_monthly_outflow": 2742.851666666667,
+    "avg_balance": 2005.4566666666665,
+    "monthly_rent": 0.0,
+    "bounced_count": 2.0,
+    "inflow_volatility": 0.018800661934217016,
+    "confidence": 1.0
+   }
+  },
+  {
+   "facts": {
+    "applicant_id": "A00382",
+    "age": 39,
+    "employment_label": "gig worker",
+    "loan_amount": 31000.0,
+    "tenure_months": 60,
+    "installment": 689.58,
+    "is_thin_file": false,
+    "n_prior_loans": 3,
+    "bureau_late_ratio": 0.086,
+    "needs_review": false,
+    "avg_monthly_inflow": 4194.301666666667,
+    "declared_income": 4200.0,
+    "avg_balance": 9872.32323943662,
+    "bounced_count": 0.0,
+    "red_flag": false,
+    "income_gap": 1.001358589292377,
+    "pd": 0.051490514905149054,
+    "reasons_up": [
+     "debt service ratio (actual inflow)",
+     "income volatility",
+     "monthly rent"
+    ],
+    "reasons_down": [
+     "late payments in bureau history",
+     "average account balance",
+     "no bounced payments"
+    ],
+    "decision": "Approve",
+    "suggested_amount": 31000.0
+   },
+   "memo": "Applicant A00382, 39 years old, gig worker, requests RM31,000 over 60 months (instalment RM690 a month).\nCredit history: 3 past loans, 8.6% of payments late.\nBank statement: average inflow RM4,194 a month against declared income RM4,200; average balance RM9,872; 0 bounced payments in six months.\nModel estimate: 5.1% probability of default. Main risk drivers: debt service ratio (actual inflow), income volatility, monthly rent. Mitigating: late payments in bureau history, average account balance, no bounced payments.\nRecommendation: Approve.",
+   "unsupported": [],
+   "shap": {
+    "raises_risk": [
+     {
+      "feature": "dsr_actual",
+      "label": "Debt service ratio (actual inflow)",
+      "impact": 0.153
+     },
+     {
+      "feature": "inflow_volatility",
+      "label": "Income volatility",
+      "impact": 0.091
+     },
+     {
+      "feature": "monthly_rent",
+      "label": "Monthly rent",
+      "impact": 0.085
+     }
+    ],
+    "lowers_risk": [
+     {
+      "feature": "bureau_late_ratio",
+      "label": "Late payments in bureau history",
+      "impact": -0.21
+     },
+     {
+      "feature": "avg_balance",
+      "label": "Average account balance",
+      "impact": -0.18
+     },
+     {
+      "feature": "bounced_count",
+      "label": "No bounced payments",
+      "impact": -0.165
+     }
+    ],
+    "all": {
+     "age": 0.0265,
+     "is_gig": 0.0267,
+     "is_self_employed": -0.0019,
+     "has_bureau": -0.0025,
+     "bureau_late_ratio": -0.2104,
+     "n_prior_loans": -0.0032,
+     "ext_score": -0.0031,
+     "declared_income": -0.052,
+     "loan_amount": 0.0063,
+     "tenure_months": -0.0496,
+     "installment": -0.0267,
+     "dsr_declared": -0.0398,
+     "avg_monthly_inflow": 0.0024,
+     "avg_balance": -0.1801,
+     "monthly_rent": 0.0846,
+     "bounced_count": -0.1654,
+     "inflow_volatility": 0.0913,
+     "dsr_actual": 0.1527,
+     "income_gap": -0.0995
+    }
+   },
+   "default": 1,
+   "statement_excerpt": "PENYATA AKAUN / ACCOUNT STATEMENT\nNAMA / NAME: APPLICANT A00382\nTARIKH  KETERANGAN                               AMAUN          BAKI\n02/01/2026  SHOPEE PURCHASE                                278.11 DR      4,741.49\n05/01/2026  SEWA RUMAH / RENT                            1,270.00 DR      3,471.49\n05/01/2026  TNG EWALLET RELOAD                             254.35 DR      3,217.14\n09/01/2026  99 SPEEDMART                                   165.20 DR      3,051.94\n10/01/2026  DUITNOW TRF FROM GRAB                        2,223.78 CR      5,275.72\n10/01/2026  MAXIS POSTPAID                                 132.50 DR      5,143.22\n17/01/2026  DUITNOW TRF FROM GRAB                        1,328.00 CR      6,471.22\n17/01/2026  DUITNOW TRF FROM GRAB                          709.58 CR      7,180.80\n21/01/2026  TNB ELECTRICITY                                183.74 DR      6,997.06\n02/02/2026  LALAMOVE PAYOUT                              1,656.43 CR      8,653.49\n02/02/2026  CEK DIKEMBALIKAN                                10.00 DR      8,643.49\n03/02/2026  DUITNOW TRF FROM GRAB                        1,278.97 CR      9,922.46\n05/02/2026  SEWA RUMAH / RENT                            1,270.00 DR      8,652.46",
+   "truth": {
+    "avg_monthly_inflow": 4194.297107371566,
+    "avg_monthly_outflow": 2807.01,
+    "avg_balance": 9872.323239436622,
+    "monthly_rent": 1270.0,
+    "bounced_count": 2.0,
+    "inflow_volatility": 0.17159532342123252,
+    "layout": "B"
+   },
+   "inflates_income": false,
+   "extracted": {
+    "avg_monthly_inflow": 4194.301666666667,
+    "avg_monthly_outflow": 2807.0099999999998,
+    "avg_balance": 9872.32323943662,
+    "monthly_rent": 1270.0,
+    "bounced_count": 0.0,
+    "inflow_volatility": 0.1715951222004482,
+    "confidence": 1.0
+   }
+  }
+ ]
+}
