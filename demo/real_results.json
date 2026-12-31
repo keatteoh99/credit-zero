@@ -1,0 +1,1657 @@
+{
+ "n_test": 46127,
+ "assumptions": {
+  "margin": 0.08,
+  "lgd": 0.6,
+  "break_even_pd": 0.11764705882352942
+ },
+ "simplifications": [
+  "Net margin (8%) and loss given default (60%) are assumptions, the same for every loan.",
+  "Every referred applicant accepts the smaller loan.",
+  "Default risk does not change with loan size.",
+  "Underwriter review costs nothing and catches nothing extra.",
+  "Outcomes are known only for loans Home Credit approved, so all policies are compared on people who had already passed an earlier screening."
+ ],
+ "cutoffs": {
+  "best": 0.135,
+  "equal_approval_uncalibrated_score": 0.12046150785121942,
+  "cautious": [
+   0.0945,
+   0.135
+  ],
+  "inclusive": [
+   0.135,
+   0.2025
+  ]
+ },
+ "policies": {
+  "Traditional rule": {
+   "overall": {
+    "approval_rate": 0.8037158280399765,
+    "full_rate": 0.8037158280399765,
+    "reduced_rate": 0.0,
+    "good_approval_rate": 0.8064523736528075,
+    "good_full_rate": 0.8064523736528075,
+    "default_rate_approved": 0.0776036468589,
+    "profit": 680681059.9200001,
+    "loss": 944356725.0
+   },
+   "groups": {
+    "thin_file": {
+     "approval_rate": 0.0,
+     "full_rate": 0.0,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.0,
+     "good_full_rate": 0.0,
+     "default_rate_approved": 0.0,
+     "profit": 0.0,
+     "loss": 0.0
+    },
+    "with_history": {
+     "approval_rate": 0.9372756231986651,
+     "full_rate": 0.9372756231986651,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.937904552934723,
+     "good_full_rate": 0.937904552934723,
+     "default_rate_approved": 0.0776036468589,
+     "profit": 680681059.9200001,
+     "loss": 944356725.0
+    },
+    "under 30": {
+     "approval_rate": 0.7675595238095239,
+     "full_rate": 0.7675595238095239,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7712232620320856,
+     "good_full_rate": 0.7712232620320856,
+     "default_rate_approved": 0.10527336176812718,
+     "profit": 32600927.700000003,
+     "loss": 146941357.5
+    },
+    "30-39": {
+     "approval_rate": 0.8194054963544588,
+     "full_rate": 0.8194054963544588,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8241875332978157,
+     "good_full_rate": 0.8241875332978157,
+     "default_rate_approved": 0.09240246406570841,
+     "profit": 126873020.34000002,
+     "loss": 314445858.3
+    },
+    "40-49": {
+     "approval_rate": 0.8218719732323677,
+     "full_rate": 0.8218719732323677,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.82316550870848,
+     "good_full_rate": 0.82316550870848,
+     "default_rate_approved": 0.07338761517034498,
+     "profit": 211488057.18,
+     "loss": 242156360.7
+    },
+    "50-59": {
+     "approval_rate": 0.8021826762363583,
+     "full_rate": 0.8021826762363583,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8049190666386378,
+     "good_full_rate": 0.8049190666386378,
+     "default_rate_approved": 0.061404583895085185,
+     "profit": 210851274.24,
+     "loss": 181554755.40000004
+    },
+    "60+": {
+     "approval_rate": 0.777139681363468,
+     "full_rate": 0.777139681363468,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7772585669781932,
+     "good_full_rate": 0.7772585669781932,
+     "default_rate_approved": 0.04839094159713945,
+     "profit": 98867780.46000001,
+     "loss": 59258393.1
+    }
+   },
+   "profit_vs_rule": {
+    "gain": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "profit_vs_best_cutoff": {
+    "gain": -431782571.88,
+    "low": -461970870.03,
+    "high": -399913958.178
+   }
+  },
+  "Model, best cutoff": {
+   "overall": {
+    "approval_rate": 0.8534697682485313,
+    "full_rate": 0.8534697682485313,
+    "reduced_rate": 0.0,
+    "good_approval_rate": 0.8797019078838761,
+    "good_full_rate": 0.8797019078838761,
+    "default_rate_approved": 0.05247917090022353,
+    "profit": 1112463631.8000002,
+    "loss": 715832051.4
+   },
+   "groups": {
+    "thin_file": {
+     "approval_rate": 0.7941579187585578,
+     "full_rate": 0.7941579187585578,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8261820629311796,
+     "good_full_rate": 0.8261820629311796,
+     "default_rate_approved": 0.05938697318007663,
+     "profit": 131356347.30000001,
+     "loss": 96186368.69999999
+    },
+    "with_history": {
+     "approval_rate": 0.863326085857309,
+     "full_rate": 0.863326085857309,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8884256719692813,
+     "good_full_rate": 0.8884256719692813,
+     "default_rate_approved": 0.05142321658662294,
+     "profit": 981107284.5,
+     "loss": 619645682.6999999
+    },
+    "under 30": {
+     "approval_rate": 0.7427083333333333,
+     "full_rate": 0.7427083333333333,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7824197860962567,
+     "good_full_rate": 0.7824197860962567,
+     "default_rate_approved": 0.061911440593067524,
+     "profit": 107386153.74000001,
+     "loss": 81247133.69999999
+    },
+    "30-39": {
+     "approval_rate": 0.8005768768528163,
+     "full_rate": 0.8005768768528163,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8342212750843545,
+     "good_full_rate": 0.8342212750843545,
+     "default_rate_approved": 0.059747798238590874,
+     "profit": 247491148.5,
+     "loss": 213581412.89999998
+    },
+    "40-49": {
+     "approval_rate": 0.8703002553491239,
+     "full_rate": 0.8703002553491239,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.893404397068621,
+     "good_full_rate": 0.893404397068621,
+     "default_rate_approved": 0.05028328611898017,
+     "profit": 318716924.22,
+     "loss": 187123027.5
+    },
+    "50-59": {
+     "approval_rate": 0.9189853505063416,
+     "full_rate": 0.9189853505063416,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.9344124448181627,
+     "good_full_rate": 0.9344124448181627,
+     "default_rate_approved": 0.0488926928426233,
+     "profit": 296846999.64,
+     "loss": 172288981.8
+    },
+    "60+": {
+     "approval_rate": 0.9547980733605039,
+     "full_rate": 0.9547980733605039,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.9633956386292835,
+     "good_full_rate": 0.9633956386292835,
+     "default_rate_approved": 0.039968956150562666,
+     "profit": 142022405.7,
+     "loss": 61591495.5
+    }
+   },
+   "profit_vs_rule": {
+    "gain": 431782571.88,
+    "low": 399913958.178,
+    "high": 461970870.03
+   },
+   "profit_vs_best_cutoff": {
+    "gain": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "Model, equal approval": {
+   "overall": {
+    "approval_rate": 0.8046263576647084,
+    "full_rate": 0.8046263576647084,
+    "reduced_rate": 0.0,
+    "good_approval_rate": 0.8342805933542438,
+    "good_full_rate": 0.8342805933542438,
+    "default_rate_approved": 0.04685437154789169,
+    "profit": 1133534776.6799998,
+    "loss": 609028286.4
+   },
+   "groups": {
+    "thin_file": {
+     "approval_rate": 0.7180891525939449,
+     "full_rate": 0.7180891525939449,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7523136463065792,
+     "good_full_rate": 0.7523136463065792,
+     "default_rate_approved": 0.052754237288135594,
+     "profit": 129649148.1,
+     "loss": 80344043.1
+    },
+    "with_history": {
+     "approval_rate": 0.8190069272387116,
+     "full_rate": 0.8190069272387116,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.847641250685683,
+     "good_full_rate": 0.847641250685683,
+     "default_rate_approved": 0.04599475227658589,
+     "profit": 1003885628.58,
+     "loss": 528684243.29999995
+    },
+    "under 30": {
+     "approval_rate": 0.6675595238095238,
+     "full_rate": 0.6675595238095238,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7098930481283422,
+     "good_full_rate": 0.7098930481283422,
+     "default_rate_approved": 0.053053945608559964,
+     "profit": 110050156.26,
+     "loss": 62991272.7
+    },
+    "30-39": {
+     "approval_rate": 0.7418476083647144,
+     "full_rate": 0.7418476083647144,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.7787249156455337,
+     "good_full_rate": 0.7787249156455337,
+     "default_rate_approved": 0.05281347877740577,
+     "profit": 254970681.66000003,
+     "loss": 177992642.7
+    },
+    "40-49": {
+     "approval_rate": 0.8238091045170379,
+     "full_rate": 0.8238091045170379,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.8511468544779671,
+     "good_full_rate": 0.8511468544779671,
+     "default_rate_approved": 0.04414279606669517,
+     "profit": 325988790.65999997,
+     "loss": 157246166.7
+    },
+    "50-59": {
+     "approval_rate": 0.8832956444794022,
+     "full_rate": 0.8832956444794022,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.9014084507042254,
+     "good_full_rate": 0.9014084507042254,
+     "default_rate_approved": 0.04541406945681211,
+     "profit": 299279613.42,
+     "loss": 155126450.7
+    },
+    "60+": {
+     "approval_rate": 0.9318266024453501,
+     "full_rate": 0.9318266024453501,
+     "reduced_rate": 0.0,
+     "good_approval_rate": 0.9421728971962616,
+     "good_full_rate": 0.9421728971962616,
+     "default_rate_approved": 0.03797216699801193,
+     "profit": 143245534.68,
+     "loss": 55671753.599999994
+    }
+   },
+   "profit_vs_rule": {
+    "gain": 452853716.76,
+    "low": 420390273.6585,
+    "high": 485264927.64599997
+   },
+   "profit_vs_best_cutoff": {
+    "gain": 21071144.879999995,
+    "low": 7206735.091499999,
+    "high": 35538502.85999999
+   }
+  },
+  "Cautious referral": {
+   "overall": {
+    "approval_rate": 0.8534697682485313,
+    "full_rate": 0.7153294166106619,
+    "reduced_rate": 0.13814035163786936,
+    "good_approval_rate": 0.8797019078838761,
+    "good_full_rate": 0.7482961111242129,
+    "default_rate_approved": 0.05247917090022353,
+    "profit": 1120945570.3799999,
+    "loss": 582622623.9000001
+   },
+   "groups": {
+    "thin_file": {
+     "approval_rate": 0.7941579187585578,
+     "full_rate": 0.6010953902327705,
+     "reduced_rate": 0.1930625285257873,
+     "good_approval_rate": 0.8261820629311796,
+     "good_full_rate": 0.635874137640922,
+     "default_rate_approved": 0.05938697318007663,
+     "profit": 128240006.85000001,
+     "loss": 75564858.15
+    },
+    "with_history": {
+     "approval_rate": 0.863326085857309,
+     "full_rate": 0.7343125853263892,
+     "reduced_rate": 0.12901350053091976,
+     "good_approval_rate": 0.8884256719692813,
+     "good_full_rate": 0.7666209544706528,
+     "default_rate_approved": 0.05142321658662294,
+     "profit": 992705563.53,
+     "loss": 507057765.75
+    },
+    "under 30": {
+     "approval_rate": 0.7427083333333333,
+     "full_rate": 0.5433035714285714,
+     "reduced_rate": 0.19940476190476192,
+     "good_approval_rate": 0.7824197860962567,
+     "good_full_rate": 0.5838903743315508,
+     "default_rate_approved": 0.061911440593067524,
+     "profit": 105057767.25,
+     "loss": 62077928.85
+    },
+    "30-39": {
+     "approval_rate": 0.8005768768528163,
+     "full_rate": 0.640413428411185,
+     "reduced_rate": 0.16016344844163127,
+     "good_approval_rate": 0.8342212750843545,
+     "good_full_rate": 0.6809625288581069,
+     "default_rate_approved": 0.059747798238590874,
+     "profit": 254167272.54000002,
+     "loss": 167917935.6
+    },
+    "40-49": {
+     "approval_rate": 0.8703002553491239,
+     "full_rate": 0.7386633794135775,
+     "reduced_rate": 0.13163687593554635,
+     "good_approval_rate": 0.893404397068621,
+     "good_full_rate": 0.769772532597316,
+     "default_rate_approved": 0.05028328611898017,
+     "profit": 322940884.40999997,
+     "loss": 150973309.35
+    },
+    "50-59": {
+     "approval_rate": 0.9189853505063416,
+     "full_rate": 0.8095565824402714,
+     "reduced_rate": 0.1094287680660702,
+     "good_approval_rate": 0.9344124448181627,
+     "good_full_rate": 0.8315114568005045,
+     "default_rate_approved": 0.0488926928426233,
+     "profit": 297786752.54999995,
+     "loss": 147531276.45
+    },
+    "60+": {
+     "approval_rate": 0.9547980733605039,
+     "full_rate": 0.8760652093367914,
+     "reduced_rate": 0.07873286402371249,
+     "good_approval_rate": 0.9633956386292835,
+     "good_full_rate": 0.8894080996884736,
+     "default_rate_approved": 0.039968956150562666,
+     "profit": 140992893.63,
+     "loss": 54122173.65
+    }
+   },
+   "profit_vs_rule": {
+    "gain": 440264510.46,
+    "low": 408326881.59225005,
+    "high": 472308920.99324995
+   },
+   "profit_vs_best_cutoff": {
+    "gain": 8481938.579999994,
+    "low": -2762872.175250002,
+    "high": 20291277.910499983
+   }
+  },
+  "Inclusive referral": {
+   "overall": {
+    "approval_rate": 0.8949639040041624,
+    "full_rate": 0.8534697682485313,
+    "reduced_rate": 0.04149413575563119,
+    "good_approval_rate": 0.916633257080867,
+    "good_full_rate": 0.8797019078838761,
+    "default_rate_approved": 0.05847584903832179,
+    "profit": 1090801814.22,
+    "loss": 772068744.9000001
+   },
+   "groups": {
+    "thin_file": {
+     "approval_rate": 0.8506009432527004,
+     "full_rate": 0.7941579187585578,
+     "reduced_rate": 0.05644302449414271,
+     "good_approval_rate": 0.8780077401985529,
+     "good_full_rate": 0.8261820629311796,
+     "default_rate_approved": 0.06671436236809157,
+     "profit": 128981073.69,
+     "loss": 105193618.65
+    },
+    "with_history": {
+     "approval_rate": 0.9023360469231936,
+     "full_rate": 0.863326085857309,
+     "reduced_rate": 0.03900996106588461,
+     "good_approval_rate": 0.9229292375205704,
+     "good_full_rate": 0.8884256719692813,
+     "default_rate_approved": 0.057185284805693314,
+     "profit": 961820740.53,
+     "loss": 666875126.25
+    },
+    "under 30": {
+     "approval_rate": 0.8136904761904762,
+     "full_rate": 0.7427083333333333,
+     "reduced_rate": 0.07098214285714285,
+     "good_approval_rate": 0.8462566844919787,
+     "good_full_rate": 0.7824197860962567,
+     "default_rate_approved": 0.07388441843452817,
+     "profit": 101451075.21000001,
+     "loss": 94438206.45
+    },
+    "30-39": {
+     "approval_rate": 0.851534332184921,
+     "full_rate": 0.8005768768528163,
+     "reduced_rate": 0.0509574553321048,
+     "good_approval_rate": 0.8805718344876576,
+     "good_full_rate": 0.8342212750843545,
+     "default_rate_approved": 0.06689875799774181,
+     "profit": 242149913.55,
+     "loss": 230586916.05
+    },
+    "40-49": {
+     "approval_rate": 0.9077221097120719,
+     "full_rate": 0.8703002553491239,
+     "reduced_rate": 0.03742185436294796,
+     "good_approval_rate": 0.9272865708575235,
+     "good_full_rate": 0.893404397068621,
+     "default_rate_approved": 0.054903482394024636,
+     "profit": 314256483.09000003,
+     "loss": 199920969.45000002
+    },
+    "50-59": {
+     "approval_rate": 0.9470061940812113,
+     "full_rate": 0.9189853505063416,
+     "reduced_rate": 0.02802084357486973,
+     "good_approval_rate": 0.9585873449653143,
+     "good_full_rate": 0.9344124448181627,
+     "default_rate_approved": 0.053156146179401995,
+     "profit": 291816417.78000003,
+     "loss": 183073119.3
+    },
+    "60+": {
+     "approval_rate": 0.9716561689514635,
+     "full_rate": 0.9547980733605039,
+     "reduced_rate": 0.016858095590959615,
+     "good_approval_rate": 0.9781931464174455,
+     "good_full_rate": 0.9633956386292835,
+     "default_rate_approved": 0.04213536701620591,
+     "profit": 141127924.59,
+     "loss": 64049533.64999999
+    }
+   },
+   "profit_vs_rule": {
+    "gain": 410120754.29999995,
+    "low": 379363112.991,
+    "high": 438993131.0355
+   },
+   "profit_vs_best_cutoff": {
+    "gain": -21661817.58,
+    "low": -29065637.35575,
+    "high": -14507805.854250008
+   }
+  }
+ },
+ "sweep": [
+  {
+   "cutoff": 0.01,
+   "approval_rate": 0.07785028291456197,
+   "thin_file_approval_rate": 0.023733455043359195,
+   "default_rate_approved": 0.010025062656641603,
+   "profit": 176544995.94,
+   "loss": 10936142.1,
+   "approved": 3591
+  },
+  {
+   "cutoff": 0.015,
+   "approval_rate": 0.1118867474581048,
+   "thin_file_approval_rate": 0.03894720827628176,
+   "default_rate_approved": 0.01085061034683201,
+   "profit": 247215149.28000003,
+   "loss": 18943302.6,
+   "approved": 5161
+  },
+  {
+   "cutoff": 0.02,
+   "approval_rate": 0.19699958809374118,
+   "thin_file_approval_rate": 0.08428419291039099,
+   "default_rate_approved": 0.015076482887641686,
+   "profit": 412172700.12,
+   "loss": 50514186.599999994,
+   "approved": 9087
+  },
+  {
+   "cutoff": 0.025,
+   "approval_rate": 0.25356082121100443,
+   "thin_file_approval_rate": 0.12110147573406359,
+   "default_rate_approved": 0.016757865937072503,
+   "profit": 517836926.88,
+   "loss": 70690757.4,
+   "approved": 11696
+  },
+  {
+   "cutoff": 0.03,
+   "approval_rate": 0.2788605372124786,
+   "thin_file_approval_rate": 0.13692377909630304,
+   "default_rate_approved": 0.017958485578791882,
+   "profit": 563047589.1600001,
+   "loss": 82574893.8,
+   "approved": 12863
+  },
+  {
+   "cutoff": 0.035,
+   "approval_rate": 0.38266091443189454,
+   "thin_file_approval_rate": 0.22075155940970637,
+   "default_rate_approved": 0.021981757407512324,
+   "profit": 743576984.6400001,
+   "loss": 137759778.0,
+   "approved": 17651
+  },
+  {
+   "cutoff": 0.04,
+   "approval_rate": 0.38270427298545323,
+   "thin_file_approval_rate": 0.22075155940970637,
+   "default_rate_approved": 0.021979266980116693,
+   "profit": 743649529.68,
+   "loss": 137759778.0,
+   "approved": 17653
+  },
+  {
+   "cutoff": 0.045,
+   "approval_rate": 0.48964814533787154,
+   "thin_file_approval_rate": 0.3313555454130534,
+   "default_rate_approved": 0.026122376693526964,
+   "profit": 901657281.96,
+   "loss": 209677021.2,
+   "approved": 22586
+  },
+  {
+   "cutoff": 0.05,
+   "approval_rate": 0.4896915038914302,
+   "thin_file_approval_rate": 0.33150768294538263,
+   "default_rate_approved": 0.026120063750664068,
+   "profit": 901750274.28,
+   "loss": 209677021.2,
+   "approved": 22588
+  },
+  {
+   "cutoff": 0.055,
+   "approval_rate": 0.5481388340884948,
+   "thin_file_approval_rate": 0.39205842081241443,
+   "default_rate_approved": 0.02922797025787059,
+   "profit": 972533445.6600001,
+   "loss": 262134870.29999998,
+   "approved": 25284
+  },
+  {
+   "cutoff": 0.06,
+   "approval_rate": 0.5556832224077005,
+   "thin_file_approval_rate": 0.40118667275216796,
+   "default_rate_approved": 0.029377340823970036,
+   "profit": 983080170.36,
+   "loss": 268072923.59999996,
+   "approved": 25632
+  },
+  {
+   "cutoff": 0.065,
+   "approval_rate": 0.625273700869339,
+   "thin_file_approval_rate": 0.4822759774836452,
+   "default_rate_approved": 0.0329727480757229,
+   "profit": 1057699362.06,
+   "loss": 340121718.9,
+   "approved": 28842
+  },
+  {
+   "cutoff": 0.07,
+   "approval_rate": 0.631842521733475,
+   "thin_file_approval_rate": 0.4904914042294234,
+   "default_rate_approved": 0.0331103105163836,
+   "profit": 1065024103.5,
+   "loss": 345842689.5,
+   "approved": 29145
+  },
+  {
+   "cutoff": 0.075,
+   "approval_rate": 0.6493376980943916,
+   "thin_file_approval_rate": 0.5123992088848319,
+   "default_rate_approved": 0.034054487179487176,
+   "profit": 1081691709.48,
+   "loss": 366293070.0,
+   "approved": 29952
+  },
+  {
+   "cutoff": 0.08,
+   "approval_rate": 0.6640145684739958,
+   "thin_file_approval_rate": 0.5297428875703636,
+   "default_rate_approved": 0.034999510268046624,
+   "profit": 1093724042.58,
+   "loss": 384226947.90000004,
+   "approved": 30629
+  },
+  {
+   "cutoff": 0.085,
+   "approval_rate": 0.7153077373338825,
+   "thin_file_approval_rate": 0.6010953902327705,
+   "default_rate_approved": 0.03836944991665404,
+   "profit": 1129339827.36,
+   "loss": 449413196.4,
+   "approved": 32995
+  },
+  {
+   "cutoff": 0.09,
+   "approval_rate": 0.7153294166106619,
+   "thin_file_approval_rate": 0.6010953902327705,
+   "default_rate_approved": 0.0383682870650988,
+   "profit": 1129427508.96,
+   "loss": 449413196.4,
+   "approved": 32996
+  },
+  {
+   "cutoff": 0.095,
+   "approval_rate": 0.7153294166106619,
+   "thin_file_approval_rate": 0.6010953902327705,
+   "default_rate_approved": 0.0383682870650988,
+   "profit": 1129427508.96,
+   "loss": 449413196.4,
+   "approved": 32996
+  },
+  {
+   "cutoff": 0.1,
+   "approval_rate": 0.7282069070175818,
+   "thin_file_approval_rate": 0.6169176935950099,
+   "default_rate_approved": 0.039535576064304856,
+   "profit": 1134043332.48,
+   "loss": 468983687.4,
+   "approved": 33590
+  },
+  {
+   "cutoff": 0.105,
+   "approval_rate": 0.7304832310794112,
+   "thin_file_approval_rate": 0.6198083067092651,
+   "default_rate_approved": 0.03967947766730969,
+   "profit": 1135495057.5000002,
+   "loss": 472157086.5,
+   "approved": 33695
+  },
+  {
+   "cutoff": 0.11,
+   "approval_rate": 0.7305482689097492,
+   "thin_file_approval_rate": 0.6198083067092651,
+   "default_rate_approved": 0.03967594515995015,
+   "profit": 1135597728.78,
+   "loss": 472157086.5,
+   "approved": 33698
+  },
+  {
+   "cutoff": 0.115,
+   "approval_rate": 0.7705465345676068,
+   "thin_file_approval_rate": 0.6727521679598357,
+   "default_rate_approved": 0.043412204934867624,
+   "profit": 1139800500.9,
+   "loss": 542448049.5,
+   "approved": 35543
+  },
+  {
+   "cutoff": 0.12,
+   "approval_rate": 0.7889305612764758,
+   "thin_file_approval_rate": 0.6990719610527917,
+   "default_rate_approved": 0.04523096369981589,
+   "profit": 1137524536.8,
+   "loss": 577828009.8,
+   "approved": 36391
+  },
+  {
+   "cutoff": 0.125,
+   "approval_rate": 0.7889305612764758,
+   "thin_file_approval_rate": 0.6990719610527917,
+   "default_rate_approved": 0.04523096369981589,
+   "profit": 1137524536.8,
+   "loss": 577828009.8,
+   "approved": 36391
+  },
+  {
+   "cutoff": 0.13,
+   "approval_rate": 0.8240943482125437,
+   "thin_file_approval_rate": 0.7480602464628023,
+   "default_rate_approved": 0.04922000368295057,
+   "profit": 1121059767.24,
+   "loss": 655955031.6,
+   "approved": 38013
+  },
+  {
+   "cutoff": 0.135,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.14,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.145,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.15,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.155,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.16,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.165,
+   "approval_rate": 0.8534697682485313,
+   "thin_file_approval_rate": 0.7941579187585578,
+   "default_rate_approved": 0.05247917090022353,
+   "profit": 1112463631.8000002,
+   "loss": 715832051.4,
+   "approved": 39368
+  },
+  {
+   "cutoff": 0.17,
+   "approval_rate": 0.8666074099768032,
+   "thin_file_approval_rate": 0.8134793853643694,
+   "default_rate_approved": 0.054035122829839397,
+   "profit": 1104941036.52,
+   "loss": 746136721.8,
+   "approved": 39974
+  },
+  {
+   "cutoff": 0.175,
+   "approval_rate": 0.8764281223578382,
+   "thin_file_approval_rate": 0.8262589380800244,
+   "default_rate_approved": 0.05543325005565587,
+   "profit": 1093473474.1200001,
+   "loss": 774055467.0,
+   "approved": 40427
+  },
+  {
+   "cutoff": 0.18,
+   "approval_rate": 0.8764714809113968,
+   "thin_file_approval_rate": 0.8264110756123536,
+   "default_rate_approved": 0.0554305078038042,
+   "profit": 1093509474.1200001,
+   "loss": 774055467.0,
+   "approved": 40429
+  },
+  {
+   "cutoff": 0.185,
+   "approval_rate": 0.8795932967676199,
+   "thin_file_approval_rate": 0.830062376388255,
+   "default_rate_approved": 0.05602247800261258,
+   "profit": 1088591089.1399999,
+   "loss": 783749927.7,
+   "approved": 40573
+  },
+  {
+   "cutoff": 0.19,
+   "approval_rate": 0.8795932967676199,
+   "thin_file_approval_rate": 0.830062376388255,
+   "default_rate_approved": 0.05602247800261258,
+   "profit": 1088591089.1399999,
+   "loss": 783749927.7,
+   "approved": 40573
+  },
+  {
+   "cutoff": 0.195,
+   "approval_rate": 0.894942224727383,
+   "thin_file_approval_rate": 0.8506009432527004,
+   "default_rate_approved": 0.058477265570117,
+   "profit": 1069087728.6,
+   "loss": 828305438.4000001,
+   "approved": 41281
+  },
+  {
+   "cutoff": 0.2,
+   "approval_rate": 0.8949639040041624,
+   "thin_file_approval_rate": 0.8506009432527004,
+   "default_rate_approved": 0.05847584903832179,
+   "profit": 1069139996.6400001,
+   "loss": 828305438.4000001,
+   "approved": 41282
+  },
+  {
+   "cutoff": 0.205,
+   "approval_rate": 0.9182474472651593,
+   "thin_file_approval_rate": 0.881332724783204,
+   "default_rate_approved": 0.06171498725092077,
+   "profit": 1040308758.1800001,
+   "loss": 894708787.5,
+   "approved": 42356
+  },
+  {
+   "cutoff": 0.21,
+   "approval_rate": 0.9182691265419386,
+   "thin_file_approval_rate": 0.881332724783204,
+   "default_rate_approved": 0.06171353023113063,
+   "profit": 1040363118.1800001,
+   "loss": 894708787.5,
+   "approved": 42357
+  },
+  {
+   "cutoff": 0.215,
+   "approval_rate": 0.94591020443558,
+   "thin_file_approval_rate": 0.9231705461737411,
+   "default_rate_approved": 0.06577741107444078,
+   "profit": 1004781576.78,
+   "loss": 972892671.3,
+   "approved": 43632
+  },
+  {
+   "cutoff": 0.22,
+   "approval_rate": 0.94591020443558,
+   "thin_file_approval_rate": 0.9231705461737411,
+   "default_rate_approved": 0.06577741107444078,
+   "profit": 1004781576.78,
+   "loss": 972892671.3,
+   "approved": 43632
+  },
+  {
+   "cutoff": 0.225,
+   "approval_rate": 0.94591020443558,
+   "thin_file_approval_rate": 0.9231705461737411,
+   "default_rate_approved": 0.06577741107444078,
+   "profit": 1004781576.78,
+   "loss": 972892671.3,
+   "approved": 43632
+  },
+  {
+   "cutoff": 0.23,
+   "approval_rate": 0.9491187373989204,
+   "thin_file_approval_rate": 0.9271261220143009,
+   "default_rate_approved": 0.06628597533120147,
+   "profit": 998870942.1600001,
+   "loss": 983371098.5999999,
+   "approved": 43780
+  },
+  {
+   "cutoff": 0.235,
+   "approval_rate": 0.9491404166756997,
+   "thin_file_approval_rate": 0.9271261220143009,
+   "default_rate_approved": 0.06628446129599598,
+   "profit": 998906942.1600001,
+   "loss": 983371098.5999999,
+   "approved": 43781
+  },
+  {
+   "cutoff": 0.24,
+   "approval_rate": 0.9491404166756997,
+   "thin_file_approval_rate": 0.9271261220143009,
+   "default_rate_approved": 0.06628446129599598,
+   "profit": 998906942.1600001,
+   "loss": 983371098.5999999,
+   "approved": 43781
+  },
+  {
+   "cutoff": 0.245,
+   "approval_rate": 0.9502243805146661,
+   "thin_file_approval_rate": 0.92925604746691,
+   "default_rate_approved": 0.06666514567315371,
+   "profit": 993656088.1800001,
+   "loss": 989641521.9,
+   "approved": 43831
+  },
+  {
+   "cutoff": 0.25,
+   "approval_rate": 0.9502243805146661,
+   "thin_file_approval_rate": 0.92925604746691,
+   "default_rate_approved": 0.06666514567315371,
+   "profit": 993656088.1800001,
+   "loss": 989641521.9,
+   "approved": 43831
+  },
+  {
+   "cutoff": 0.255,
+   "approval_rate": 0.9502460597914454,
+   "thin_file_approval_rate": 0.92925604746691,
+   "default_rate_approved": 0.06668643913122832,
+   "profit": 993423888.1800001,
+   "loss": 989873721.9,
+   "approved": 43832
+  },
+  {
+   "cutoff": 0.26,
+   "approval_rate": 0.9502677390682247,
+   "thin_file_approval_rate": 0.92925604746691,
+   "default_rate_approved": 0.06668491775602857,
+   "profit": 993461699.7,
+   "loss": 989873721.9,
+   "approved": 43833
+  },
+  {
+   "cutoff": 0.265,
+   "approval_rate": 0.9502677390682247,
+   "thin_file_approval_rate": 0.92925604746691,
+   "default_rate_approved": 0.06668491775602857,
+   "profit": 993461699.7,
+   "loss": 989873721.9,
+   "approved": 43833
+  },
+  {
+   "cutoff": 0.27,
+   "approval_rate": 0.9614976044399158,
+   "thin_file_approval_rate": 0.9452304883614788,
+   "default_rate_approved": 0.06879213546481477,
+   "profit": 969537724.2,
+   "loss": 1029462339.5999999,
+   "approved": 44351
+  },
+  {
+   "cutoff": 0.275,
+   "approval_rate": 0.9614976044399158,
+   "thin_file_approval_rate": 0.9452304883614788,
+   "default_rate_approved": 0.06879213546481477,
+   "profit": 969537724.2,
+   "loss": 1029462339.5999999,
+   "approved": 44351
+  },
+  {
+   "cutoff": 0.28,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.285,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.29,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.295,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.3,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.305,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.31,
+   "approval_rate": 0.9724239599366965,
+   "thin_file_approval_rate": 0.9604442415944013,
+   "default_rate_approved": 0.07122951733363059,
+   "profit": 940395072.0600001,
+   "loss": 1072568744.1,
+   "approved": 44855
+  },
+  {
+   "cutoff": 0.315,
+   "approval_rate": 0.974310057016498,
+   "thin_file_approval_rate": 0.9634869922409859,
+   "default_rate_approved": 0.07180365804815095,
+   "profit": 931740611.22,
+   "loss": 1083661904.6999998,
+   "approved": 44942
+  },
+  {
+   "cutoff": 0.32,
+   "approval_rate": 0.974310057016498,
+   "thin_file_approval_rate": 0.9634869922409859,
+   "default_rate_approved": 0.07180365804815095,
+   "profit": 931740611.22,
+   "loss": 1083661904.6999998,
+   "approved": 44942
+  },
+  {
+   "cutoff": 0.325,
+   "approval_rate": 0.9743534155700566,
+   "thin_file_approval_rate": 0.9634869922409859,
+   "default_rate_approved": 0.0718004627981488,
+   "profit": 931814632.9800001,
+   "loss": 1083661904.6999998,
+   "approved": 44944
+  },
+  {
+   "cutoff": 0.33,
+   "approval_rate": 0.9743750948468359,
+   "thin_file_approval_rate": 0.9634869922409859,
+   "default_rate_approved": 0.0717988652797864,
+   "profit": 931916051.8200002,
+   "loss": 1083661904.6999998,
+   "approved": 44945
+  },
+  {
+   "cutoff": 0.335,
+   "approval_rate": 0.9747002839985258,
+   "thin_file_approval_rate": 0.9637912673056444,
+   "default_rate_approved": 0.07186387900355871,
+   "profit": 931141743.48,
+   "loss": 1084897341.0,
+   "approved": 44960
+  },
+  {
+   "cutoff": 0.34,
+   "approval_rate": 0.9747002839985258,
+   "thin_file_approval_rate": 0.9637912673056444,
+   "default_rate_approved": 0.07186387900355871,
+   "profit": 931141743.48,
+   "loss": 1084897341.0,
+   "approved": 44960
+  },
+  {
+   "cutoff": 0.345,
+   "approval_rate": 0.9747002839985258,
+   "thin_file_approval_rate": 0.9637912673056444,
+   "default_rate_approved": 0.07186387900355871,
+   "profit": 931141743.48,
+   "loss": 1084897341.0,
+   "approved": 44960
+  },
+  {
+   "cutoff": 0.35,
+   "approval_rate": 0.9747219632753051,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.07186228064322413,
+   "profit": 931175583.48,
+   "loss": 1084897341.0,
+   "approved": 44961
+  },
+  {
+   "cutoff": 0.355,
+   "approval_rate": 0.9747219632753051,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.07186228064322413,
+   "profit": 931175583.48,
+   "loss": 1084897341.0,
+   "approved": 44961
+  },
+  {
+   "cutoff": 0.36,
+   "approval_rate": 0.9747219632753051,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.07186228064322413,
+   "profit": 931175583.48,
+   "loss": 1084897341.0,
+   "approved": 44961
+  },
+  {
+   "cutoff": 0.365,
+   "approval_rate": 0.9747436425520845,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.0718606823539878,
+   "profit": 931216134.6,
+   "loss": 1084897341.0,
+   "approved": 44962
+  },
+  {
+   "cutoff": 0.37,
+   "approval_rate": 0.9747436425520845,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.0718606823539878,
+   "profit": 931216134.6,
+   "loss": 1084897341.0,
+   "approved": 44962
+  },
+  {
+   "cutoff": 0.375,
+   "approval_rate": 0.9747436425520845,
+   "thin_file_approval_rate": 0.9639434048379736,
+   "default_rate_approved": 0.0718606823539878,
+   "profit": 931216134.6,
+   "loss": 1084897341.0,
+   "approved": 44962
+  },
+  {
+   "cutoff": 0.38,
+   "approval_rate": 0.9747653218288638,
+   "thin_file_approval_rate": 0.9640955423703027,
+   "default_rate_approved": 0.07188132464470787,
+   "profit": 930967259.4000001,
+   "loss": 1085146216.2,
+   "approved": 44963
+  },
+  {
+   "cutoff": 0.385,
+   "approval_rate": 0.9747653218288638,
+   "thin_file_approval_rate": 0.9640955423703027,
+   "default_rate_approved": 0.07188132464470787,
+   "profit": 930967259.4000001,
+   "loss": 1085146216.2,
+   "approved": 44963
+  },
+  {
+   "cutoff": 0.39,
+   "approval_rate": 0.9747653218288638,
+   "thin_file_approval_rate": 0.9640955423703027,
+   "default_rate_approved": 0.07188132464470787,
+   "profit": 930967259.4000001,
+   "loss": 1085146216.2,
+   "approved": 44963
+  },
+  {
+   "cutoff": 0.395,
+   "approval_rate": 0.9747653218288638,
+   "thin_file_approval_rate": 0.9640955423703027,
+   "default_rate_approved": 0.07188132464470787,
+   "profit": 930967259.4000001,
+   "loss": 1085146216.2,
+   "approved": 44963
+  },
+  {
+   "cutoff": 0.4,
+   "approval_rate": 0.9885099833069568,
+   "thin_file_approval_rate": 0.9856990719610528,
+   "default_rate_approved": 0.07601377283593219,
+   "profit": 879909480.9,
+   "loss": 1152197743.5,
+   "approved": 45597
+  }
+ ],
+ "near_peak_range": [
+  0.085,
+  0.17
+ ],
+ "sensitivity": [
+  {
+   "margin": 0.05,
+   "lgd": 0.45,
+   "break_even_pd": 0.1,
+   "best_cutoff": 0.11,
+   "approval_rate": 0.7305482689097492,
+   "profit": 650728944.675,
+   "rule_profit": 307381071.825
+  },
+  {
+   "margin": 0.05,
+   "lgd": 0.6,
+   "break_even_pd": 0.07692307692307693,
+   "best_cutoff": 0.075,
+   "approval_rate": 0.6493376980943916,
+   "profit": 538697417.1750001,
+   "rule_profit": 71291890.57500003
+  },
+  {
+   "margin": 0.05,
+   "lgd": 0.75,
+   "break_even_pd": 0.0625,
+   "best_cutoff": 0.055,
+   "approval_rate": 0.5481388340884948,
+   "profit": 443999109.6,
+   "rule_profit": -164797290.67499998
+  },
+  {
+   "margin": 0.08,
+   "lgd": 0.45,
+   "break_even_pd": 0.1509433962264151,
+   "best_cutoff": 0.135,
+   "approval_rate": 0.8534697682485313,
+   "profit": 1291421644.65,
+   "rule_profit": 916770241.1700001
+  },
+  {
+   "margin": 0.08,
+   "lgd": 0.6,
+   "break_even_pd": 0.11764705882352942,
+   "best_cutoff": 0.135,
+   "approval_rate": 0.8534697682485313,
+   "profit": 1112463631.8000002,
+   "rule_profit": 680681059.9200001
+  },
+  {
+   "margin": 0.08,
+   "lgd": 0.75,
+   "break_even_pd": 0.0963855421686747,
+   "best_cutoff": 0.11,
+   "approval_rate": 0.7305482689097492,
+   "profit": 1017558457.155,
+   "rule_profit": 444591878.67
+  },
+  {
+   "margin": 0.12,
+   "lgd": 0.45,
+   "break_even_pd": 0.21052631578947364,
+   "best_cutoff": 0.205,
+   "approval_rate": 0.9182474472651593,
+   "profit": 2231494727.8949995,
+   "rule_profit": 1729289133.6299999
+  },
+  {
+   "margin": 0.12,
+   "lgd": 0.6,
+   "break_even_pd": 0.16666666666666666,
+   "best_cutoff": 0.135,
+   "approval_rate": 0.8534697682485313,
+   "profit": 2026611473.4,
+   "rule_profit": 1493199952.3799999
+  },
+  {
+   "margin": 0.12,
+   "lgd": 0.75,
+   "break_even_pd": 0.13793103448275862,
+   "best_cutoff": 0.135,
+   "approval_rate": 0.8534697682485313,
+   "profit": 1847653460.5499997,
+   "rule_profit": 1257110771.1299999
+  }
+ ],
+ "models": {
+  "a": {
+   "name": "Logistic, application",
+   "n_features": 20,
+   "boosting_rounds": null,
+   "overall": {
+    "auc": 0.7425500465547284,
+    "ks": 0.364431597251608,
+    "brier": 0.06872184435050874,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.707092244043279,
+    "ks": 0.3072634471927759,
+    "brier": 0.0814601483719623,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7476863009856459,
+    "ks": 0.3743318957187499,
+    "brier": 0.06660501995011903,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "b": {
+   "name": "LightGBM, application",
+   "n_features": 20,
+   "boosting_rounds": 352,
+   "overall": {
+    "auc": 0.75355602790705,
+    "ks": 0.3804767096789277,
+    "brier": 0.06805538796567977,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7293352990980451,
+    "ks": 0.33613775309888383,
+    "brier": 0.08003287505468326,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.75660807763757,
+    "ks": 0.38837654391686205,
+    "brier": 0.06606499451277943,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "c": {
+   "name": "LightGBM, all features",
+   "n_features": 40,
+   "boosting_rounds": 357,
+   "overall": {
+    "auc": 0.7693642123947365,
+    "ks": 0.4117802271301305,
+    "brier": 0.06709508070798512,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7536509539033518,
+    "ks": 0.3768018396993662,
+    "brier": 0.07868909404757206,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7713851345002324,
+    "ks": 0.4172469072020555,
+    "brier": 0.06516841211110223,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "d": {
+   "name": "LightGBM, all except EXT_SOURCE",
+   "n_features": 36,
+   "boosting_rounds": 315,
+   "overall": {
+    "auc": 0.7227565229878427,
+    "ks": 0.32967425647512477,
+    "brier": 0.06967286154165485,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.708104773122441,
+    "ks": 0.3228840652868922,
+    "brier": 0.08156572734855409,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7244615327881436,
+    "ks": 0.3313152595524897,
+    "brier": 0.06769653027430518,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "e": {
+   "name": "LightGBM, application + bureau",
+   "n_features": 32,
+   "boosting_rounds": 362,
+   "overall": {
+    "auc": 0.7601744695981805,
+    "ks": 0.39726521969279827,
+    "brier": 0.06766181985668014,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7303245915562927,
+    "ks": 0.3405406921307982,
+    "brier": 0.08012294809113576,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7642483053392672,
+    "ks": 0.4064913386764892,
+    "brier": 0.06559105594190347,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "c_calibrated": {
+   "name": "Model c, calibrated",
+   "n_features": 40,
+   "boosting_rounds": 357,
+   "overall": {
+    "auc": 0.7690169327641911,
+    "ks": 0.409210806857519,
+    "brier": 0.06705638761701857,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7537861002272914,
+    "ks": 0.3700936676201694,
+    "brier": 0.07863854465588288,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7709276948890869,
+    "ks": 0.41303336558894627,
+    "brier": 0.06513168927509475,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  }
+ },
+ "repayment_history_auc_gain": {
+  "overall": {
+   "gain": 0.009189742796556044,
+   "low": 0.006433035363660952,
+   "high": 0.011903928437648769,
+   "rounds": 1000
+  },
+  "thin_file": {
+   "gain": 0.023326362347059093,
+   "low": 0.01371723797410957,
+   "high": 0.0329203220927567,
+   "rounds": 1000
+  },
+  "with_history": {
+   "gain": 0.007136829160965141,
+   "low": 0.004279321022174165,
+   "high": 0.010085210438381181,
+   "rounds": 1000
+  }
+ },
+ "calibration": [
+  {
+   "predicted": 0.008366053427894139,
+   "observed": 0.01085061034683201,
+   "n": 5161
+  },
+  {
+   "predicted": 0.018214546913974346,
+   "observed": 0.020293398533007333,
+   "n": 4090
+  },
+  {
+   "predicted": 0.02811939340379102,
+   "observed": 0.029646386474580306,
+   "n": 8399
+  },
+  {
+   "predicted": 0.0414257549602485,
+   "observed": 0.04158145875937287,
+   "n": 1467
+  },
+  {
+   "predicted": 0.047421990341442996,
+   "observed": 0.04630558341691742,
+   "n": 5982
+  },
+  {
+   "predicted": 0.0605139691945859,
+   "observed": 0.06011220945765429,
+   "n": 3743
+  },
+  {
+   "predicted": 0.07806468757748884,
+   "observed": 0.07584878401155791,
+   "n": 4153
+  },
+  {
+   "predicted": 0.11626968053874118,
+   "observed": 0.12056596253487445,
+   "n": 5018
+  },
+  {
+   "predicted": 0.1703863731889903,
+   "observed": 0.17107989868754317,
+   "n": 4343
+  },
+  {
+   "predicted": 0.30050213801991604,
+   "observed": 0.294351630867144,
+   "n": 3771
+  }
+ ],
+ "calibration_by_segment": {
+  "overall": {
+   "n": 46127,
+   "predicted_raw": 0.08046046088618779,
+   "predicted": 0.08033534990240188,
+   "actual": 0.08073362672621241
+  },
+  "thin_file": {
+   "n": 6573,
+   "predicted_raw": 0.1022166191898479,
+   "predicted": 0.10259221815190679,
+   "actual": 0.09584664536741214
+  },
+  "with_history": {
+   "n": 39554,
+   "predicted_raw": 0.0768450685483722,
+   "predicted": 0.07663675064558853,
+   "actual": 0.07822217727663447
+  }
+ },
+ "top_features": [
+  {
+   "feature": "EXT_SOURCE_2",
+   "source": "application",
+   "mean_abs_shap": 0.3273653264667655,
+   "label": "External score 2"
+  },
+  {
+   "feature": "EXT_SOURCE_3",
+   "source": "application",
+   "mean_abs_shap": 0.2942290898942835,
+   "label": "External score 3"
+  },
+  {
+   "feature": "EXT_SOURCE_1",
+   "source": "application",
+   "mean_abs_shap": 0.19512236567159935,
+   "label": "External score 1"
+  },
+  {
+   "feature": "credit_to_goods",
+   "source": "application",
+   "mean_abs_shap": 0.1379371034617252,
+   "label": "Loan size vs price of goods"
+  },
+  {
+   "feature": "employment_years",
+   "source": "application",
+   "mean_abs_shap": 0.13666174307280263,
+   "label": "Years in current job"
+  },
+  {
+   "feature": "bureau_debt_to_credit",
+   "source": "bureau",
+   "mean_abs_shap": 0.13285076408616245,
+   "label": "Debt vs credit on bureau loans"
+  },
+  {
+   "feature": "inst_late_share_12m",
+   "source": "installments",
+   "mean_abs_shap": 0.10409828985645181,
+   "label": "Late instalments, last 12 months"
+  },
+  {
+   "feature": "NAME_EDUCATION_TYPE",
+   "source": "application",
+   "mean_abs_shap": 0.09872133456917737,
+   "label": "Education level"
+  },
+  {
+   "feature": "annuity_to_income",
+   "source": "application",
+   "mean_abs_shap": 0.08508327208727894,
+   "label": "Loan repayment vs income"
+  },
+  {
+   "feature": "age_years",
+   "source": "application",
+   "mean_abs_shap": 0.0758151663512876,
+   "label": "Age"
+  },
+  {
+   "feature": "AMT_CREDIT",
+   "source": "application",
+   "mean_abs_shap": 0.0680663574957866,
+   "label": "Loan size"
+  },
+  {
+   "feature": "owns_car",
+   "source": "application",
+   "mean_abs_shap": 0.05586757389747043,
+   "label": "Owns a car"
+  },
+  {
+   "feature": "bureau_ever_overdue_share",
+   "source": "bureau",
+   "mean_abs_shap": 0.051224683955236605,
+   "label": "Bureau loans ever overdue"
+  },
+  {
+   "feature": "bureau_active_count",
+   "source": "bureau",
+   "mean_abs_shap": 0.05000576826930302,
+   "label": "Active bureau loans"
+  },
+  {
+   "feature": "bureau_days_since_last_credit",
+   "source": "bureau",
+   "mean_abs_shap": 0.0499556239049126,
+   "label": "Days since last bureau loan"
+  }
+ ],
+ "age_removed": {
+  "cutoff": 0.1,
+  "auc_change": {
+   "gain": -0.003911315325788478,
+   "low": -0.005644782218268032,
+   "high": -0.0021322511629214037,
+   "rounds": 1000
+  },
+  "under_30_with_age": 0.559970238095238,
+  "under_30_without_age": 0.525
+ },
+ "no_history": {
+  "n": 2380,
+  "share": 0.007739560536045865,
+  "default_rate": 0.07605042016806722
+ }
+}
