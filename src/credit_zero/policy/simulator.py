@@ -69,3 +69,47 @@ class DecisionRules:
             limit = amount * self.refer_limit_share if pd_hat >= self.approve_below else amount
             return {"decision": "Refer", "suggested_amount": float(round(limit / 500) * 500)}
         return {"decision": "Approve", "suggested_amount": float(amount)}
+
+
+# --- Policies as "share of the requested amount lent": 1 = in full, 0.5 = referred with a
+# --- smaller limit, 0 = declined. Used for the real-data policy comparison.
+
+
+def referral_shares(
+    pd_hat: np.ndarray, approve_below: float, decline_from: float, refer_share: float = 0.5
+) -> np.ndarray:
+    """Lend in full below `approve_below`, nothing from `decline_from`, part in between."""
+    return np.select([pd_hat < approve_below, pd_hat < decline_from], [1.0, refer_share], 0.0)
+
+
+def policy_summary(
+    share: np.ndarray, defaulted: np.ndarray, amount: np.ndarray, a: PolicyAssumptions
+) -> dict:
+    """Approvals (in full and reduced), defaults, profit and loss for one policy."""
+    lent = share > 0
+    good = defaulted == 0
+    return {
+        "approval_rate": float(lent.mean()),
+        "full_rate": float((share == 1).mean()),
+        "reduced_rate": float((lent & (share < 1)).mean()),
+        "good_approval_rate": float(lent[good].mean()),
+        "good_full_rate": float((share == 1)[good].mean()),
+        "default_rate_approved": float(defaulted[lent].mean()) if lent.any() else 0.0,
+        "profit": float(loan_profit(defaulted, amount * share, a).sum()),
+        "loss": float((a.lgd * amount * share * defaulted).sum()),
+    }
+
+
+def bootstrap_profit_gain(
+    profit_new: np.ndarray, profit_old: np.ndarray, n_rounds: int = 2000, seed: int = 42
+) -> dict:
+    """95% interval for total profit(new) - total profit(old), per-applicant profits as input.
+
+    Each round redraws the applicants with replacement, the same draw for both policies.
+    """
+    difference = profit_new - profit_old
+    rng = np.random.default_rng(seed)
+    n = len(difference)
+    totals = [difference[rng.integers(0, n, n)].sum() for _ in range(n_rounds)]
+    low, high = np.percentile(totals, [2.5, 97.5])
+    return {"gain": float(difference.sum()), "low": float(low), "high": float(high)}
