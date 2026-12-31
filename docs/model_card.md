@@ -1,7 +1,8 @@
 # Model card: probability of default on Home Credit data
 
-*Version 1, 2026-12-31. Numbers come from `reports/model_results.json`, produced by
-`scripts/train_real.py`. All results are on the held-out test set.*
+*Version 1.1, 2026-12-31. Numbers come from `reports/model_results.json`
+(`scripts/train_real.py`) and `reports/age_ablation.json` (`scripts/age_ablation.py`). All
+results are on the held-out test set.*
 
 ## Purpose
 
@@ -73,6 +74,18 @@ the gap in AUC between the two groups from 0.034 (model e) to 0.017 (model c).
 
 Removing the external scores costs 0.046 AUC, both overall and for thin-file applicants. They are
 also the three most important features. We do not know how these scores are built.
+
+Thin-file applicants depend on them as much as others do, because the scores are not only bureau
+scores. Almost all thin-file applicants have `EXT_SOURCE_2`, and it is their most important feature:
+
+| Share with the score | Thin-file | With history |
+| --- | --- | --- |
+| `EXT_SOURCE_1` | 39% | 44% |
+| `EXT_SOURCE_2` | 99.7% | 99.8% |
+| `EXT_SOURCE_3` | 3% | 93% |
+
+A lender without a score like `EXT_SOURCE_2` should expect results closer to model d for thin-file
+applicants (AUC 0.708, not 0.754).
 
 ### Top 15 features (mean absolute SHAP value, model c)
 
@@ -147,15 +160,57 @@ of people who did repay that the policy would have approved.
 - **Age:** this is the main concern. Predictions match actual default rates in every band, but
   applicants under 30 are approved at 0.63 times the rate of those aged 60+, below the 0.80 rule
   of thumb. Among people who did repay, 40% of the under-30s would be missed, against 10% of the
-  over-60s. `age_years` is a direct input, so its use needs a decision before any real deployment.
+  over-60s. The next section tests whether removing age helps.
+
+### Would removing age make the model fairer?
+
+No. We retrained model c without `age_years` (same settings and split, 313 rounds):
+
+| AUC | With age | Without age | Change (95% interval) |
+| --- | --- | --- | --- |
+| Overall | 0.769 | 0.766 | -0.004 (-0.006 to -0.002) |
+| Thin-file | 0.754 | 0.754 | 0.000 (-0.005 to +0.005) |
+
+Each cell shows approved / good borrowers approved. At the same 10% cutoff the model without age
+approves fewer people overall (70.2% against 72.8%), so the last column uses the cutoff at which
+both models approve 72.8%.
+
+| Group | With age | Without age, 10% cutoff | Without age, equal overall approval |
+| --- | --- | --- | --- |
+| Women | 75.7% / 78.5% | 73.0% / 75.8% | 75.5% / 78.2% |
+| Men | 67.2% / 71.2% | 64.9% / 68.8% | 67.6% / 71.6% |
+| Under 30 | 56.0% / 60.2% | 49.0% / 52.9% | 52.5% / 56.5% |
+| 30-39 | 65.4% / 69.4% | 65.0% / 69.0% | 67.8% / 71.7% |
+| 40-49 | 75.1% / 78.2% | 73.8% / 76.9% | 76.2% / 79.2% |
+| 50-59 | 82.1% / 84.2% | 78.3% / 80.4% | 80.7% / 82.8% |
+| 60+ | 88.7% / 90.0% | 86.0% / 87.2% | 87.8% / 89.1% |
+
+- **Removing age makes the gap wider.** Under-30s are approved at 0.60 times the rate of over-60s
+  at equal overall approval, against 0.63 with age. Their risk is also overestimated: 12.3%
+  predicted against 11.0% actual (11.4% with age).
+- **A likely reason:** features such as years in employment also reflect age. With age in the
+  model, it can tell that a short work history is normal for a young person. Without it, a short
+  history just looks risky. We have not tested this explanation directly.
+- **The gender gap barely changes.**
+- **The age gap is a policy issue as much as a model issue.** The PDs with age match actual default
+  rates in every band, so the gap comes from applying one cutoff to groups with different default
+  rates. Options such as a smaller limit instead of a decline belong in the policy, not the model.
+
+We therefore keep `age_years`. Whether age may be used at all is a legal and compliance question
+that a real lender must answer first.
 
 ## Limitations
 
 - **Not Malaysian.** The results show that the method works, not Malaysian default rates.
 - **Only approved loans have outcomes.** Applicants who were declined are not in the data, so the
   model may be wrong for people unlike those approved in the past.
-- **"Thin-file" is not "no history".** About 95% of these applicants have repaid Home Credit loans
-  before. The repayment-history gain does not apply to true first-time borrowers.
+- **"Thin-file" is not "no history".** About 95% of these applicants have had Home Credit loans
+  before. Only 2,380 applicants (0.8% of all) have neither bureau nor repayment history, too few to
+  test the model on reliably. The repayment-history gain does not apply to them. In a new digital
+  bank this group could be much larger, and they are who the Phase 3 bank statement agent is for:
+  statements can show income and payment behaviour when no credit record exists.
+- **Thin-file risk is slightly overestimated** (10.3% predicted, 9.6% actual), so a fixed cutoff
+  may decline slightly too many thin-file applicants.
 - **Unknown external scores.** We assume they were available at application time and cannot check it.
 - **No time dimension.** The split is random, so performance on future applicants is untested.
 - **Little tuning, on purpose.** Settings are simple and shared by all LightGBM models.
