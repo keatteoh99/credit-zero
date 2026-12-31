@@ -1,6 +1,5 @@
 from credit_zero.memo import unsupported_numbers
 
-
 FACTS = {"applicant_id": "A00001", "loan_amount": 30000.0, "pd": 0.091, "avg_balance": -38.4}
 
 

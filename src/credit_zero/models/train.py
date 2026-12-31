@@ -52,7 +52,7 @@ def ks_stat(y: np.ndarray, p: np.ndarray) -> float:
 
 def metrics(y: np.ndarray, p: np.ndarray) -> dict:
     return {"auc": float(roc_auc_score(y, p)), "ks": float(ks_stat(y, p)),
-            "brier": float(brier_score_loss(y, p)), "n": int(len(y)), "default_rate": float(np.mean(y))}
+            "brier": float(brier_score_loss(y, p)), "n": len(y), "default_rate": float(np.mean(y))}
 
 
 def train_baseline(train: pd.DataFrame):
@@ -65,9 +65,11 @@ def train_baseline(train: pd.DataFrame):
 
 
 def train_lgbm(train: pd.DataFrame, valid: pd.DataFrame, features: list[str], seed: int = 7):
-    params = dict(objective="binary", learning_rate=0.03, num_leaves=15, min_child_samples=60,
-                  feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, lambda_l2=5.0,
-                  verbose=-1, seed=seed)
+    params = {
+        "objective": "binary", "learning_rate": 0.03, "num_leaves": 15, "min_child_samples": 60,
+        "feature_fraction": 0.8, "bagging_fraction": 0.8, "bagging_freq": 1, "lambda_l2": 5.0,
+        "verbose": -1, "seed": seed,
+    }
     dtrain = lgb.Dataset(train[features], train["default"])
     dvalid = lgb.Dataset(valid[features], valid["default"])
     booster = lgb.train(params, dtrain, num_boost_round=2000, valid_sets=[dvalid],
@@ -115,7 +117,10 @@ def reason_codes(booster, X: pd.DataFrame, top: int = 3) -> list[dict]:
         contrib = contrib[contrib.abs() > 1e-6]
         up = contrib.sort_values(ascending=False).head(top)
         down = contrib.sort_values().head(top)
-        label = lambda f: describe(f, rows[i][f])  # noqa: E731
+
+        def label(f: str, row: dict = rows[i]) -> str:
+            return describe(f, row[f])
+
         out.append({
             "raises_risk": [{"feature": f, "label": label(f), "impact": round(float(v), 3)}
                             for f, v in up.items() if v > 0],

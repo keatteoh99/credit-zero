@@ -103,7 +103,7 @@ def evaluate_extraction(extracted: pd.DataFrame, truth: pd.DataFrame, tolerance:
     by_layout = (m.groupby("layout")["needs_review"].agg(documents="size", sent_to_human="mean")
                  .reset_index().to_dict("records"))
     return {
-        "documents": int(len(m)),
+        "documents": len(m),
         "auto_processed_share": float(1 - m["needs_review"].mean()),
         "sent_to_human_share": float(m["needs_review"].mean()),
         "field_accuracy": field_acc,

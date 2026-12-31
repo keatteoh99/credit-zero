@@ -18,14 +18,30 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from credit_zero.extract import evaluate_extraction, extract_all, income_red_flag  # noqa: E402
-from credit_zero.memo import unsupported_numbers, write_memo  # noqa: E402
-from credit_zero.models.train import (FEATURES, LABELS, STATEMENT, TRADITIONAL, build_features,  # noqa: E402
-                                      calibrate, calibration_table, global_importance, metrics,
-                                      reason_codes, train_baseline, train_lgbm)
-from credit_zero.policy.simulator import (DecisionRules, PolicyAssumptions, loan_profit,  # noqa: E402
-                                          rule_based_policy, sweep_cutoffs)
-from credit_zero.simulate import simulate_applicants, simulate_statements  # noqa: E402
+from credit_zero.extract import evaluate_extraction, extract_all, income_red_flag
+from credit_zero.memo import unsupported_numbers, write_memo
+from credit_zero.models.train import (
+    FEATURES,
+    LABELS,
+    STATEMENT,
+    TRADITIONAL,
+    build_features,
+    calibrate,
+    calibration_table,
+    global_importance,
+    metrics,
+    reason_codes,
+    train_baseline,
+    train_lgbm,
+)
+from credit_zero.policy.simulator import (
+    DecisionRules,
+    PolicyAssumptions,
+    loan_profit,
+    rule_based_policy,
+    sweep_cutoffs,
+)
+from credit_zero.simulate import simulate_applicants, simulate_statements
 
 OUT = ROOT / "demo"
 EMPLOYMENT_LABEL = {"salaried": "salaried employee", "gig": "gig worker", "self_employed": "self-employed"}
@@ -135,11 +151,11 @@ def main(n: int = 20_000) -> None:
                                                      "confidence"]}
 
     result = {
-        "data": {"applicants": int(len(df)), "default_rate": float(df["default"].mean()),
+        "data": {"applicants": len(df), "default_rate": float(df["default"].mean()),
                  "thin_file_share": float(df["is_thin_file"].mean()),
                  "default_rate_thin": float(df.loc[df["is_thin_file"], "default"].mean()),
                  "default_rate_history": float(df.loc[~df["is_thin_file"], "default"].mean()),
-                 "train": int(len(train)), "valid": int(len(valid)), "test": int(len(test))},
+                 "train": len(train), "valid": len(valid), "test": len(test)},
         "extraction": extraction_eval,
         "models": model_table,
         "calibration": {"raw": calibration_table(y, raw_full), "calibrated": calibration_table(y, test["pd"].to_numpy())},

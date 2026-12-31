@@ -37,9 +37,9 @@ def unsupported_numbers(memo: str, facts: dict) -> list[str]:
 
 def write_memo(f: dict) -> str:
     lines = [
-        f"Applicant {f['applicant_id']}, {f['age']} years old, {f['employment_label']}, "
-        f"requests {_rm(f['loan_amount'])} over {f['tenure_months']} months "
-        f"(instalment {_rm(f['installment'])} a month).",
+        (f"Applicant {f['applicant_id']}, {f['age']} years old, {f['employment_label']}, "
+         f"requests {_rm(f['loan_amount'])} over {f['tenure_months']} months "
+         f"(instalment {_rm(f['installment'])} a month)."),
         "Credit history: none on the credit bureau (thin-file)." if f["is_thin_file"] else
         f"Credit history: {f['n_prior_loans']} past loans, {f['bureau_late_ratio'] * 100:.1f}% of payments late.",
     ]
