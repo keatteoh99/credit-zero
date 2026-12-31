@@ -16,6 +16,7 @@ def test_join_keeps_every_applicant_and_leaves_missing_history_missing():
 
     assert out["SK_ID_CURR"].tolist() == [1, 2, 3]
     assert out["has_bureau"].tolist() == [1, 0, 0]
+    assert out["is_thin_file"].tolist() == [False, True, True]
     assert out["has_repayment_history"].tolist() == [0, 1, 0]
     assert out["bureau_loan_count"].isna().tolist() == [False, True, True]
 
