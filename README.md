@@ -2,6 +2,8 @@
 
 **A thin-file credit decisioning system for Malaysian digital lenders.**
 
+**[Live demo](https://keatteoh99.github.io/credit-zero/demo/)**: real-data results, a cutoff slider and a simulated applicant walkthrough.
+
 CREDIT-ZERO reads loan documents with an AI agent, scores default risk with a calibrated ML model, turns that score into an approve / refer / decline decision with a policy engine, and drafts a credit memo for a human underwriter.
 
 > Predictions are inputs. Decisions are the product.
@@ -42,7 +44,7 @@ The traditional rule needs a bureau record, nothing overdue, and loan repayments
 - **The model is well calibrated.** It predicts an 8.0% default rate, and 8.1% actually defaulted.
 - **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 56.0% to 52.5% (tested at a 10% cutoff). So age stays in the model, and the gap is handled in the policy.
 
-More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_log.md), and the interactive demo in `demo/index.html` (download it and open it in a browser).
+More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_log.md), and the [live demo](https://keatteoh99.github.io/credit-zero/demo/).
 
 ## Limitations
 
