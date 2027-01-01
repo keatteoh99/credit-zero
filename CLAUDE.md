@@ -27,6 +27,9 @@ connect to a lending decision (approve / refer / decline) and its business effec
 ## Structure and conventions
 - Reusable code goes in `src/credit_zero/`. Notebooks are for exploration only.
 - Every new module gets tests in `tests/` using tiny hand-made DataFrames, not the real files.
+- Tests must pass without the real data: CI (`.github/workflows/ci.yml`) has no `data/raw/` files.
+- After changing results, run `uv run python scripts/build_demo_real.py` and commit the rebuilt demo
+  page before pushing.
 - Fixed random seeds. Split once, by applicant, stratified on TARGET:
   70% train / 15% validation / 15% test. The test set is only used for final reporting.
 - Only use information available at application time. Watch for leakage.

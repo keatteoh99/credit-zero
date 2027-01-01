@@ -1,5 +1,7 @@
 # CREDIT-ZERO
 
+[![CI](https://github.com/keatteoh99/credit-zero/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/keatteoh99/credit-zero/actions/workflows/ci.yml)
+
 **A thin-file credit decisioning system for Malaysian digital lenders.**
 
 **[Live demo](https://keatteoh99.github.io/credit-zero/demo/)**: real-data results, a cutoff slider and a simulated applicant walkthrough.
@@ -19,7 +21,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Framing, data, risk models, policy simulator, demo | Complete |
-| 2 | MLOps: pipelines, registry, serving, CI | Not started |
+| 2 | MLOps: pipelines, registry, serving, CI | In progress |
 | 3 | Document extraction agent + eval harness | Not started |
 | 4 | Credit memo agent + end-to-end integration | Not started |
 | 5 | Monitoring, deployment, write-up | Not started |
