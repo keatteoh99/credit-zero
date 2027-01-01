@@ -173,7 +173,8 @@ pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,Menlo,monospac
 <header>
   <h1>CREDIT-ZERO: credit decisioning for thin-file applicants</h1>
   <p class="subtitle" id="subtitle"></p>
-  <p class="about"><span id="about"></span> 31 December 2026. Teoh Chun Keat (<a href="https://github.com/keatteoh99/credit-zero">GitHub</a>).</p>
+  <p class="about"><span id="about"></span> Teoh Chun Keat (<a href="https://github.com/keatteoh99/credit-zero">GitHub</a>).</p>
+  <p class="about" id="modelline"></p>
 </header>
 
 <section id="summary">
@@ -277,11 +278,7 @@ pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,Menlo,monospac
   <h3>Reproducing the results</h3>
   <p>With the Home Credit files in data/raw:</p>
   <pre>uv sync
-uv run python scripts/build_features.py
-uv run python scripts/train_real.py
-uv run python scripts/age_ablation.py
-uv run python scripts/policy_real.py
-uv run python scripts/build_demo_real.py</pre>
+uv run python -m credit_zero.pipeline</pre>
   <p class="small">The simulated walkthrough comes from scripts/run_demo.py and needs no download.</p>
 </section>
 
@@ -307,6 +304,8 @@ const C=REAL.cutoffs,A=REAL.assumptions,more=eq.overall.profit/rule.overall.prof
 const u30=p=>p.groups['under 30'],thin=p=>p.groups.thin_file;
 $('subtitle').innerHTML=`At the traditional rule's approval rate, the model policy increases profit by <span class="key">${pct(more,0)}</span> and approves <span class="key">${pct(thin(eq).approval_rate,0)}</span> of thin-file applicants.`;
 $('about').textContent=`About this analysis: Home Credit Default Risk data, a non-Malaysian proxy. Results are for ${int(REAL.n_test)} held-out test applicants, and amounts are in currency units (the currency is not disclosed).`;
+const MD=REAL.model,trained=new Date(MD.trained+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+$('modelline').innerHTML=`Model: ${esc(MD.name)} v${esc(MD.version)}, commit <a href="https://github.com/keatteoh99/credit-zero/commit/${esc(MD.commit)}">${esc(MD.commit.slice(0,7))}</a>, trained ${trained}.`;
 const [n0,n1]=REAL.near_peak_range;
 $('sumtext').innerHTML=[
  `At the same approval rate as the traditional rule, the model policy earns ${pct(more,0)} more profit because it selects lower-risk borrowers: ${pct(eq.overall.default_rate_approved)} of approved loans default, compared with ${pct(rule.overall.default_rate_approved)}. It approves ${pct(thin(eq).approval_rate,0)} of applicants with no credit bureau record. The rule declines all of them.`,

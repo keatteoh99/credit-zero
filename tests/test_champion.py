@@ -158,21 +158,25 @@ def test_fingerprint_ignores_order_but_not_outcomes():
 
 def test_register_promote_and_keep_the_champion(trained, tmp_path, capsys):
     mlflow = pytest.importorskip("mlflow")
-    from credit_zero.models.registry import log_and_register, print_result, typical_applicant
+    from credit_zero.models.champion import typical_applicant
+    from credit_zero.models.registry import print_result, register_run
+    from credit_zero.models.training import TrainingRun
+    from credit_zero.paths import Paths
 
     model, table, applicants, _ = trained
 
-    def register(metrics, data="same"):
-        return log_and_register(
-            tmp_path,
-            model,
+    def register(metrics, data="same", model_code="code1"):
+        run = TrainingRun(
+            model=model,
             example=typical_applicant(table, model),
             params={"validation_data": data},
             metrics=metrics,
-            texts={"table.csv": "a,b"},
-            files=[],
-            git={"commit": "abc123", "dirty": True},
+            results={"calibration_bins": {"overall": [{"n": 1}]}, "top_features": [{"n": 1}]},
+            data_hash=data,
+            settings={"trees": 10},
         )
+        git = {"commit": "abc123", "dirty": True, "model_code": model_code}
+        return register_run(Paths(tmp_path), run, git)
 
     first = register(CHAMPION)
     second = register(fake_metrics(auc=0.5, gap=0.2), data="other")
@@ -182,13 +186,18 @@ def test_register_promote_and_keep_the_champion(trained, tmp_path, capsys):
     assert second["best_auc"] == 0.770
     assert "different validation data" in second["reasons"][-1]
 
-    print_result(second, 0.5)
-    assert "NOT promoted" in capsys.readouterr().out
+    print_result(second)
+    assert "NOT PROMOTED" in capsys.readouterr().out
+
+    repeat = register(CHAMPION)
+    assert (repeat["version"], repeat["promoted"], repeat["champion_version"]) == (None, False, "1")
+    unsaved_code = register(CHAMPION, model_code=None)  # cannot be proven identical
+    assert (unsaved_code["version"], unsaved_code["promoted"]) == ("3", True)
 
     tags = mlflow.get_run(first["run_id"]).data.tags
     assert (tags["git_commit"], tags["uncommitted_changes"]) == ("abc123", "True")
-    metadata = json.loads((tmp_path / "models/champion/metadata.json").read_text())
-    assert (metadata["version"], metadata["git_commit"]) == ("1", "abc123")
+    metadata = PDModel.metadata(tmp_path / "models" / "champion")
+    assert (metadata["version"], metadata["git_commit"]) == ("3", "abc123")
     assert metadata["validation_metrics"] == CHAMPION
 
     reloaded = mlflow.pyfunc.load_model("models:/credit-zero-pd@champion")
@@ -214,4 +223,29 @@ def test_git_state(tmp_path):
 
     assert len(clean["commit"]) == 40
     assert clean["dirty"] is False
-    assert git_state(tmp_path) == {"commit": clean["commit"], "dirty": True}
+    assert git_state(tmp_path) == {"commit": clean["commit"], "dirty": True, "model_code": None}
+
+
+def test_model_code_commit_ignores_other_files(tmp_path):
+    pytest.importorskip("mlflow")
+    from credit_zero.models.registry import git_state
+
+    def commit(file, text):
+        path = tmp_path / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        for args in (["add", "."], ["commit", "-m", file]):
+            subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                cwd=tmp_path, check=True, capture_output=True,
+            )  # fmt: skip
+        return git_state(tmp_path)
+
+    subprocess.run(["git", "init"], cwd=tmp_path, check=True, capture_output=True)
+    model = commit("src/credit_zero/models/a.py", "1")
+    readme = commit("README.md", "text")
+    changed = commit("src/credit_zero/models/a.py", "2")
+
+    assert model["model_code"] == model["commit"]
+    assert readme["model_code"] == model["commit"] != readme["commit"]
+    assert changed["model_code"] == changed["commit"]

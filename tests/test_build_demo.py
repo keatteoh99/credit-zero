@@ -1,13 +1,11 @@
-import importlib.util
 import json
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("build", ROOT / "scripts" / "build_demo_real.py")
-build = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(build)
+from credit_zero import demo_page as build
+from credit_zero.paths import Paths
+
+ROOT = Paths().root
 
 
 def test_near_peak_range():
@@ -48,3 +46,12 @@ def test_published_page_has_every_section_and_matches_the_reports():
     # Fails if the reports were regenerated but the page was not rebuilt.
     assert real["policies"] == policy["policies"]
     assert real["sweep"] == policy["test_sweep"]
+    assert real["model"] == policy["model"]
+    assert policy["model"]["commit"] in page
+
+
+def test_page_is_not_built_from_reports_of_different_models():
+    v1, v2 = {"model": {"version": "1"}}, {"model": {"version": "2"}}
+
+    with pytest.raises(ValueError, match="different models"):
+        build.build_real_results(v2, v1, v1)

@@ -147,11 +147,17 @@ def validation_metrics(stop: pd.DataFrame, calib: pd.DataFrame, predict) -> dict
     return out
 
 
+def table_hash(table: pd.DataFrame) -> str:
+    """Short code that changes if any value or column name in the table changes."""
+    rows = pd.util.hash_pandas_object(table, index=False).to_numpy()
+    names = ",".join(table.columns).encode()
+    return hashlib.sha256(names + rows.tobytes()).hexdigest()[:12]
+
+
 def data_fingerprint(*parts: pd.DataFrame) -> str:
     """Short code that changes if the applicants or their outcomes change."""
     rows = pd.concat(parts)[["SK_ID_CURR", "TARGET"]].sort_values("SK_ID_CURR")
-    hashes = pd.util.hash_pandas_object(rows, index=False).to_numpy()
-    return hashlib.sha256(hashes.tobytes()).hexdigest()[:12]
+    return table_hash(rows)
 
 
 def bootstrap_auc_gain(

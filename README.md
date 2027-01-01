@@ -10,7 +10,9 @@ CREDIT-ZERO reads loan documents with an AI agent, scores default risk with a ca
 
 > Predictions are inputs. Decisions are the product.
 
+<!-- headline:start -->
 **Headline result:** on real Home Credit data, the model approves the same share of applicants as a traditional rule but earns **67% more profit**, because fewer of its approved loans default (4.7% against 7.8%). It also approves 72% of applicants with no credit bureau record, whom the rule rejects outright. The main downside is that it approves fewer under-30s, which the suggested policy addresses. See [Results](#results) and [Limitations](#limitations).
+<!-- headline:end -->
 
 ## Why
 
@@ -28,6 +30,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 
 ## Results
 
+<!-- results:start -->
 Measured on 46,127 test applicants. All cutoffs were chosen on separate validation data.
 
 | Policy | Approved | Thin-file approved | Under-30s approved | Default rate of approved | Profit (million currency units) |
@@ -45,16 +48,19 @@ The traditional rule needs a bureau record, nothing overdue, and loan repayments
 - **Repayment history helps thin-file applicants most.** It raises AUC by 0.023 for them (95% interval 0.014 to 0.033), against 0.007 for applicants with bureau history. The final model's AUC is 0.769 overall and 0.754 for thin-file applicants.
 - **The model is well calibrated.** It predicts an 8.0% default rate, and 8.1% actually defaulted.
 - **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 56.0% to 52.5% (tested at a 10% cutoff). So age stays in the model, and the gap is handled in the policy.
+<!-- results:end -->
 
 More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_log.md), and the [live demo](https://keatteoh99.github.io/credit-zero/demo/).
 
 ## Limitations
 
+<!-- limitations:start -->
 - **Selection bias.** Outcomes exist only for loans Home Credit had already approved, so results on a wider population could be worse.
 - **Assumed margin and losses.** Profit assumes an 8% net margin and a 60% loss on default. The model beat the rule in all nine combinations tested, but the amounts change a lot.
 - **Currency units, not RM.** Home Credit does not say which currency it used.
 - **Not Malaysian data.** The results show that the method works, not Malaysian default rates.
 - **Few true first-time borrowers.** Only 0.8% of applicants have neither bureau nor repayment history, so the model is unproven for them.
+<!-- limitations:end -->
 
 ## Data
 
@@ -80,8 +86,9 @@ credit-zero/
 ├── src/credit_zero/
 │   ├── data/             # loading and cleaning
 │   ├── features/         # feature engineering
-│   ├── models/           # training, calibration, explainability
-│   └── policy/           # decision rules and policy simulator
+│   ├── models/           # training, calibration, explainability, model registry
+│   ├── policy/           # decision rules and policy simulator
+│   └── pipeline.py       # runs every step with one command
 └── tests/
 ```
 
@@ -104,21 +111,24 @@ uv run pytest
 uv run jupyter lab notebooks/01_first_look.ipynb
 ```
 
-## Reproduce the real-data results
+## Reproduce everything
 
-With the Home Credit files in `data/raw/`:
+With the Home Credit files in `data/raw/`, one command rebuilds everything:
 
 ```bash
-uv run python scripts/build_features.py    # feature table
-uv run python scripts/train_real.py        # models a-e, calibration, fairness (about 3 minutes)
-uv run python scripts/age_ablation.py      # model without age
-uv run python scripts/policy_real.py       # policy comparison and chart
-uv run python scripts/build_demo_real.py   # demo page
+uv run python -m credit_zero.pipeline
 ```
+
+It validates the raw data, builds the features, trains and registers the model, checks the effect of age, runs the policy simulator, and rebuilds this page's results and the demo page. It stops at the first failure and ends with a summary of each step.
+
+- `--resume` skips steps whose input files and code have not changed.
+- `--skip-demo` leaves the demo page alone.
+
+Results always describe the champion model. If a newly trained model is not promoted, the pipeline says so and the published results stay as they are. Each step can also be run on its own from `scripts/`.
 
 ## How to view experiments
 
-Every run of `scripts/train_real.py` is recorded with MLflow on your own computer: settings, metrics, calibration table, top features, model card and the model itself. No server or account is needed.
+Every training run is recorded with MLflow on your own computer: settings, metrics, calibration table, top features, model card and the model itself. No server or account is needed.
 
 ```bash
 uv run mlflow ui    # then open http://127.0.0.1:5000

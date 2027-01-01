@@ -49,13 +49,8 @@ def previous_row_count(path: Path) -> int | None:
         return None
 
 
-def build_feature_table(
-    raw_dir: Path = RAW_DIR, output_path: Path = FEATURES_PATH
-) -> pd.DataFrame:
-    """Validate the raw files, build the feature table, validate it, save it and return it.
-
-    Nothing is saved if a check fails, so the last good table stays in place.
-    """
+def load_raw_tables(raw_dir: Path = RAW_DIR) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load and validate the applications, bureau and instalments files."""
     apps = load_validated(
         raw_dir / "application_train.csv", APPLICATION_SCHEMA, load_applications
     )
@@ -63,7 +58,19 @@ def build_feature_table(
     installments = load_validated(
         raw_dir / "installments_payments.csv", INSTALLMENTS_SCHEMA, load_installments
     )
+    return apps, bureau, installments
 
+
+def build_from_tables(
+    apps: pd.DataFrame,
+    bureau: pd.DataFrame,
+    installments: pd.DataFrame,
+    output_path: Path = FEATURES_PATH,
+) -> pd.DataFrame:
+    """Build the feature table, validate it, save it and return it.
+
+    Nothing is saved if a check fails, so the last good table stays in place.
+    """
     table = join_features(
         build_application_features(apps),
         build_bureau_features(bureau),
@@ -88,3 +95,10 @@ def build_feature_table(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_parquet(output_path, index=False)
     return table
+
+
+def build_feature_table(
+    raw_dir: Path = RAW_DIR, output_path: Path = FEATURES_PATH
+) -> pd.DataFrame:
+    """Both steps: load and validate the raw files, then build the table."""
+    return build_from_tables(*load_raw_tables(raw_dir), output_path)

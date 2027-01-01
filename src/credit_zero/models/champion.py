@@ -46,8 +46,8 @@ class PDModel:
             },
         )
 
-    def predict(self, applicants: pd.DataFrame) -> np.ndarray:
-        """PD per applicant. A category not seen in training is treated as missing."""
+    def raw_score(self, applicants: pd.DataFrame) -> np.ndarray:
+        """LightGBM's own score. A category not seen in training is treated as missing."""
         x = {}
         for f in self.features:
             if f in self.categories:
@@ -55,9 +55,15 @@ class PDModel:
                 x[f] = pd.Categorical(applicants[f].where(known), categories=self.categories[f])
             else:
                 x[f] = applicants[f].to_numpy(dtype=float)
-        raw = self.booster.predict(pd.DataFrame(x))
-        # Isotonic calibration is a line through known points, flat beyond both ends.
+        return self.booster.predict(pd.DataFrame(x))
+
+    def calibrate(self, raw: np.ndarray) -> np.ndarray:
+        """Isotonic calibration is a line through known points, flat beyond both ends."""
         return np.interp(raw, self.calibration_raw, self.calibration_pd)
+
+    def predict(self, applicants: pd.DataFrame) -> np.ndarray:
+        """Calibrated probability of default (PD) per applicant."""
+        return self.calibrate(self.raw_score(applicants))
 
     def save(self, folder: Path, metadata: dict) -> None:
         """Replace `folder` only once every file is written, so it is never half-finished."""
@@ -89,6 +95,36 @@ class PDModel:
             features=columns["features"],
             categories=columns["categories"],
         )
+
+    @staticmethod
+    def metadata(folder: Path) -> dict:
+        return read_json(folder / "metadata.json")
+
+
+def model_label(metadata: dict) -> dict:
+    """What the reports and the demo page say about the model behind them."""
+    return {
+        "name": metadata["model_name"],
+        "version": metadata["version"],
+        "commit": metadata["git_commit"],
+        "trained": metadata["date"][:10],
+    }
+
+
+def typical_applicant(train: pd.DataFrame, model: PDModel) -> pd.DataFrame:
+    """Input example: the median or most common value of each feature, so not a real person.
+
+    MLflow takes the expected column types from it, so whole-number columns must stay whole.
+    """
+    example = {}
+    for f in model.features:
+        if f in model.categories:
+            example[f] = [str(train[f].mode()[0])]
+        elif pd.api.types.is_integer_dtype(train[f]):
+            example[f] = [int(train[f].median())]
+        else:
+            example[f] = [float(train[f].median())]
+    return pd.DataFrame(example)
 
 
 def write_json(path: Path, content: dict) -> None:
