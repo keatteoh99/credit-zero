@@ -33,6 +33,10 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Fixed random seeds. Split once, by applicant, stratified on TARGET:
   70% train / 15% validation / 15% test. The test set is only used for final reporting.
 - Only use information available at application time. Watch for leakage.
+- Data rules live in `src/credit_zero/data/schemas.py`. If a raw column or feature is added or
+  changed, update its rule too. Hard rules stop the build; soft checks only print warnings.
+- Strict category checks apply to training only. At scoring time an unknown category must not crash
+  the API: refer the applicant, with a reason.
 - Report every model metric three ways: overall, thin-file, with history.
 - Prefer simple, readable code over clever code. The owner must be able to explain every line
   in an interview.

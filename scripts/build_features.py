@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from credit_zero.data.schemas import DataValidationError
 from credit_zero.features.build import (
     FEATURES_PATH,
     NON_FEATURE_COLUMNS,
@@ -13,7 +14,10 @@ from credit_zero.features.build import (
 
 
 def main() -> None:
-    table = build_feature_table()
+    try:
+        table = build_feature_table()
+    except DataValidationError as exc:
+        sys.exit(str(exc))
 
     print(f"\nSaved {FEATURES_PATH}")
     print(f"Rows:    {len(table):,}")
