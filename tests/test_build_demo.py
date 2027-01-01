@@ -42,6 +42,8 @@ def test_published_page_has_every_section_and_matches_the_reports():
     for section in ["summary", "policies", "cutoff-section", "age", "model", "limits", "applicant"]:
         assert f'id="{section}"' in page
     assert build.PLACEHOLDER not in page
+    assert 'href="favicon.svg"' in page
+    assert (ROOT / "demo" / "favicon.svg").exists()
     assert len(real["policies"]) == 5
     # Fails if the reports were regenerated but the page was not rebuilt.
     assert real["policies"] == policy["policies"]

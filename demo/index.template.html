@@ -3,385 +3,487 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CREDIT-ZERO demo</title>
-<meta name="claude:search" content="Results of a thin-file credit decisioning system on real Home Credit data. Compares a traditional lending rule with four model-based policies on approvals, defaults, profit and fairness by age, with a cutoff slider, calibration and limitations, then walks through simulated applicants from bank statement to credit memo.">
+<title>CREDIT-ZERO: credit decisioning for thin-file applicants</title>
+<meta name="description" content="Model review: a traditional lending rule compared with four model-based policies on Home Credit data, covering approvals, defaults, profit, fairness by age, model evaluation and limitations.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--mut:light-dark(#4a5b70,#9fb3c6);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#123552);--bandink:light-dark(#10223a,#eaf5fc);--org:#ff7a1a;--line:light-dark(#d7e3ec,#24405a);--soft:light-dark(#eef6fb,#11263b);--ok:light-dark(#1d7a46,#5fd08e);--bad:light-dark(#c43d0f,#ff8a4c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}h3{font-size:19px;margin-bottom:10px}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:44px 0}
-.lede{color:var(--mut);max-width:68ch;margin:0 0 22px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mut);font-size:13px}
-.num{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* Each colour has one job. blue: the model. orange: the traditional rule. teal: the recommended
+   policy. green, amber, red: approve, refer, decline. Light values are used for print only. */
+:root{
+  color-scheme:dark;
+  --bg:light-dark(#ffffff,#0e1626);
+  --panel:light-dark(#ffffff,#162136);
+  --ink:light-dark(#14202f,#e8eef7);
+  --mut:light-dark(#566273,#a3b1c6);
+  --rule:light-dark(#d5dbe3,#2b3a54);
+  --grid:light-dark(#e8ecf1,#22304a);
+  --grey:light-dark(#8490a0,#71819b);
+  --model:light-dark(#257de0,#338ced);
+  --trad:light-dark(#d9561a,#e76624);
+  --rec:light-dark(#008f74,#00a888);
+  --key:light-dark(#1b64be,#7db8f7);
+  --good:#0aac23;--warn:#fbb315;--bad:#dc3c3d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+td:not(:first-child),.readout dd,.bars .n,output,svg text{font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:190px minmax(0,960px);gap:0 48px;max-width:1246px;margin:0 auto;padding:0 24px}
+main{padding:56px 0 72px;min-width:0}
+h1{font-size:32px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;max-width:26em}
+h2{font-size:22px;line-height:1.35;font-weight:600;margin:0 0 12px}
+h3{font-size:16px;font-weight:600;margin:36px 0 8px}
+p,li,.cap{text-wrap:pretty}
+p,li{max-width:34em}
+p{margin:0 0 14px}
+ul{margin:0;padding-left:20px}li{margin:0 0 10px}li::marker{color:var(--grey)}
+a{color:var(--key);text-underline-offset:3px}
+section{border-top:1px solid var(--rule);margin-top:48px;padding-top:32px;scroll-margin-top:0}
+.subtitle{max-width:32em;font-size:18px;line-height:1.5;margin-bottom:24px}
+.small,.about{font-size:14px;line-height:1.55;color:var(--mut)}
+.about{margin:0}
+.small{margin:10px 0 0}
+
+/* section menu */
+.menu{position:sticky;top:0;align-self:start;padding:60px 0 24px;font-size:14px;line-height:1.4}
+.menu a{display:block;padding:8px 12px;color:var(--mut);text-decoration:none;border-radius:6px}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current]{color:var(--ink);background:var(--panel);font-weight:600}
+
+/* colour keys */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)}
+.model{--c:var(--model)}.trad{--c:var(--trad)}.rec{--c:var(--rec)}
+.approve{--c:var(--good)}.refer{--c:var(--warn)}.decline{--c:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 24px;margin:24px 0 0;font-size:14px;color:var(--mut)}
+
+/* key figures */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0 0}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.kpi h3{margin:0;font-size:14px;line-height:1.4;font-weight:400;color:var(--mut);min-height:2.8em}
+.kpi .big{font-size:30px;line-height:1.2;font-weight:600;margin:8px 0 12px}
+.kpi .row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-top:6px}
+.kpi .row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kpi .bar{height:8px}
+
+/* tables and figures */
+.wrap,figure{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+.wrap{overflow-x:auto;margin:28px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+caption,figcaption{text-align:left;font-size:14px;line-height:1.5;margin:0;padding:0 0 12px}
+.cap{display:block;max-width:34em}
+caption b,figcaption b{font-weight:600}
+th,td{padding:9px 0 9px 16px;text-align:right;vertical-align:top;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:8px}
+th:last-child,td:last-child{padding-right:8px}
+th{font-weight:600;color:var(--mut);vertical-align:bottom}
+thead tr:last-child th,th[rowspan]{border-bottom:1px solid var(--grey)}
+tbody tr:last-child td{border-bottom:0}
+.nw{white-space:nowrap}td.nw:first-child{padding-left:25px;text-indent:-17px}
+tr.rec td{background:color-mix(in srgb,var(--rec) 20%,var(--panel))}
+.key{color:var(--key);font-weight:600}
+.role{display:block;font-size:13px;color:var(--mut);text-indent:0}
+thead .span{text-align:center;border-bottom-color:var(--rule)}
+td.heat{background:color-mix(in srgb,var(--model) calc(var(--v)*1%),var(--panel))}
+figure{margin:28px 0 0}
+svg{display:block;width:100%}
+svg text{font-family:inherit;font-size:12px;fill:var(--mut)}
+.pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 20px;align-items:start}
+
+/* controls */
+.control{display:grid;grid-template-columns:auto minmax(120px,320px) 4em;gap:8px 16px;align-items:center;justify-content:start;margin-top:20px;font-size:14px}
+.pickrow{grid-template-columns:auto minmax(0,1fr)}
+.control output{font-weight:600;font-size:16px}
+input[type=range]{width:100%;margin:0;height:24px;accent-color:var(--model)}
+select{font:inherit;font-size:14px;max-width:100%;padding:8px 10px;color:var(--ink);background:var(--panel);border:1px solid var(--grey);border-radius:6px}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:16px 0 0;font-size:14px}
+.readout dt{color:var(--mut)}.readout dd{margin:0;font-weight:600;font-size:20px}
+.readout div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+
+/* horizontal bars */
+.bars{display:grid;gap:8px 16px;align-items:center;font-size:14px;line-height:1.4}
+.bars .n{text-align:right}
+.bars .m{color:var(--mut)}
+.imp{grid-template-columns:minmax(0,15em) minmax(0,9em) minmax(0,1fr) 3em}
+.shap{grid-template-columns:minmax(0,17em) minmax(0,1fr) minmax(0,1fr);column-gap:0}
+.shap>span:nth-child(3n+1){padding-right:16px}
+.shap .neg{border-right:1px solid var(--grey);display:flex;justify-content:flex-end}
+.bar{height:10px;background:var(--c,var(--model));border-radius:0 3px 3px 0}
+.neg .bar{border-radius:3px 0 0 3px}
+.pos .bar{background:var(--bad)}
+
+/* appendix */
+pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,Menlo,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+#s-stmt{max-height:280px}
+.decision{display:inline-flex;align-items:center;font-size:20px;margin:4px 0 10px}
+.decision .dot{width:12px;height:12px;margin-right:10px}
+.memo{white-space:pre-line;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin:14px 0;max-width:38em}
+.scale{position:relative;height:46px;max-width:720px;margin:26px 0 6px;font-size:13px;color:var(--mut)}
+.scale .zone{position:absolute;top:7px;height:6px;background:var(--c)}
+.scale .pt{position:absolute;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.scale span{position:absolute;top:22px;white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:1120px){
+  .layout{display:block;max-width:1008px}
+  main{padding-top:32px}
+  .menu{z-index:2;display:flex;gap:4px;overflow-x:auto;margin:0 -24px;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--rule);scrollbar-width:none}
+  .menu a{white-space:nowrap}
+  section{scroll-margin-top:52px}
+}
+@media(max-width:700px){
+  .layout{padding:0 18px}.menu{margin:0 -18px;padding:8px 12px}
+  main{padding:28px 0 48px}
+  h1{font-size:27px}.subtitle{font-size:17px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kpi{padding:14px 12px}.kpi .big{font-size:26px}
+  .wrap,figure{padding:14px 14px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .control{grid-template-columns:minmax(0,1fr) 4em}.control label{grid-column:1/-1}.pickrow{grid-template-columns:minmax(0,1fr)}
+  .wide{min-width:680px}
+  .wide td.nw:first-child{white-space:normal}
+  .wide th:first-child,.wide td:first-child{position:sticky;left:-14px;background:var(--panel);max-width:132px}
+  .wide tr.rec td:first-child{background:color-mix(in srgb,var(--rec) 20%,var(--panel))}
+  .wide caption{max-width:calc(100vw - 66px)}
+  .imp{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 2.6em}.imp>.m{display:none}.imp .src{display:block;color:var(--mut);font-size:13px}
+  .shap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+}
+.scrollnote,.src{display:none}
+@media(max-width:700px){.scrollnote,.src{display:block}}
+@media print{:root{color-scheme:light}.menu{display:none}.layout{display:block}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="layout">
+<nav class="menu" aria-label="Sections">
+  <a href="#summary">Summary</a>
+  <a href="#policies">Policy comparison</a>
+  <a href="#cutoff-section">Cutoff analysis</a>
+  <a href="#age">Fairness</a>
+  <a href="#model">Model evaluation</a>
+  <a href="#limits">Limitations</a>
+  <a href="#applicant">Applicant walkthrough</a>
+  <a href="#status">Status</a>
+</nav>
+<main>
 
-<style>
-.top{background:var(--band);color:var(--bandink);padding:40px 0 34px}
-.top h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch;margin:6px 0 14px}
-.top .k{font-size:15px;font-weight:600}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:24px 0 10px}
-.fig{background:light-dark(#ffffffcc,#0b1726aa);border-radius:12px;padding:14px 16px}
-.fig b{display:block;font:600 30px/1.1 Outfit,sans-serif}
-.fig b em{font-style:normal;color:var(--org)}
-.fig span{font-size:14px}
-.note{font-size:13px;opacity:.85;margin:6px 0 0}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:stretch}
-.flow div{flex:1 1 150px;background:light-dark(#10223a,#eaf5fc);color:light-dark(#fff,#10223a);border-radius:10px;padding:10px 12px;font-size:14px}
-.flow div b{display:block;font:600 16px Outfit,sans-serif}
-.flow div i{font-style:normal;opacity:.75;font-size:13px}
-</style>
-<style>
-.sum{font-size:17.5px;max-width:78ch;margin:0 0 12px}
-.sum:last-child{margin-bottom:0}
-.badge{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:3px 9px;margin-bottom:12px;background:var(--ink);color:var(--bg)}
-.badge.simd{background:var(--org);color:#10223a}
-.simbox{border-block:4px dashed var(--org);background:var(--soft)}
-.simbox .card{background:var(--bg)}
-.simbox .stmt,.simbox .memo{background:var(--soft)}
-tr.hl td{background:var(--soft)}
-.role{display:block;font-size:12.5px;font-weight:600;color:var(--mut)}
-.sub{display:block;font-size:12.5px;color:var(--mut)}
-.warn{border-left:4px solid var(--org);background:var(--soft);padding:12px 16px;border-radius:6px;margin-top:16px;max-width:88ch}
-.warn p{margin:6px 0 0}
-.limits{border:2px solid var(--org);border-radius:14px;padding:20px 22px}
-.limits ul{margin:0;padding-left:20px;max-width:88ch}.limits li{margin:7px 0}
-</style>
-<header class="top"><div class="w">
-  <div class="k">CREDIT-ZERO · results on real Home Credit data</div>
-  <h1 id="headline"></h1>
-  <div class="figs" id="figs"></div>
-  <p class="note" id="topnote"></p>
-</div></header>
+<header>
+  <h1>CREDIT-ZERO: credit decisioning for thin-file applicants</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <p class="about"><span id="about"></span> 31 December 2026. Teoh Chun Keat (<a href="https://github.com/keatteoh99/credit-zero">GitHub</a>).</p>
+</header>
 
-<section id="summary"><div class="w">
-  <h2>Summary for a Head of Credit</h2>
+<section id="summary">
+  <h2>Summary</h2>
+  <p class="legend" style="margin:0"><span><i class="dot model"></i>Model, equal approval</span><span><i class="dot trad"></i>Traditional rule</span></p>
+  <div class="kpis" id="kpis"></div>
+  <p class="small" id="kpinote" style="margin-bottom:24px"></p>
   <div id="sumtext"></div>
-</div></section>
+</section>
 
-<section id="policies" style="background:var(--soft)"><div class="w">
-  <span class="badge">Real data</span>
-  <h2>Five lending policies on the same applicants</h2>
-  <p class="lede" id="pol-lede"></p>
-  <div class="card scroll" style="background:var(--bg)">
-    <table class="stack"><thead><tr><th>Policy</th><th>Approved</th><th>Good borrowers approved</th><th>Thin-file approved</th><th>Default rate of approved</th><th>Profit</th><th>Profit vs rule (95% interval)</th></tr></thead><tbody id="pol"></tbody></table>
-    <p class="leg">Good borrowers are applicants who did repay. Money is in currency units, because Home Credit does not say which currency it used. M = million.</p>
+<section id="policies">
+  <h2>Policy comparison</h2>
+  <p id="pol-lede"></p>
+  <div class="wrap"><table class="wide"><caption id="t2c"></caption>
+    <thead><tr><th>Policy</th><th>Approved (%)</th><th>Of which half size (%)</th><th>Good borrowers approved (%)</th><th>Thin-file approved (%)</th><th>Default rate of approved (%)</th><th>Profit (M)</th><th>Profit vs rule (M)</th><th>95% interval (M)</th></tr></thead>
+    <tbody id="pol"></tbody></table></div>
+  <p class="small scrollnote">Scroll the table sideways to see all columns.</p>
+  <p class="small">Orange is the traditional rule, blue the model policies and teal the recommended policy. M = million currency units. Good borrowers are applicants who repaid. Thin-file applicants have no usable credit bureau record.</p>
+  <h3>Policy definitions</h3>
+  <ul id="defs"></ul>
+</section>
+
+<section id="cutoff-section">
+  <h2>Cutoff analysis</h2>
+  <p id="sim-lede"></p>
+  <figure><figcaption id="f1c"></figcaption>
+    <svg id="chart" height="320" role="img" aria-label="Profit by cutoff, with the traditional rule, the chosen cutoff and the inclusive referral band"></svg></figure>
+  <div class="control"><label for="cutoff">Approve if default risk is below</label>
+    <input type="range" id="cutoff" min="0" max="78" step="1"><output id="cutv" for="cutoff"></output></div>
+  <dl class="readout" id="ro"></dl>
+  <p class="small">The slider covers simple cutoffs, where every approved applicant receives the full amount. Results with half-size loans are in Table 1.</p>
+</section>
+
+<section id="age">
+  <h2>Fairness</h2>
+  <p id="age-lede"></p>
+  <div class="wrap"><table class="wide"><caption id="t3c"></caption><thead id="ageh"></thead><tbody id="ageb"></tbody></table></div>
+  <p class="small scrollnote">Scroll the table sideways to see all columns.</p>
+  <p class="small" id="agenote"></p>
+  <h3>Effect of removing age from the model</h3>
+  <p id="agefind"></p>
+</section>
+
+<section id="model">
+  <h2>Model evaluation</h2>
+  <p id="model-lede"></p>
+  <div class="wrap"><table class="wide"><caption id="t4c"></caption>
+    <thead><tr><th>Model</th><th>AUC, all</th><th>AUC, thin-file</th><th>AUC, with history</th><th>KS, all</th><th>Brier, all</th></tr></thead><tbody id="models"></tbody></table></div>
+  <p class="small scrollnote">Scroll the table sideways to see all columns.</p>
+  <p class="small">AUC: 0.5 is random ranking and 1.0 is perfect. KS measures the separation between good and bad borrowers. For Brier, lower is better.</p>
+  <div class="wrap" style="max-width:720px"><table><caption id="t5c"></caption>
+    <thead><tr><th>Applicants</th><th>AUC gain</th><th>95% interval</th></tr></thead><tbody id="gain"></tbody></table></div>
+  <div class="pair">
+    <figure><figcaption id="f2c"></figcaption><svg id="calchart" height="330" role="img" aria-label="Actual default rate against predicted default rate for ten groups of applicants"></svg></figure>
+    <div class="wrap"><table><caption id="t6c"></caption>
+      <thead><tr><th>Risk group</th><th>Predicted (%)</th><th>Actual (%)</th></tr></thead><tbody id="cal"></tbody></table></div>
   </div>
-</div></section>
+  <p class="small" id="calnote"></p>
+  <figure><figcaption id="f3c"></figcaption><div class="bars imp" id="imp"></div></figure>
+</section>
 
-<style>
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
-@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
-.ctl label{font-weight:600;display:block;margin-bottom:6px}
-input[type=range]{width:100%;height:44px;accent-color:var(--org)}
-.cut{font:600 44px/1 Outfit,sans-serif}
-.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.ro div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--mut)}
-.ro b{display:block;color:var(--ink);font:600 24px Outfit,sans-serif}
-#chart{width:100%;height:300px;display:block}
-.cmp td:first-child{font-weight:500}
-</style>
-<section id="cutoff-section"><div class="w">
-  <span class="badge">Real data</span>
-  <h2>Where to set the cutoff is a business decision</h2>
-  <p class="lede" id="sim-lede"></p>
-  <div class="sim">
-    <div class="ctl card">
-      <label for="cutoff">Approve applicants with a default risk below</label>
-      <div class="cut" id="cutv"></div>
-      <input type="range" id="cutoff" min="0" max="78" step="1" aria-describedby="cutv">
-      <div class="ro" id="ro"></div>
-    </div>
-    <div class="card">
-      <h3 id="chart-title"></h3>
-      <svg id="chart" role="img" aria-label="Profit by cutoff, with the traditional rule, the chosen cutoff and the referral band"></svg>
-      <p class="leg"><i style="background:var(--org);opacity:.35;margin-left:0"></i>Inclusive referral: half-size loans in this band</p>
-    </div>
-  </div>
-  <p class="leg" style="max-width:88ch">The slider shows simple cutoffs, where everyone below the line gets the full amount. The effect of half-size loans is in the policy table above.</p>
-</div></section>
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul id="limlist"></ul>
+</section>
 
-<section id="age" style="background:var(--soft)"><div class="w">
-  <span class="badge">Real data</span>
-  <h2>Younger applicants are approved less often</h2>
-  <p class="lede">Share of each age group approved, in full or at half size. The smaller number is the share of good borrowers approved.</p>
-  <div class="card scroll" style="background:var(--bg)">
-    <table class="stack"><thead id="ageh"></thead><tbody id="ageb"></tbody></table>
-    <p class="leg" id="agenote"></p>
-  </div>
-  <div class="warn" style="background:var(--bg)"><b>Removing age from the model made this worse</b><p id="agefind"></p></div>
-</div></section>
+<section id="applicant">
+  <h2>Appendix: simulated applicant walkthrough</h2>
+  <p><b>All data in this appendix is simulated.</b> The applicants are not real and amounts are in RM. Home Credit has no bank statements, so the document steps need generated ones. The appendix uses a separate model and separate cutoffs from the results above.</p>
+  <p>The system runs five steps: read the bank statement (rule-based parser), score the risk (calibrated LightGBM), explain the score (SHAP), decide (policy cutoffs), and write the memo (template, checked for unsupported numbers).</p>
+  <div class="control pickrow"><label for="pick">Simulated applicant</label><div><select id="pick"></select></div></div>
 
-<style>
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
-.bars{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:6px 10px;align-items:center;font-size:14px}
-.bar{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.bar div{height:100%;border-radius:4px}
-.cal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13.5px}
-.cal .pair div{height:9px;border-radius:3px;margin:2px 0}
-.leg{font-size:13px;color:var(--mut);margin:10px 0 0}
-.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
-</style>
-<section id="model"><div class="w">
-  <span class="badge">Real data</span>
-  <h2>Repayment history helps thin-file applicants most</h2>
-  <p class="lede" id="model-lede"></p>
-  <div class="grid2">
-    <div class="card scroll"><h3>Five models on the same test set</h3>
-      <table class="stack"><thead><tr><th>Model</th><th>AUC</th><th>Thin-file AUC</th><th>AUC with history</th><th>KS</th><th>Brier</th></tr></thead><tbody id="models"></tbody></table>
-      <p class="leg">AUC: 0.5 is a coin flip, 1.0 is perfect. KS: separation between good and bad borrowers. Brier: lower is better.</p></div>
-    <div class="card"><h3>Predicted risk matches what happened</h3><div class="cal" id="cal"></div>
-      <p class="leg"><i style="background:var(--sky);margin-left:0"></i>Predicted default rate<i style="background:var(--org)"></i>Actual default rate, per group of applicants</p>
-      <p class="leg" id="calnote"></p></div>
-    <div class="card"><h3>What drives the risk score</h3><div class="bars" id="imp"></div>
-      <p class="leg"><i style="background:var(--ink);margin-left:0"></i>Application<i style="background:var(--sky)"></i>Credit bureau<i style="background:var(--org)"></i>Repayment history</p></div>
-    <div class="card scroll"><h3>Accuracy added by repayment history</h3>
-      <table class="stack"><thead><tr><th>Applicants</th><th>AUC gain</th><th>95% interval</th></tr></thead><tbody id="gain"></tbody></table>
-      <p class="leg">All features (c) compared with application and bureau features only (e).</p></div>
-  </div>
-</div></section>
+  <h3>Step 1. Bank statement</h3>
+  <p class="small" id="s-tag" style="margin:0 0 10px"></p>
+  <pre id="s-stmt" tabindex="0" aria-label="Simulated bank statement"></pre>
+  <h3>Step 2. Extracted fields</h3>
+  <div id="s-ext"></div>
+  <h3>Steps 3 and 4. Risk score and reasons</h3>
+  <div id="s-risk"></div>
+  <h3>Step 5. Decision and memo</h3>
+  <div id="s-dec"></div>
+  <h3>Extraction accuracy across all simulated statements</h3>
+  <div class="wrap" style="margin-top:12px;max-width:480px"><table><caption id="ta2c"></caption>
+    <thead><tr><th>Field</th><th>Read correctly (%)</th></tr></thead><tbody id="ext"></tbody></table></div>
+  <div id="ext2" style="margin-top:18px"></div>
+</section>
 
-<section id="limits" style="padding-top:0"><div class="w">
-  <div class="limits"><h2>Limitations</h2><ul id="limlist"></ul></div>
-</div></section>
+<section id="status">
+  <h2>Status and reproduction</h2>
+  <h3 style="margin-top:0">Built on real data</h3>
+  <ul>
+    <li>Features from three Home Credit tables, with a check that removes records dated after the application</li>
+    <li>Five risk models, with calibration and a held-out test set</li>
+    <li>Policy simulator, with cutoffs chosen on validation data and results measured on test data</li>
+    <li>Fairness checks by age and gender</li></ul>
+  <h3>Placeholders to be replaced</h3>
+  <ul>
+    <li>The statement reader is a rule-based parser. Phase 3 replaces it with an LLM agent, which must handle the scanned layout the parser cannot read</li>
+    <li>The memo is a template. Phase 4 replaces it with an LLM, subject to the same number check</li>
+    <li>There is no serving, monitoring or deployment yet. These are Phases 2 and 5</li></ul>
+  <h3>Reproducing the results</h3>
+  <p>With the Home Credit files in data/raw:</p>
+  <pre>uv sync
+uv run python scripts/build_features.py
+uv run python scripts/train_real.py
+uv run python scripts/age_ablation.py
+uv run python scripts/policy_real.py
+uv run python scripts/build_demo_real.py</pre>
+  <p class="small">The simulated walkthrough comes from scripts/run_demo.py and needs no download.</p>
+</section>
 
-<style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chips button{font:500 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
-.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.chips button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px}
-.card .tag{font-size:13px;color:var(--mut);margin:-4px 0 10px}
-.stmt{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:8px;padding:10px;margin:0;max-height:300px}
-.flag{border-left:4px solid var(--org);background:var(--soft);padding:8px 12px;border-radius:6px;margin-top:12px;font-size:14px}
-.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-.pd{font:600 54px/1 Outfit,sans-serif}
-.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ok) 0 var(--a),#e8b21a var(--a) var(--d),var(--bad) var(--d));margin:14px 0 4px}
-.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
-.gl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
-.sh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 8px;font-size:13.5px;margin-top:14px}
-.sh .l{text-align:right;color:var(--mut)}
-.sh .neg,.sh .pos{height:12px}
-.sh .neg{display:flex;justify-content:flex-end}
-.sh .neg div{background:var(--sky);height:100%;border-radius:3px 0 0 3px}
-.sh .pos div{background:var(--org);height:100%;border-radius:0 3px 3px 0}
-.shh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:12.5px;color:var(--mut);gap:8px;margin-top:10px}
-.dec{display:inline-block;font:600 26px Outfit,sans-serif;padding:6px 16px;border-radius:10px;color:#fff}
-.memo{white-space:pre-wrap;font-size:14.5px;background:var(--soft);border-radius:8px;padding:12px;margin:0}
-</style>
-<section id="applicant" class="simbox"><div class="w">
-  <span class="badge simd">Simulated data</span>
-  <h2>Follow one simulated applicant through the system</h2>
-  <p class="lede">Everything in this section is made up, including the applicants, and amounts are in RM. Home Credit has no bank statements, so the document steps need simulated ones. It uses a separate model and separate cutoffs from the real results above.</p>
-  <div class="flow" style="margin:0 0 22px">
-    <div><b>Read the statement</b><i>AI layer · stand-in parser</i></div>
-    <div><b>Score the risk</b><i>ML · LightGBM, calibrated</i></div>
-    <div><b>Explain it</b><i>ML · SHAP reason codes</i></div>
-    <div><b>Decide</b><i>Policy engine · cutoffs</i></div>
-    <div><b>Write the memo</b><i>AI layer · checked for invented numbers</i></div>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Choose a simulated applicant"></div>
-  <div class="steps">
-    <div class="card"><h3>The bank statement</h3><p class="tag" id="s-tag"></p><pre class="stmt" id="s-stmt"></pre></div>
-    <div class="card"><h3>What the AI layer read from it</h3><p class="tag">Checked against the true values the statement was generated from</p><div id="s-ext"></div></div>
-    <div class="card"><h3>Risk score and the reasons behind it</h3><p class="tag">Calibrated probability of default, explained with SHAP</p><div id="s-risk"></div></div>
-    <div class="card"><h3>Decision and memo</h3><p class="tag" id="d-tag"></p><div id="s-dec"></div></div>
-    <div class="card"><h3>The statement reader, checked against the truth</h3><p class="tag" id="ext-tag"></p><div class="bars" id="ext"></div></div>
-    <div class="card"><h3>What the checks found</h3><div id="ext2" style="font-size:14.5px"></div></div>
-  </div>
-</div></section>
-
-<style>
-.real{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.real ul{margin:0;padding-left:20px}.real li{margin:4px 0}
-.cmd{font:13.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:10px 12px;border-radius:8px}
-</style>
-<section><div class="w">
-  <h2>What is real here, and what comes next</h2>
-  <div class="real">
-    <div><h3>Real data, working code</h3><ul>
-      <li>Features from three Home Credit tables, with a check that removes records dated after the application</li>
-      <li>Five risk models, with calibration and a held-out test set</li>
-      <li>Policy simulator, with cutoffs chosen on validation data and results measured on test data</li>
-      <li>Fairness checks by age and gender</li></ul></div>
-    <div><h3>Stand-ins, replaced in later phases</h3><ul>
-      <li>The statement reader is a rule-based parser. Phase 3 replaces it with an LLM agent, and the scanned layout it cannot read is what that agent must handle</li>
-      <li>The memo is a template. Phase 4 replaces it with an LLM, kept honest by the same number check</li>
-      <li>There is no serving, monitoring or deployment yet. Those are Phases 2 and 5</li></ul></div>
-    <div><h3>Run it yourself</h3><p style="margin-top:0">With the Home Credit files in data/raw:</p>
-      <div class="cmd">uv sync<br>uv run python scripts/build_features.py<br>uv run python scripts/train_real.py<br>uv run python scripts/age_ablation.py<br>uv run python scripts/policy_real.py<br>uv run python scripts/build_demo_real.py</div>
-      <p style="font-size:14px;color:var(--mut)">The simulated walkthrough comes from scripts/run_demo.py and needs no download.</p></div>
-  </div>
-</div></section>
-
+</main>
+</div>
 <script>
 /*DATA*/
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=(x,d=1)=>(x*100).toFixed(d)+'%';
-const rm=x=>(x<0?'-':'')+'RM'+Math.abs(x).toLocaleString('en-MY',{maximumFractionDigits:0});
-const mil=x=>(x<0?'-':'')+Math.round(Math.abs(x)/1e6).toLocaleString('en-US')+'M';
+const num=(x,d=1)=>(x*100).toFixed(d);
+const pct=(x,d=1)=>num(x,d)+'%';
 const edge=x=>+(x*100).toFixed(2)+'%';
-const smil=x=>(x>=0?'+':'')+mil(x);
+const int=x=>x.toLocaleString('en-US');
+const rm=x=>(x<0?'-':'')+'RM'+Math.abs(x).toLocaleString('en-MY',{maximumFractionDigits:0});
+const mil=x=>int(Math.round(x/1e6));
+const cap=(id,label,text)=>$(id).innerHTML=`<span class="cap"><b>${label}.</b> ${text}</span>`;
 const R=D.policy.rules;
 
-/* ---------- real results ---------- */
+/* ---------- summary ---------- */
 const P=REAL.policies,rule=P['Traditional rule'],eq=P['Model, equal approval'],bc=P['Model, best cutoff'],inc=P['Inclusive referral'],cau=P['Cautious referral'];
 const C=REAL.cutoffs,A=REAL.assumptions,more=eq.overall.profit/rule.overall.profit-1;
 const u30=p=>p.groups['under 30'],thin=p=>p.groups.thin_file;
-$('headline').textContent=`Same approval rate, ${pct(more,0)} more profit, and a yes for thin-file borrowers`;
-$('figs').innerHTML=[
- [`${mil(rule.overall.profit)} → <em>${mil(eq.overall.profit)}</em>`,`Profit in currency units, with ${pct(eq.overall.approval_rate,0)} approved by both`],
- [`${pct(rule.overall.default_rate_approved)} → <em>${pct(eq.overall.default_rate_approved)}</em>`,'Approved loans that default'],
- [`${pct(thin(rule).approval_rate,0)} → <em>${pct(thin(eq).approval_rate,0)}</em>`,'Thin-file applicants approved (no credit bureau record)'],
- [`${pct(u30(rule).approval_rate,0)} → <em>${pct(u30(eq).approval_rate,0)}</em>`,'Under-30s approved: the main downside, eased by the suggested policy']
-].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
-$('topnote').textContent=`Traditional rule → model at equal approval, on ${REAL.n_test.toLocaleString('en-US')} applicants the model never saw in training. Traditional rule: has a bureau record, nothing overdue, and loan repayments under 35% of income.`;
-
+$('subtitle').innerHTML=`At the traditional rule's approval rate, the model policy increases profit by <span class="key">${pct(more,0)}</span> and approves <span class="key">${pct(thin(eq).approval_rate,0)}</span> of thin-file applicants.`;
+$('about').textContent=`About this analysis: Home Credit Default Risk data, a non-Malaysian proxy. Results are for ${int(REAL.n_test)} held-out test applicants, and amounts are in currency units (the currency is not disclosed).`;
 const [n0,n1]=REAL.near_peak_range;
 $('sumtext').innerHTML=[
- `At the same approval rate as the traditional rule, the model earns <b>${pct(more,0)} more profit</b>, because it chooses better borrowers: ${pct(eq.overall.default_rate_approved)} of approved loans default instead of ${pct(rule.overall.default_rate_approved)}. It also approves ${pct(thin(eq).approval_rate,0)} of applicants with no credit bureau record, whom the rule rejects outright.`,
- `The main concern is <b>age</b>. At equal approval, only ${pct(u30(eq).approval_rate,0)} of under-30s are approved, against ${pct(u30(rule).approval_rate,0)} under the rule.`,
- `We suggest the <b>inclusive referral</b> policy: approve below a ${pct(C.best)} default risk, and offer half-size loans up to ${edge(C.inclusive[1])}. It approves ${pct(inc.overall.approval_rate)} of applicants, including ${pct(u30(inc).approval_rate,0)} of under-30s and ${pct(thin(inc).approval_rate,0)} of thin-file applicants. That costs about ${pct(1-inc.overall.profit/bc.overall.profit,0)} of profit compared with the cutoff alone.`,
- `Profit stays within 4% of its peak for any cutoff from ${pct(n0)} to ${pct(n1)}, so there is room to choose by risk appetite. The profit figures rest on assumed margins and loss rates, so use them to compare policies, not as forecasts.`
-].map(t=>`<p class="sum">${t}</p>`).join('');
+ `At the same approval rate as the traditional rule, the model policy earns ${pct(more,0)} more profit because it selects lower-risk borrowers: ${pct(eq.overall.default_rate_approved)} of approved loans default, compared with ${pct(rule.overall.default_rate_approved)}. It approves ${pct(thin(eq).approval_rate,0)} of applicants with no credit bureau record. The rule declines all of them.`,
+ `The main concern is age. At equal approval, the model policy approves ${pct(u30(eq).approval_rate,0)} of applicants under 30, compared with ${pct(u30(rule).approval_rate,0)} under the rule.`,
+ `We recommend the inclusive referral policy: approve below a ${pct(C.best)} default risk, and offer half-size loans up to ${edge(C.inclusive[1])}. It approves ${pct(inc.overall.approval_rate)} of applicants, including ${pct(u30(inc).approval_rate,0)} of those under 30 and ${pct(thin(inc).approval_rate,0)} of thin-file applicants. It earns about ${pct(1-inc.overall.profit/bc.overall.profit,0)} less profit than the ${pct(C.best)} cutoff alone.`,
+ `Profit stays within 4% of its peak for cutoffs from ${pct(n0)} to ${pct(n1)}, so the cutoff can be set by risk appetite. Profit depends on assumed margins and loss rates. The figures are suitable for comparing policies, not for forecasting.`
+].map(t=>`<p>${t}</p>`).join('');
+$('kpinote').textContent=`Both policies approve about ${pct(eq.overall.approval_rate,0)} of applicants. The model policy has fewer defaults and higher profit, but approves fewer applicants under 30.`;
+$('kpis').innerHTML=[
+ ['Profit (million currency units)',p=>p.overall.profit,mil],
+ ['Default rate of approved loans',p=>p.overall.default_rate_approved,pct],
+ ['Thin-file applicants approved',p=>thin(p).approval_rate,pct],
+ ['Applicants under 30 approved',p=>u30(p).approval_rate,pct]
+].map(([l,f,fm])=>{const m=f(eq),q=f(rule),mx=Math.max(m,q),row=(c,n,v)=>`<div class="row"><span>${n}</span><div><div class="bar ${c}" style="width:${v/mx*100}%"></div></div><span>${fm(v)}</span></div>`;
+ return `<div class="kpi"><h3>${l}</h3><div class="big">${fm(m)}</div>${row('model','Model',m)}${row('trad','Rule',q)}</div>`}).join('');
 
-$('pol-lede').textContent=`All cutoffs were chosen on separate validation data, then measured on ${REAL.n_test.toLocaleString('en-US')} test applicants.`;
-const roles={'Model, equal approval':'Headline comparison','Inclusive referral':'Suggested policy'};
-const what={'Traditional rule':'Bureau record, nothing overdue, repayments under 35% of income','Model, best cutoff':`Approve below ${pct(C.best)} risk`,'Model, equal approval':'Same approval rate as the rule','Cautious referral':`Half-size loans from ${edge(C.cautious[0])} to ${edge(C.cautious[1])} risk`,'Inclusive referral':`Half-size loans from ${edge(C.inclusive[0])} to ${edge(C.inclusive[1])} risk`};
-$('pol').innerHTML=Object.entries(P).map(([n,p])=>{const o=p.overall,g=p.profit_vs_rule;return `<tr${roles[n]?' class="hl"':''}><td><b>${esc(n)}</b>${roles[n]?`<span class="role">${roles[n]}</span>`:''}<span class="sub">${what[n]}</span></td><td class="num">${pct(o.approval_rate)}${o.reduced_rate?`<span class="sub">${pct(o.reduced_rate)} at half size</span>`:''}</td><td class="num">${pct(o.good_approval_rate)}</td><td class="num">${pct(thin(p).approval_rate)}</td><td class="num">${pct(o.default_rate_approved)}</td><td class="num">${mil(o.profit)}</td><td class="num">${p===rule?'–':`${smil(g.gain)}<span class="sub">${mil(g.low)} to ${mil(g.high)}</span>`}</td></tr>`}).join('');
+/* ---------- policies ---------- */
+$('pol-lede').textContent=`Five policies are applied to the same ${int(REAL.n_test)} test applicants. All cutoffs were chosen on separate validation data.`;
+cap('t2c','Table 1','All four model policies earn more than the traditional rule. Inclusive referral approves the most applicants, at a small cost in profit.');
+const hue=p=>p===rule?'trad':p===inc?'rec':'model';
+const roles={'Model, equal approval':'Main comparison','Inclusive referral':'Recommended'};
+$('pol').innerHTML=Object.entries(P).map(([n,p])=>{const o=p.overall,g=p.profit_vs_rule;return `<tr${p===inc?' class="rec"':''}><td class="nw"><i class="dot ${hue(p)}"></i>${esc(n)}${roles[n]?`<span class="role">${roles[n]}</span>`:''}</td><td>${num(o.approval_rate)}</td><td>${num(o.reduced_rate)}</td><td>${num(o.good_approval_rate)}</td><td>${num(thin(p).approval_rate)}</td><td>${num(o.default_rate_approved)}</td><td${p===inc?' class="key"':''}>${mil(o.profit)}</td><td>${p===rule?'–':'+'+mil(g.gain)}</td><td class="nw">${p===rule?'–':`${mil(g.low)} to ${mil(g.high)}`}</td></tr>`}).join('');
+$('defs').innerHTML=[
+ ['Traditional rule','has a bureau record, nothing overdue, and loan repayments under 35% of income.'],
+ ['Model, best cutoff',`approve below a ${pct(C.best)} default risk, the cutoff with the highest profit on validation data.`],
+ ['Model, equal approval','approve the lowest-risk applicants, at the same approval rate as the traditional rule.'],
+ ['Cautious referral',`as the best cutoff, but with half-size loans from ${edge(C.cautious[0])} to ${edge(C.cautious[1])} risk.`],
+ ['Inclusive referral',`as the best cutoff, plus half-size loans from ${edge(C.inclusive[0])} to ${edge(C.inclusive[1])} risk.`]
+].map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');
 
-/* age */
-const names=Object.keys(P),bands=['under 30','30-39','40-49','50-59','60+'];
-$('ageh').innerHTML=`<tr><th>Age</th>${names.map(n=>`<th>${esc(n)}</th>`).join('')}</tr>`;
-$('ageb').innerHTML=bands.map(b=>`<tr><td>${b==='under 30'?'Under 30':b}</td>${names.map(n=>{const g=P[n].groups[b];return `<td class="num">${pct(g.approval_rate)}<span class="sub">${pct(g.good_approval_rate)} of good</span></td>`}).join('')}</tr>`).join('');
-$('agenote').textContent=`Cautious referral approves the same people as the best cutoff, but fewer get the full amount: ${pct(u30(cau).full_rate,0)} of under-30s, against ${pct(u30(bc).full_rate,0)}.`;
-const ag=REAL.age_removed;
-$('agefind').textContent=`We retrained the model without age and approved the same number of people. Under-30 approval fell from ${pct(ag.under_30_with_age)} to ${pct(ag.under_30_without_age)}, and overall AUC fell by ${Math.abs(ag.auc_change.gain).toFixed(3)}. A likely reason is that features such as years in a job also reflect age: with age, the model can tell that a short work history is normal for a young person. So we kept age and handle the gap through the lending policy. This test used a ${pct(ag.cutoff,0)} cutoff, so its approval rates differ from the table.`;
-
-/* cutoff slider */
+/* ---------- cutoff analysis ---------- */
 const sw=REAL.sweep,slider=$('cutoff');slider.max=sw.length-1;
 const chosen=sw.reduce((a,b)=>Math.abs(b.cutoff-C.best)<Math.abs(a.cutoff-C.best)?b:a);slider.value=sw.indexOf(chosen);
-$('chart-title').textContent=`Profit on the ${REAL.n_test.toLocaleString('en-US')} test applicants, by cutoff`;
-$('sim-lede').textContent=`Move the cutoff. Lower is safer but turns away good customers; higher lends to more people but takes more losses. The ${pct(C.best)} cutoff was chosen on validation data, so it is close to the peak here but not exactly on it. A loan breaks even at a default risk of ${pct(A.break_even_pd)}, assuming an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss when a borrower defaults.`;
+$('sim-lede').textContent=`A lower cutoff reduces losses but declines more good borrowers. A higher cutoff approves more applicants but increases losses. A loan breaks even at a default risk of ${pct(A.break_even_pd)}, assuming an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss on default. The ${pct(C.best)} cutoff was chosen on validation data, so it is close to the test peak but not exactly on it.`;
+cap('f1c','Figure 1',`Profit is nearly flat for cutoffs from ${pct(n0)} to ${pct(n1)}, and stays above the traditional rule for all cutoffs from ${pct(sw.find((s,i)=>sw.slice(i).every(q=>q.profit>rule.overall.profit)).cutoff)} upwards. Profit in million currency units, test set.`);
 const svg=$('chart');
 function draw(){
- const W=svg.clientWidth||600,H=300,l=58,r=16,t=34,b=40,c=sw[+slider.value];
- const x0=0,x1=.4,y1=Math.max(...sw.map(s=>s.profit))*1.05;
- const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(1-v/y1)*(H-t-b);
+ const W=svg.clientWidth||900,H=320,l=44,r=8,t=30,b=44,c=sw[+slider.value];
+ const y1=Math.max(...sw.map(s=>s.profit))*1.05,X=v=>l+v/.4*(W-l-r),Y=v=>t+(1-v/y1)*(H-t-b);
  const path=sw.map((s,k)=>(k?'L':'M')+X(s.cutoff).toFixed(1)+' '+Y(s.profit).toFixed(1)).join('');
- const yt=[0,.25,.5,.75,1].map(v=>v*1e9).filter(v=>v<=y1),xt=W<460?[0,.1,.2,.3,.4]:[0,.05,.1,.15,.2,.25,.3,.35,.4];
- const rb=rule.overall.profit,[b0,b1]=C.inclusive;
- svg.innerHTML=`<rect x="${X(b0)}" y="${t}" width="${X(b1)-X(b0)}" height="${H-t-b}" fill="var(--org)" opacity=".18"/>
- ${yt.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${mil(v)}</text>`).join('')}
- ${xt.map(v=>`<text x="${X(v)}" y="${H-b+18}" text-anchor="middle" font-size="12" fill="var(--mut)">${Math.round(v*100)}%</text>`).join('')}
- <text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mut)">Cutoff: approve if risk is below</text>
- <line x1="${l}" x2="${W-r}" y1="${Y(rb)}" y2="${Y(rb)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 4"/>
- <text x="${W-r}" y="${Y(rb)+16}" text-anchor="end" font-size="12" fill="var(--ink)">Traditional rule: ${mil(rb)}</text>
- <line x1="${X(C.best)}" x2="${X(C.best)}" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-dasharray="2 4"/>
- <text x="${X(C.best)}" y="${t-10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Chosen on validation: ${pct(C.best)}</text>
- <path d="${path}" fill="none" stroke="var(--sky)" stroke-width="2.5" stroke-linejoin="round"/>
- <circle cx="${X(c.cutoff)}" cy="${Y(c.profit)}" r="7" fill="var(--org)" stroke="var(--bg)" stroke-width="2"/>`;
+ const yt=[0,.25,.5,.75,1].map(v=>v*1e9).filter(v=>v<=y1),xt=W<500?[0,.1,.2,.3,.4]:[0,.05,.1,.15,.2,.25,.3,.35,.4];
+ const rb=rule.overall.profit,[b0,b1]=C.inclusive,at=sw.find(s=>s.cutoff>=.3);
+ svg.innerHTML=`<rect x="${X(b0)}" y="${t}" width="${X(b1)-X(b0)}" height="${H-t-b}" fill="var(--rec)" opacity=".2"/>
+ ${yt.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--grey)'}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${mil(v)}</text>`).join('')}
+ ${xt.map(v=>`<text x="${X(v)}" y="${H-b+18}" text-anchor="${v===.4?'end':'middle'}">${Math.round(v*100)}%</text>`).join('')}
+ <text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">Cutoff (approve if default risk is below)</text>
+ <text x="${X(b1)+8}" y="${Y(0)-10}">Inclusive referral band</text>
+ <line x1="${l}" x2="${W-r}" y1="${Y(rb)}" y2="${Y(rb)}" stroke="var(--trad)" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="${W-r}" y="${Y(rb)+17}" text-anchor="end">Traditional rule, ${mil(rb)}</text>
+ <line x1="${X(C.best)}" x2="${X(C.best)}" y1="${t}" y2="${H-b}" stroke="var(--grey)"/>
+ <text x="${X(C.best)}" y="${t-10}" text-anchor="middle">Chosen on validation, ${pct(C.best)}</text>
+ <path d="${path}" fill="none" stroke="var(--model)" stroke-width="2.25" stroke-linejoin="round"/>
+ <text x="${X(.385)}" y="${Y(at.profit)+20}" text-anchor="end" style="fill:var(--ink)">Model policy</text>
+ <circle cx="${X(c.cutoff)}" cy="${Y(c.profit)}" r="6" fill="var(--model)" stroke="var(--ink)" stroke-width="2"/>`;
 }
 function upd(){
  const c=sw[+slider.value];
- $('cutv').textContent=pct(c.cutoff);
- slider.setAttribute('aria-valuetext',pct(c.cutoff));
- $('ro').innerHTML=[[pct(c.approval_rate,0),'of applicants approved'],[pct(c.thin_file_approval_rate,0),'of thin-file applicants approved'],[pct(c.default_rate_approved),'of approved loans default'],[mil(c.profit),`profit; the traditional rule earns ${mil(rule.overall.profit)}`]].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
+ $('cutv').textContent=pct(c.cutoff);slider.setAttribute('aria-valuetext',pct(c.cutoff));
+ $('ro').innerHTML=[['Approved',pct(c.approval_rate)],['Thin-file approved',pct(c.thin_file_approval_rate)],['Default rate of approved',pct(c.default_rate_approved)],[`Profit (M); rule ${mil(rule.overall.profit)}`,mil(c.profit)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  draw();
 }
 slider.addEventListener('input',upd);
 new ResizeObserver(draw).observe(svg);
 upd();
 
-/* model evidence */
-const M=REAL.models,G=REAL.repayment_history_auc_gain,sg=x=>(x>=0?'+':'')+x.toFixed(3);
-$('model-lede').textContent=`Adding repayment history on earlier loans raises AUC by ${G.thin_file.gain.toFixed(3)} for thin-file applicants, against ${G.with_history.gain.toFixed(3)} for those with bureau history. No model uses gender or family status.`;
-$('models').innerHTML=['a','b','c','d','e'].map(k=>{const m=M[k];return `<tr${k==='c'?' class="hl"':''}><td>${k}. ${esc(m.name)}${k==='c'?'<span class="role">Used in the policies</span>':''}</td><td class="num">${m.overall.auc.toFixed(3)}</td><td class="num">${m.thin_file.auc.toFixed(3)}</td><td class="num">${m.with_history.auc.toFixed(3)}</td><td class="num">${m.overall.ks.toFixed(3)}</td><td class="num">${m.overall.brier.toFixed(4)}</td></tr>`}).join('');
-$('gain').innerHTML=[['overall','All'],['thin_file','Thin-file'],['with_history','With bureau history']].map(([k,n])=>`<tr${k==='thin_file'?' class="hl"':''}><td>${n}</td><td class="num">${sg(G[k].gain)}</td><td class="num">${sg(G[k].low)} to ${sg(G[k].high)}</td></tr>`).join('');
-const cm=Math.max(...REAL.calibration.map(c=>Math.max(c.predicted,c.observed)));
-$('cal').innerHTML=REAL.calibration.map(c=>`<span class="num" style="color:var(--mut)">${pct(c.predicted)} vs ${pct(c.observed)}</span><div class="pair"><div style="width:${c.predicted/cm*100}%;background:var(--sky)"></div><div style="width:${c.observed/cm*100}%;background:var(--org)"></div></div>`).join('');
-const cs=REAL.calibration_by_segment.thin_file;
-$('calnote').textContent=`For thin-file applicants, risk is slightly overestimated: ${pct(cs.predicted)} predicted, ${pct(cs.actual)} actual.`;
-const im=REAL.top_features.slice(0,12),imx=im[0].mean_abs_shap,src={application:'var(--ink)',bureau:'var(--sky)',installments:'var(--org)'};
-$('imp').innerHTML=im.map(x=>`<span>${esc(x.label)}</span><div class="bar"><div style="width:${x.mean_abs_shap/imx*100}%;background:${src[x.source]}"></div></div><span class="num" style="color:var(--mut)">${x.mean_abs_shap.toFixed(2)}</span>`).join('');
+/* ---------- fairness ---------- */
+const names=Object.keys(P),bands=['under 30','30-39','40-49','50-59','60+'];
+$('age-lede').textContent=`Every model policy approves younger applicants less often than older ones. The gap reflects different default rates by age, but it also means more good borrowers under 30 are declined.`;
+cap('t3c','Table 2',`At equal approval, ${pct(u30(eq).approval_rate)} of applicants under 30 are approved, compared with ${pct(eq.groups['60+'].approval_rate)} of those aged 60 and over. Percentage approved, in full or at half size.`);
+$('ageh').innerHTML=`<tr><th rowspan="2">Age</th>${names.map(n=>`<th colspan="2" class="span"><i class="dot ${hue(P[n])}"></i>${esc(n)}</th>`).join('')}</tr><tr>${names.map(()=>'<th style="text-align:right;padding-left:18px">All (%)</th><th>Good (%)</th>').join('')}</tr>`;
+$('ageb').innerHTML=bands.map(b=>`<tr><td>${b==='under 30'?'Under 30':b}</td>${names.map(n=>{const g=P[n].groups[b];return [g.approval_rate,g.good_approval_rate].map(v=>`<td class="heat" style="--v:${Math.max(0,(v-.65)/.35*50).toFixed(0)}">${num(v)}</td>`).join('')}).join('')}</tr>`).join('');
+$('agenote').textContent=`Stronger blue means a higher approval rate. All = all applicants in the age band. Good = applicants who repaid. Cautious referral approves the same applicants as the best cutoff, but ${pct(u30(cau).full_rate,0)} of those under 30 receive the full amount, compared with ${pct(u30(bc).full_rate,0)}.`;
+const ag=REAL.age_removed;
+$('agefind').textContent=`Removing age widened the gap. We retrained the model without age and held the number of approvals equal: approval of applicants under 30 fell from ${pct(ag.under_30_with_age)} to ${pct(ag.under_30_without_age)}, and overall AUC fell by ${Math.abs(ag.auc_change.gain).toFixed(3)}. A likely reason is that other features, such as years in a job, also reflect age. With age included, the model can recognise that a short work history is normal for a young applicant. We therefore kept age and address the gap through policy. This test used a ${pct(ag.cutoff,0)} cutoff, so its approval rates differ from Table 2.`;
 
-const nh=REAL.no_history;
+/* ---------- model evaluation ---------- */
+const M=REAL.models,G=REAL.repayment_history_auc_gain,sg=x=>(x>=0?'+':'')+x.toFixed(3);
+$('model-lede').textContent='Five models were trained on the same split. Model c is used in the policies above. No model uses gender or family status.';
+cap('t4c','Table 3',`Model c, with all features, ranks risk best for both segments. Without the external scores (d), overall AUC falls from ${M.c.overall.auc.toFixed(3)} to ${M.d.overall.auc.toFixed(3)}.`);
+$('models').innerHTML=['a','b','c','d','e'].map(k=>{const m=M[k];return `<tr><td>${k}. ${esc(m.name)}</td><td>${m.overall.auc.toFixed(3)}</td><td${k==='c'?' class="key"':''}>${m.thin_file.auc.toFixed(3)}</td><td>${m.with_history.auc.toFixed(3)}</td><td>${m.overall.ks.toFixed(3)}</td><td>${m.overall.brier.toFixed(4)}</td></tr>`}).join('');
+cap('t5c','Table 4',`Repayment history on earlier loans adds about ${Math.round(G.thin_file.gain/G.with_history.gain)} times as much AUC for thin-file applicants as for those with bureau history (model c compared with model e).`);
+$('gain').innerHTML=[['overall','All'],['thin_file','Thin-file'],['with_history','With bureau history']].map(([k,n])=>`<tr><td>${n}</td><td${k==='thin_file'?' class="key"':''}>${sg(G[k].gain)}</td><td>${sg(G[k].low)} to ${sg(G[k].high)}</td></tr>`).join('');
+const cal=REAL.calibration,seg=REAL.calibration_by_segment;
+cap('f2c','Figure 2','Predicted default rates are close to actual rates across the risk range.');
+cap('t6c','Table 5',`Overall, the model predicts ${pct(seg.overall.predicted)} and ${pct(seg.overall.actual)} defaulted.`);
+$('cal').innerHTML=cal.map((c,i)=>`<tr><td>${i+1}${i===0?' (lowest)':i===cal.length-1?' (highest)':''}</td><td>${num(c.predicted)}</td><td>${num(c.observed)}</td></tr>`).join('');
+$('calnote').textContent=`For thin-file applicants, risk is slightly overestimated: ${pct(seg.thin_file.predicted)} predicted, ${pct(seg.thin_file.actual)} actual.`;
+const cs=$('calchart');
+function drawCal(){
+ const W=cs.clientWidth||460,H=330,l=40,r=10,t=22,b=44,mx=.32,X=v=>l+v/mx*(W-l-r),Y=v=>t+(1-v/mx)*(H-t-b),tk=[0,.1,.2,.3];
+ cs.innerHTML=`${tk.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--grey)'}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text><text x="${X(v)}" y="${H-b+18}" text-anchor="middle">${Math.round(v*100)}%</text>`).join('')}
+ <text x="0" y="10">Actual default rate</text><text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">Predicted default rate</text>
+ <line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="var(--grey)" stroke-width="1.25" stroke-dasharray="5 4"/>
+ <text x="${X(.2)}" y="${Y(.217)}" text-anchor="end">Perfect calibration</text>
+ <path d="${cal.map((c,i)=>(i?'L':'M')+X(c.predicted).toFixed(1)+' '+Y(c.observed).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="2"/>
+ ${cal.map(c=>`<circle cx="${X(c.predicted)}" cy="${Y(c.observed)}" r="4.5" fill="var(--model)" stroke="var(--panel)" stroke-width="1.5"><title>Predicted ${pct(c.predicted)}, actual ${pct(c.observed)}</title></circle>`).join('')}
+ <text x="${X(.225)}" y="${Y(.19)}" style="fill:var(--ink)">Model</text>`;
+}
+new ResizeObserver(drawCal).observe(cs);drawCal();
+const im=REAL.top_features.slice(0,12),src={application:'Application',bureau:'Credit bureau',installments:'Repayment history'};
+cap('f3c','Figure 3','The three external scores have the largest effect on the risk score. Mean absolute SHAP value, top 12 features, with the source of each.');
+$('imp').innerHTML=im.map(x=>`<span>${esc(x.label)}<span class="src">${src[x.source]}</span></span><span class="m">${src[x.source]}</span><div><div class="bar" style="width:${x.mean_abs_shap/im[0].mean_abs_shap*100}%"></div></div><span class="n">${x.mean_abs_shap.toFixed(2)}</span>`).join('');
+
+/* ---------- limitations ---------- */
+const nh=REAL.no_history,wins=REAL.sensitivity.filter(s=>s.profit>s.rule_profit).length;
 $('limlist').innerHTML=[
- ['Only approved loans have outcomes.','Home Credit recorded repayment only for people it lent to. Every policy here is tested on applicants who had already passed a screening, so results for a wider population could be worse.'],
- ['Margin and loss rates are assumptions.',`Profit assumes an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss on default for every loan. The model beat the rule in ${REAL.sensitivity.filter(s=>s.profit>s.rule_profit).length} of the ${REAL.sensitivity.length} combinations tested, but the amounts change a lot.`],
- ['Amounts are currency units, not RM.','Home Credit does not say which currency it used.'],
- ['This is not Malaysian data.','Home Credit is a stand-in. It shows that the method works, not what Malaysian default rates would be.'],
- ['Few applicants have no history at all.',`Only ${nh.n.toLocaleString('en-US')} people (${pct(nh.share)}) have neither a bureau record nor earlier Home Credit loans. Most thin-file applicants here have borrowed before, so these results do not prove the model works for true first-time borrowers.`],
- ['Half-size loans are simplified.','We assume everyone accepts the smaller loan, risk does not change with loan size, and underwriter review is free and catches nothing extra.']
+ ['Selection bias.','Home Credit recorded repayment only for people it lent to. Every policy is tested on applicants who had already passed a screening, so results for a wider population could be worse.'],
+ ['Assumed margin and loss rates.',`Profit assumes an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss on default for every loan. The model policy earned more than the rule in ${wins===REAL.sensitivity.length?`all ${wins}`:`${wins} of the ${REAL.sensitivity.length}`} combinations tested, but the amounts vary widely.`],
+ ['Currency units, not RM.','Home Credit does not disclose the currency.'],
+ ['Non-Malaysian proxy.','The results test the method. They do not estimate Malaysian default rates.'],
+ ['Few applicants with no history.',`Only ${int(nh.n)} applicants (${pct(nh.share)}) have neither a bureau record nor earlier Home Credit loans. Most thin-file applicants here have borrowed before, so the results do not show that the model works for first-time borrowers.`],
+ ['Simplified half-size loans.','We assume that every applicant accepts the smaller loan, that risk does not change with loan size, and that underwriter review is free and catches nothing extra.']
 ].map(([b,s])=>`<li><b>${b}</b> ${s}</li>`).join('');
 
-/* ---------- applicant walkthrough ---------- */
-const S=D.showcase;
-const tag=s=>{const f=s.facts;const parts=[f.is_thin_file?'Thin-file':'Has history',f.decision];
+/* ---------- section menu ---------- */
+const links=[...document.querySelectorAll('.menu a')],menu=document.querySelector('.menu');
+function mark(){
+ const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ const on=end?links.at(-1):links.filter(a=>document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<=160).at(-1)||links[0];
+ if(on.hasAttribute('aria-current'))return;
+ links.forEach(a=>a.removeAttribute('aria-current'));on.setAttribute('aria-current','true');
+ menu.scrollLeft=on.offsetLeft-menu.offsetLeft-20;
+}
+addEventListener('scroll',mark,{passive:true});mark();
+
+/* ---------- appendix: simulated applicants ---------- */
+const S=D.showcase,pick=$('pick');
+const tag=s=>{const f=s.facts;const parts=[f.is_thin_file?'thin-file':'has history',{Approve:'approved',Refer:'referred',Decline:'declined'}[f.decision]];
  if(f.red_flag)parts.push('income red flag');if(f.needs_review)parts.push('unreadable statement');
  if(f.decision==='Approve'&&s.default)parts.push('later defaulted');return parts.join(', ');};
-$('chips').innerHTML=S.map((s,i)=>`<button id="ap-${i}" aria-pressed="false" data-i="${i}">Simulated ${esc(s.facts.applicant_id)} · ${esc(tag(s))}</button>`).join('');
-const fields=[['avg_monthly_inflow','Average monthly inflow',rm],['avg_monthly_outflow','Average monthly outflow',rm],['avg_balance','Average balance',rm],['monthly_rent','Monthly rent',rm],['bounced_count','Bounced payments',x=>x.toFixed(0)],['inflow_volatility','Income volatility',x=>pct(x)]];
+pick.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s.facts.applicant_id)}: ${esc(tag(s))}</option>`).join('');
+const fields=[['avg_monthly_inflow','Average monthly inflow (RM)',rm],['avg_monthly_outflow','Average monthly outflow (RM)',rm],['avg_balance','Average balance (RM)',rm],['monthly_rent','Monthly rent (RM)',rm],['bounced_count','Bounced payments (count)',x=>x.toFixed(0)],['inflow_volatility','Income volatility (%)',x=>num(x)]];
+const plain=s=>s.replace('RM','');
 const close=(k,a,b)=>k==='bounced_count'?a===b:k==='inflow_volatility'?Math.abs(a-b)<=0.005+0.02*Math.abs(b):Math.abs(a-b)<=1+0.02*Math.abs(b);
 const bureau={bureau_late_ratio:'No credit bureau history',n_prior_loans:'No past loans on record',has_bureau:'Not on the credit bureau'};
 const shapLabel=(k,f)=>f.is_thin_file&&bureau[k]?bureau[k]:
  f.needs_review&&D.statement_features.includes(k)?D.labels[k]+' (not read)':
  k==='bounced_count'&&f.bounced_count===0?'No bounced payments':D.labels[k];
-const colors={Approve:'#1d7a46',Refer:'#c98a00',Decline:'#c43d0f'};
 
 function show(i){
  const s=S[i],f=s.facts,lay={A:'Layout A: pipe-separated columns',B:'Layout B: Malay-first bank, CR/DR markers',C:'Layout C: scanned copy, no column structure'}[s.truth.layout];
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- $('s-tag').textContent=`${lay} · first 16 lines of six months`;
- $('s-stmt').textContent=s.statement_excerpt;
+ $('s-tag').textContent=`Simulated. ${lay}. First 16 lines of six months.`;
+ $('s-stmt').textContent=s.statement_excerpt;$('s-stmt').scrollTop=0;
  const e=s.extracted;
  if(f.needs_review){
-  $('s-ext').innerHTML=`<p>Only <b>${pct(e.confidence,0)}</b> of lines could be read, below the 80% minimum. Rather than guess, the reader sends this statement to an underwriter.</p><div class="flag">This is the case a Phase 3 LLM agent must learn to read. Today, ${pct(D.extraction.sent_to_human_share)} of all statements go to a human for this reason.</div>`;
+  $('s-ext').innerHTML=`<p>Only ${pct(e.confidence,0)} of lines could be read, below the 80% minimum, so the statement goes to an underwriter. ${pct(D.extraction.sent_to_human_share)} of all simulated statements are referred for this reason. The Phase 3 LLM agent must be able to read this layout.</p>`;
  }else{
-  $('s-ext').innerHTML=`<div class="scroll"><table><thead><tr><th>Field</th><th>Read</th><th>True</th><th>Check</th></tr></thead><tbody>${fields.map(([k,l,fm])=>{const ok=close(k,e[k],s.truth[k]);return `<tr><td>${l}</td><td class="num">${fm(e[k])}</td><td class="num">${fm(s.truth[k])}</td><td class="${ok?'ok':'bad'}">${ok?'Correct':'Wrong'}</td></tr>`}).join('')}</tbody></table></div>`+
-  (f.red_flag?`<div class="flag"><b>Red flag:</b> declared income ${rm(f.declared_income)} is ${f.income_gap.toFixed(1)}× the actual inflow. ${s.inflates_income?'The applicant really did overstate income.':'In truth this applicant did not overstate income; the flag is a false alarm.'}</div>`:
-   `<div class="flag" style="border-color:var(--sky)">Declared income ${rm(f.declared_income)} is in line with the statement. No red flag.</div>`);
+  const wrong=fields.filter(([k])=>!close(k,e[k],s.truth[k])).length;
+  $('s-ext').innerHTML=`<div class="wrap" style="margin-top:12px;max-width:720px"><table><caption><span class="cap"><b>Table A1.</b> ${wrong?`${wrong} of ${fields.length} fields were read incorrectly.`:`All ${fields.length} fields match the values the statement was generated from.`}</span></caption><thead><tr><th>Field</th><th>Read</th><th>True</th><th>Check</th></tr></thead><tbody>${fields.map(([k,l,fm])=>{const ok=close(k,e[k],s.truth[k]);return `<tr><td>${l}</td><td>${plain(fm(e[k]))}</td><td>${plain(fm(s.truth[k]))}</td><td>${ok?'Correct':'<b>Wrong</b>'}</td></tr>`}).join('')}</tbody></table></div><p style="margin-top:14px">`+
+  (f.red_flag?`<b>Income red flag.</b> Declared income of ${rm(f.declared_income)} is ${f.income_gap.toFixed(1)} times the actual inflow. ${s.inflates_income?'The applicant did overstate income.':'The applicant did not overstate income, so this flag is a false alarm.'}`:
+   `Declared income of ${rm(f.declared_income)} is in line with the statement. No red flag.`)+'</p>';
  }
  const sh=Object.entries(s.shap.all).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,7);
- const mx=Math.max(...sh.map(x=>Math.abs(x[1])));
- const pos=Math.min(f.pd/0.25,1)*100;
- $('s-risk').innerHTML=`<div class="pd">${pct(f.pd)}</div><div style="color:var(--mut);font-size:14px">chance of default, compared with ${pct(D.data.default_rate)} on average in the simulated data</div>
-  <div class="gauge" style="--a:${R.approve_below/0.25*100}%;--d:${R.decline_from/0.25*100}%"><i style="left:calc(${pos}% - 2px)"></i></div>
-  <div class="gl"><span>Approve below ${pct(R.approve_below)}</span><span>Refer</span><span>Decline from ${pct(R.decline_from)}</span></div>
-  <div class="shh"><span style="text-align:right">Reason</span><span style="text-align:right">lowers risk</span><span>raises risk</span></div>
-  <div class="sh">${sh.map(([k,v])=>`<span class="l">${esc(shapLabel(k,f))}</span><span class="neg">${v<0?`<div style="width:${Math.abs(v)/mx*100}%"></div>`:''}</span><span class="pos">${v>0?`<div style="width:${v/mx*100}%"></div>`:''}</span>`).join('')}</div>`;
- $('d-tag').textContent=`Approve below ${pct(R.approve_below)}, refer up to ${pct(R.decline_from)}, decline above; red flags and unreadable statements are always referred`;
- const outcome=s.default?`<span class="bad">Defaulted</span>`:`<span class="ok">Repaid</span>`;
- const note=f.decision==='Approve'&&s.default?' The model rated this applicant low risk and was wrong. A good model is right on average, not every time; this is why the cutoff and expected loss matter.':
-  f.decision==='Decline'&&!s.default?' A good borrower was turned away. Every cutoff trades missed good customers against losses.':'';
- $('s-dec').innerHTML=`<span class="dec" style="background:${colors[f.decision]}">${f.decision}</span>
-  <span style="margin-left:10px">${f.decision==='Decline'?'':f.suggested_amount<f.loan_amount?`Suggested limit ${rm(f.suggested_amount)} instead of ${rm(f.loan_amount)}`:`Full amount ${rm(f.loan_amount)}`}</span>
-  <p style="margin:12px 0 10px">What actually happened: ${outcome}.${note}</p>
-  <pre class="memo">${esc(s.memo)}</pre>
-  <p style="font-size:13.5px;margin:8px 0 0" class="${s.unsupported.length?'bad':'ok'}">${s.unsupported.length?'Number check failed: '+esc(s.unsupported.join(', ')):'Number check passed: every number in the memo is traced to the facts.'}</p>`;
+ const mx=Math.max(...sh.map(x=>Math.abs(x[1]))),at=v=>Math.min(v/0.25,1)*100;
+ $('s-risk').innerHTML=`<p>Predicted default risk: <span class="key">${pct(f.pd)}</span>. The simulated average is ${pct(D.data.default_rate)}.</p>
+  <div class="scale" role="img" aria-label="Risk of ${pct(f.pd)} against the approve and decline cutoffs"><div class="zone approve" style="left:0;width:${at(R.approve_below)}%"></div><div class="zone refer" style="left:${at(R.approve_below)}%;width:${at(R.decline_from)-at(R.approve_below)}%"></div><div class="zone decline" style="left:${at(R.decline_from)}%;right:0"></div><div class="pt" style="left:${at(f.pd)}%"></div>
+  <span style="left:max(0px,calc(${at(R.approve_below)}% - 126px))">Approve below ${pct(R.approve_below)}</span><span style="left:calc(${at(R.decline_from)}% + 2px)">Decline from ${pct(R.decline_from)}</span></div>
+  <figure><figcaption class="cap"><b>Figure A1.</b> Largest contribution to this score: ${esc(shapLabel(sh[0][0],f)).toLowerCase()}, which ${sh[0][1]>0?'raises':'lowers'} the risk. Top seven SHAP contributions.</figcaption>
+  <div class="bars shap"><span class="m">Reason</span><span class="m n" style="padding-right:10px">Lowers risk</span><span class="m" style="padding-left:10px">Raises risk</span>
+  ${sh.map(([k,v])=>`<span>${esc(shapLabel(k,f))}</span><div class="neg">${v<0?`<div class="bar" style="width:${Math.abs(v)/mx*94}%"></div>`:'<div style="height:10px"></div>'}</div><div class="pos">${v>0?`<div class="bar" style="width:${v/mx*94}%"></div>`:''}</div>`).join('')}</div></figure>`;
+ const note=f.decision==='Approve'&&s.default?' The model rated this applicant as low risk and was wrong. Some approved loans will default at any cutoff.':
+  f.decision==='Decline'&&!s.default?' A good borrower was declined. Every cutoff trades missed good borrowers against losses.':'';
+ const amount=f.decision==='Decline'?'':f.suggested_amount<f.loan_amount?`, with a suggested limit of ${rm(f.suggested_amount)} instead of ${rm(f.loan_amount)}`:`, for the full amount of ${rm(f.loan_amount)}`;
+ $('s-dec').innerHTML=`<p><span class="decision ${f.decision.toLowerCase()}"><i class="dot"></i><b id="decision">${f.decision}</b></span><br>${amount?amount[2].toUpperCase()+amount.slice(3)+'. ':''}Outcome in the simulated data, not seen by the model: ${s.default?'defaulted':'repaid'}.${note}</p>
+  <p class="small" style="margin:0">Rule: approve below ${pct(R.approve_below)}, refer up to ${pct(R.decline_from)}, decline above. Red flags and unreadable statements are always referred.</p>
+  <p class="memo">${esc(s.memo)}</p>
+  <p class="small">${s.unsupported.length?'Number check failed: '+esc(s.unsupported.join(', ')):'Number check passed: every number in the memo matches the facts.'}</p>`;
 }
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(+b.dataset.i)});
+pick.addEventListener('change',()=>show(+pick.value));
 show(0);
 
-/* ---------- statement reader ---------- */
 const fa=D.extraction.field_accuracy,fl={avg_monthly_inflow:'Average inflow',avg_monthly_outflow:'Average outflow',avg_balance:'Average balance',monthly_rent:'Monthly rent',bounced_count:'Bounced payments',inflow_volatility:'Income volatility'};
-$('ext').innerHTML=Object.entries(fl).map(([k,l])=>`<span>${l}</span><div class="bar"><div style="width:${fa[k]*100}%;background:${fa[k]<0.98?'var(--org)':'var(--sky)'}"></div></div><span class="num">${pct(fa[k])}</span>`).join('');
-$('ext-tag').textContent=`Share of values read correctly, on the ${pct(D.extraction.auto_processed_share)} of simulated statements it could read`;
-$('ext2').innerHTML=`<p style="margin:0 0 8px">Rent and bounced payments are the weak spots: some Malay-first statements say <i>Bayaran tuan rumah</i> or <i>Cek dikembalikan</i>, which the parser does not recognise. An LLM agent should fix this, and this table is how you would prove it.</p>
-<p style="margin:0">Statements processed automatically: <b>${pct(D.extraction.auto_processed_share)}</b>; sent to a human: <b>${pct(D.extraction.sent_to_human_share)}</b> (all scanned-style). Income red flag: catches <b>${pct(D.extraction.red_flag.recall,0)}</b> of applicants who overstated income, and <b>${pct(D.extraction.red_flag.precision,0)}</b> of flags are correct.</p>
-<p style="margin:8px 0 0">Memos containing a number not found in the facts: <b>${D.memo_check.with_unsupported_numbers}</b> of ${D.memo_check.memos.toLocaleString('en-US')}.</p>`;
+const low=Math.min(...Object.values(fa));
+cap('ta2c','Table A2',`Monthly rent and bounced payments are the least accurate fields. Based on the ${pct(D.extraction.auto_processed_share)} of simulated statements the parser could read.`);
+$('ext').innerHTML=Object.entries(fl).map(([k,l])=>`<tr><td>${l}</td><td${fa[k]===low?' class="key"':''}>${num(fa[k])}</td></tr>`).join('');
+$('ext2').innerHTML=`<p>Some Malay-first statements use <i>Bayaran tuan rumah</i> or <i>Cek dikembalikan</i>, which the parser does not recognise. The Phase 3 LLM agent will be measured against this table.</p>
+<p>${pct(D.extraction.auto_processed_share)} of statements were processed automatically and ${pct(D.extraction.sent_to_human_share)} went to a human, all of them scanned-style. The income red flag catches ${pct(D.extraction.red_flag.recall,0)} of applicants who overstated income, and ${pct(D.extraction.red_flag.precision,0)} of flags are correct. Of ${int(D.memo_check.memos)} memos, ${D.memo_check.with_unsupported_numbers} contained a number not found in the facts.</p>`;
 }
 </script>
 </body>
