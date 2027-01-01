@@ -96,11 +96,12 @@ def limitations(policy: dict, age: dict) -> str:
     a = policy["assumptions"]
     tested = policy["sensitivity"]
     wins = sum(s["profit"] > s["rule_profit"] for s in tested)
+    won = f"all {wins}" if wins == len(tested) else f"{wins} of the {len(tested)}"
     neither = age["no_bureau_and_no_repayment_history"]["share"]
     return f"""- **Selection bias.** Outcomes exist only for loans Home Credit had already \
 approved, so results on a wider population could be worse.
 - **Assumed margin and losses.** Profit assumes a net margin of {percent(a["margin"], 0)} and a \
-loss on default of {percent(a["lgd"], 0)}. The model beat the rule in {wins} of the {len(tested)} \
+loss on default of {percent(a["lgd"], 0)}. The model beat the rule in {won} \
 combinations tested, but the amounts change a lot.
 - **Currency units, not RM.** Home Credit does not say which currency it used.
 - **Not Malaysian data.** The results show that the method works, not Malaysian default rates.

@@ -1,4 +1,10 @@
 {
+ "model": {
+  "name": "credit-zero-pd",
+  "version": "2",
+  "commit": "854b40e30c37b82ad0a612275709b379efcf1564",
+  "trained": "2027-01-01"
+ },
  "cutoff": 0.1,
  "boosting_rounds_without_age": 313,
  "metrics": {

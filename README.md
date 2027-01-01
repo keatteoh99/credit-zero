@@ -31,7 +31,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 ## Results
 
 <!-- results:start -->
-Measured on 46,127 test applicants. All cutoffs were chosen on separate validation data.
+Measured on 46,127 test applicants with credit-zero-pd v2 (commit 854b40e). All cutoffs were chosen on separate validation data.
 
 | Policy | Approved | Thin-file approved | Under-30s approved | Default rate of approved | Profit (million currency units) |
 | --- | --- | --- | --- | --- | --- |
@@ -46,8 +46,8 @@ The traditional rule needs a bureau record, nothing overdue, and loan repayments
 ![Profit by approval cutoff](reports/profit_by_cutoff.png)
 
 - **Repayment history helps thin-file applicants most.** It raises AUC by 0.023 for them (95% interval 0.014 to 0.033), against 0.007 for applicants with bureau history. The final model's AUC is 0.769 overall and 0.754 for thin-file applicants.
-- **The model is well calibrated.** It predicts an 8.0% default rate, and 8.1% actually defaulted.
-- **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 56.0% to 52.5% (tested at a 10% cutoff). So age stays in the model, and the gap is handled in the policy.
+- **The model is well calibrated.** It predicts a default rate of 8.0%, and 8.1% actually defaulted.
+- **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 56.0% to 52.5% (tested at a cutoff of 10%). So age stays in the model, and the gap is handled in the policy.
 <!-- results:end -->
 
 More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_log.md), and the [live demo](https://keatteoh99.github.io/credit-zero/demo/).
@@ -56,7 +56,7 @@ More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_lo
 
 <!-- limitations:start -->
 - **Selection bias.** Outcomes exist only for loans Home Credit had already approved, so results on a wider population could be worse.
-- **Assumed margin and losses.** Profit assumes an 8% net margin and a 60% loss on default. The model beat the rule in all nine combinations tested, but the amounts change a lot.
+- **Assumed margin and losses.** Profit assumes a net margin of 8% and a loss on default of 60%. The model beat the rule in all 9 combinations tested, but the amounts change a lot.
 - **Currency units, not RM.** Home Credit does not say which currency it used.
 - **Not Malaysian data.** The results show that the method works, not Malaysian default rates.
 - **Few true first-time borrowers.** Only 0.8% of applicants have neither bureau nor repayment history, so the model is unproven for them.
