@@ -20,7 +20,7 @@ from credit_zero.demo_page import build_page
 from credit_zero.features.build import build_from_tables, load_raw_tables
 from credit_zero.models.age_check import print_results as print_age_results
 from credit_zero.models.age_check import run_age_check
-from credit_zero.models.champion import PDModel, model_label, read_json
+from credit_zero.models.champion import POLICY_FILE, PDModel, model_label, read_json
 from credit_zero.models.registry import git_state, outcome, print_result, register_run
 from credit_zero.models.training import SuspiciousResult, train_and_evaluate
 from credit_zero.paths import Paths
@@ -169,7 +169,7 @@ def run_pipeline(paths: Paths, resume: bool = False, skip_demo: bool = False) ->
         "Policy simulator",
         policies,
         skip_if_fresh(
-            [paths.policy_results, paths.profit_chart],
+            [paths.policy_results, paths.profit_chart, paths.champion / POLICY_FILE],
             [
                 paths.champion / "metadata.json",
                 paths.features,

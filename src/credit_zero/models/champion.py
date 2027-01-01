@@ -19,6 +19,9 @@ ROUNDING = 1e-9  # so that "exactly on the limit" is not decided by floating-poi
 AUC_METRIC = "valid_auc_overall"
 GAP_METRIC = "valid_calibration_gap_thin_file"
 
+# The policy simulator adds the decision cutoffs to the champion folder under this name.
+POLICY_FILE = "policy.json"
+
 
 @dataclass
 class PDModel:
@@ -29,25 +32,28 @@ class PDModel:
     calibration_pd: list[float]  # the calibrated PD at each raw score
     features: list[str]
     categories: dict[str, list[str]]  # text features and the values seen in training
+    ranges: dict[str, list[float]]  # number features and their [lowest, highest] in training
 
     @classmethod
     def from_training(cls, booster, calibrator, train: pd.DataFrame) -> "PDModel":
         """`train` holds its text features as pandas categories; `calibrator` is isotonic."""
         features = booster.feature_name()
+        texts = [f for f in features if isinstance(train[f].dtype, pd.CategoricalDtype)]
         return cls(
             booster=booster,
             calibration_raw=calibrator.X_thresholds_.tolist(),
             calibration_pd=calibrator.y_thresholds_.tolist(),
             features=features,
-            categories={
-                f: train[f].cat.categories.tolist()
+            categories={f: train[f].cat.categories.tolist() for f in texts},
+            ranges={
+                f: [float(train[f].min()), float(train[f].max())]
                 for f in features
-                if isinstance(train[f].dtype, pd.CategoricalDtype)
+                if f not in texts
             },
         )
 
-    def raw_score(self, applicants: pd.DataFrame) -> np.ndarray:
-        """LightGBM's own score. A category not seen in training is treated as missing."""
+    def prepare(self, applicants: pd.DataFrame) -> pd.DataFrame:
+        """Columns as LightGBM expects them. A category not seen in training becomes missing."""
         x = {}
         for f in self.features:
             if f in self.categories:
@@ -55,7 +61,16 @@ class PDModel:
                 x[f] = pd.Categorical(applicants[f].where(known), categories=self.categories[f])
             else:
                 x[f] = applicants[f].to_numpy(dtype=float)
-        return self.booster.predict(pd.DataFrame(x))
+        return pd.DataFrame(x)
+
+    def raw_score(self, applicants: pd.DataFrame) -> np.ndarray:
+        """LightGBM's own score, before calibration."""
+        return self.booster.predict(self.prepare(applicants))
+
+    def contributions(self, applicants: pd.DataFrame) -> pd.DataFrame:
+        """SHAP values, computed by LightGBM: how far each feature moved the score."""
+        values = self.booster.predict(self.prepare(applicants), pred_contrib=True)
+        return pd.DataFrame(values[:, :-1], columns=self.features)  # the last column is the base
 
     def calibrate(self, raw: np.ndarray) -> np.ndarray:
         """Isotonic calibration is a line through known points, flat beyond both ends."""
@@ -77,7 +92,11 @@ class PDModel:
         )
         write_json(
             temporary / "features.json",
-            {"features": self.features, "categories": self.categories},
+            {
+                "features": self.features,
+                "categories": self.categories,
+                "ranges": self.ranges,
+            },
         )
         write_json(temporary / "metadata.json", metadata)
         if folder.exists():
@@ -94,6 +113,7 @@ class PDModel:
             calibration_pd=calibration["pd"],
             features=columns["features"],
             categories=columns["categories"],
+            ranges=columns["ranges"],
         )
 
     @staticmethod

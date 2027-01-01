@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from credit_zero.models.champion import PDModel, model_label
+from credit_zero.models.champion import POLICY_FILE, PDModel, model_label, write_json
 from credit_zero.models.real import age_band, data_fingerprint
 from credit_zero.paths import Paths
 from credit_zero.policy.simulator import (
@@ -24,6 +24,8 @@ from credit_zero.policy.simulator import (
     referral_shares,
     sweep_cutoffs,
 )
+
+REFER_SHARE = 0.5  # referred applicants are offered half the loan
 
 SIMPLIFICATIONS = [
     "Net margin (8%) and loss given default (60%) are assumptions, the same for every loan.",
@@ -61,7 +63,10 @@ class ChampionDataMismatch(ValueError):
 
 
 def run_policies(paths: Paths) -> dict:
-    """Write reports/policy_results.json and reports/profit_by_cutoff.png."""
+    """Write reports/policy_results.json and reports/profit_by_cutoff.png.
+
+    Also save the inclusive referral cutoffs next to the champion, for the scoring API.
+    """
     model, metadata = PDModel.load(paths.champion), PDModel.metadata(paths.champion)
     table = pd.read_parquet(paths.features)
     splits = pd.read_parquet(paths.splits)
@@ -95,8 +100,8 @@ def run_policies(paths: Paths) -> dict:
         "Traditional rule": test["rule"].to_numpy().astype(float),
         "Model, best cutoff": referral_shares(pds, best, best),
         "Model, equal approval": (test["score"].to_numpy() < equal_score).astype(float),
-        "Cautious referral": referral_shares(pds, 0.7 * best, best),
-        "Inclusive referral": referral_shares(pds, best, 1.5 * best),
+        "Cautious referral": referral_shares(pds, 0.7 * best, best, REFER_SHARE),
+        "Inclusive referral": referral_shares(pds, best, 1.5 * best, REFER_SHARE),
     }
     bands = age_band(test["age_years"]).to_numpy()
     profits = {name: loan_profit(y, amount * share, a) for name, share in shares.items()}
@@ -153,6 +158,16 @@ def run_policies(paths: Paths) -> dict:
         "sensitivity": sensitivity,
         "test_sweep": sweep.to_dict("records"),
     }
+    write_json(
+        paths.champion / POLICY_FILE,
+        {
+            "model_version": metadata["version"],
+            "policy": "Inclusive referral",
+            "approve_below": best,
+            "decline_from": 1.5 * best,
+            "refer_share": REFER_SHARE,
+        },
+    )
     paths.reports.mkdir(exist_ok=True)
     paths.policy_results.write_text(json.dumps(results, indent=1), encoding="utf-8")
     draw_chart(sweep, best, policies["Traditional rule"]["overall"]["profit"], paths.profit_chart)

@@ -1,0 +1,7 @@
+# Send nothing to Docker except what the image needs, so data and secrets cannot end up in it.
+*
+!pyproject.toml
+!uv.lock
+!src
+!models/champion
+**/__pycache__

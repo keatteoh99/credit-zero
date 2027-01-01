@@ -13,6 +13,7 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Tests: `uv run pytest`
 - Lint: `uv run ruff check src tests scripts`
 - Everything on the real data: `uv run python -m credit_zero.pipeline` (`--resume`, `--skip-demo`)
+- Scoring API: `uv run uvicorn --factory credit_zero.api.app:create_app` (or Docker, see README)
 - Simulated end-to-end demo: `uv run python scripts/run_demo.py`
 
 ## Data
@@ -44,6 +45,8 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Commit before running the pipeline or `scripts/train_real.py`, so the run records a commit that matches the code.
 - Only `models/registry.py` may import MLflow (a dev dependency). The API loads `models/champion/`
   through `models/champion.py`, which must work without it.
+- The Docker image installs only the `api` dependency group. Code used by the API must not import
+  anything else (a test checks this). If a feature changes, update `api/schemas.py` and `api/reasons.py`.
 - Report every model metric three ways: overall, thin-file, with history.
 - Prefer simple, readable code over clever code. The owner must be able to explain every line
   in an interview.

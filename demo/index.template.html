@@ -274,7 +274,7 @@ pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,Menlo,monospac
   <ul>
     <li>The statement reader is a rule-based parser. Phase 3 replaces it with an LLM agent, which must handle the scanned layout the parser cannot read</li>
     <li>The memo is a template. Phase 4 replaces it with an LLM, subject to the same number check</li>
-    <li>There is no serving, monitoring or deployment yet. These are Phases 2 and 5</li></ul>
+    <li>The scoring API runs locally in Docker only. Monitoring and deployment are Phase 5</li></ul>
   <h3>Reproducing the results</h3>
   <p>With the Home Credit files in data/raw:</p>
   <pre>uv sync

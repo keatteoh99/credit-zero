@@ -18,11 +18,23 @@ dependencies = [
 ]
 
 [dependency-groups]
+api = [
+    "fastapi>=0.115",
+    "lightgbm>=4.3",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "uvicorn>=0.30",
+]
 dev = [
+    "httpx>=0.29.0",
     "mlflow>=3.19",
     "pytest>=8.0",
     "ruff>=0.4",
 ]
+
+[tool.uv]
+# The Docker image installs only the api group: uv sync --only-group api
+default-groups = ["dev", "api"]
 
 [build-system]
 requires = ["hatchling"]

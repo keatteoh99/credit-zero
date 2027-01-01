@@ -127,6 +127,7 @@ def test_first_run_builds_everything(project, capsys):
         for p in (project.model_results, project.age_results, project.policy_results)
     ]
     assert versions == ["1", "1", "1"]
+    assert read_json(project.champion / "policy.json")["model_version"] == "1"
     commit = read_json(project.policy_results)["model"]["commit"]
     assert commit in (project.demo / "index.html").read_text(encoding="utf-8")
     assert commit[:7] in project.readme.read_text(encoding="utf-8")

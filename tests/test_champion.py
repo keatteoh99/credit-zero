@@ -122,6 +122,7 @@ print(json.dumps(PDModel.load(folder / "champion").predict(rows).tolist()))
 
     assert run.returncode == 0, run.stderr
     assert json.loads(run.stdout) == model.predict(applicants).tolist()
+    assert PDModel.load(tmp_path / "champion").ranges == model.ranges
     assert sorted(f.name for f in (tmp_path / "champion").iterdir()) == [
         "calibration.json",
         "features.json",
