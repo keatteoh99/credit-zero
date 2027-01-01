@@ -23,7 +23,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Framing, data, risk models, policy simulator, demo | Complete |
-| 2 | MLOps: pipelines, registry, serving, CI | In progress |
+| 2 | MLOps: pipelines, registry, serving, CI | Complete |
 | 3 | Document extraction agent + eval harness | Not started |
 | 4 | Credit memo agent + end-to-end integration | Not started |
 | 5 | Monitoring, deployment, write-up | Not started |
@@ -31,7 +31,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 ## Results
 
 <!-- results:start -->
-Measured on 46,127 test applicants with credit-zero-pd v2 (commit 854b40e). All cutoffs were chosen on separate validation data.
+Measured on 46,127 test applicants with credit-zero-pd v3 (commit b6d605d). All cutoffs were chosen on separate validation data.
 
 | Policy | Approved | Thin-file approved | Under-30s approved | Default rate of approved | Profit (million currency units) |
 | --- | --- | --- | --- | --- | --- |
@@ -80,16 +80,19 @@ credit-zero/
 │   └── processed/
 ├── demo/                 # interactive results page
 ├── docs/                 # problem statement, model card, decisions log
+├── examples/             # three made-up applicants for the scoring API
 ├── notebooks/            # exploration only; reusable code goes in src/
 ├── reports/              # results and charts from the real data
 ├── scripts/              # commands that run each step
 ├── src/credit_zero/
+│   ├── api/              # scoring API
 │   ├── data/             # loading and cleaning
 │   ├── features/         # feature engineering
 │   ├── models/           # training, calibration, explainability, model registry
 │   ├── policy/           # decision rules and policy simulator
 │   └── pipeline.py       # runs every step with one command
-└── tests/
+├── tests/
+└── Dockerfile            # the scoring API as a container
 ```
 
 ## Setup
@@ -141,6 +144,52 @@ A new version becomes champion only if its validation AUC is at most 0.002 lower
 
 The records (`mlflow.db`, `mlruns/`) and `models/` are git-ignored, so a fresh clone starts empty. Our training code turns off MLflow's usage reporting. To turn it off for the viewer as well, set the environment variable `MLFLOW_DISABLE_TELEMETRY=true` first.
 
+## Scoring API
+
+The champion model as a web service: applicant features in, a lending decision out.
+
+**No authentication — local demo only.**
+
+Run the pipeline first, because the image copies in `models/champion/`, which is not in git. Then:
+
+```bash
+docker build -t credit-zero .
+docker run --rm -p 127.0.0.1:8000:8000 credit-zero    # only reachable from this computer
+```
+
+Score the three made-up applicants in [`examples/applicants.json`](examples/applicants.json) (on Windows PowerShell, type `curl.exe`):
+
+```bash
+curl http://127.0.0.1:8000/score/batch -H "Content-Type: application/json" -d "@examples/applicants.json"
+```
+
+They are approved, referred and declined. This is the answer for the second one, rounded:
+
+```json
+{
+  "pd": 0.1914,
+  "decision": "refer",
+  "suggested_limit": 120000.0,
+  "reasons": [
+    "Share of instalments paid late in the last 12 months: 17% (raised the risk)",
+    "No credit bureau record (raised the risk)",
+    "External score 1: not available (raised the risk)"
+  ],
+  "model_version": "credit-zero-pd v3"
+}
+```
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /health` | Status and model version |
+| `POST /score` | One applicant |
+| `POST /score/batch` | 1 to 1,000 applicants |
+| `GET /docs` | Every field, with a form to try it |
+
+- Decisions follow the suggested policy, inclusive referral: a referred applicant is offered half the loan.
+- An applicant with a category or value the model never saw in training is referred to a person, with the reason and no PD.
+- Invalid input, such as text in a number field, gets a 422 error that names the field.
+- The API expects finished features, not raw application data. Callers must compute them exactly as training did; [Phase 4](docs/phase4_todo.md) removes that risk.
 ## End-to-end demo (simulated data)
 
 Runs the whole flow on 20,000 simulated applicants: statements → extraction → PD model →

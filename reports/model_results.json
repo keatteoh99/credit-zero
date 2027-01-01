@@ -1,8 +1,8 @@
 {
  "model": {
   "name": "credit-zero-pd",
-  "version": "2",
-  "commit": "854b40e30c37b82ad0a612275709b379efcf1564",
+  "version": "3",
+  "commit": "b6d605d995f72a32a48b193a2a51cc43659aea09",
   "trained": "2027-01-01"
  },
  "seed": 42,
