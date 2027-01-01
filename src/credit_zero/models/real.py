@@ -1,5 +1,7 @@
 """Probability-of-default (PD) models on the real Home Credit feature table."""
 
+import hashlib
+
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
@@ -115,6 +117,41 @@ def metrics_by_segment(y: np.ndarray, p: np.ndarray, thin: np.ndarray) -> dict:
         "thin_file": metrics(y[thin], p[thin]),
         "with_history": metrics(y[~thin], p[~thin]),
     }
+
+
+def validation_metrics(stop: pd.DataFrame, calib: pd.DataFrame, predict) -> dict:
+    """Validation metrics, each measured on the half that did not influence it.
+
+    The calibration half played no part in choosing the number of trees, so it gives AUC and KS.
+    The early-stopping half played no part in fitting the calibration, so it gives the Brier
+    score and the calibration gap (the distance between the predicted and actual default rate).
+    """
+    def by_segment(part: pd.DataFrame, p: np.ndarray) -> dict:
+        return metrics_by_segment(
+            part["TARGET"].to_numpy(), p, part["is_thin_file"].to_numpy()
+        )
+
+    p_stop, thin = predict(stop), stop["is_thin_file"].to_numpy()
+    ranking, accuracy = by_segment(calib, predict(calib)), by_segment(stop, p_stop)
+    mean_pd = {
+        "overall": p_stop.mean(),
+        "thin_file": p_stop[thin].mean(),
+        "with_history": p_stop[~thin].mean(),
+    }
+    out = {}
+    for s, predicted in mean_pd.items():
+        out[f"valid_auc_{s}"] = ranking[s]["auc"]
+        out[f"valid_ks_{s}"] = ranking[s]["ks"]
+        out[f"valid_brier_{s}"] = accuracy[s]["brier"]
+        out[f"valid_calibration_gap_{s}"] = float(abs(predicted - accuracy[s]["default_rate"]))
+    return out
+
+
+def data_fingerprint(*parts: pd.DataFrame) -> str:
+    """Short code that changes if the applicants or their outcomes change."""
+    rows = pd.concat(parts)[["SK_ID_CURR", "TARGET"]].sort_values("SK_ID_CURR")
+    hashes = pd.util.hash_pandas_object(rows, index=False).to_numpy()
+    return hashlib.sha256(hashes.tobytes()).hexdigest()[:12]
 
 
 def bootstrap_auc_gain(

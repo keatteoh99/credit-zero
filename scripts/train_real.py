@@ -3,7 +3,8 @@
     uv run python scripts/train_real.py      (run scripts/build_features.py first)
 
 Writes data/processed/splits.parquet, models/real_pd_model.joblib and
-reports/model_results.json.
+reports/model_results.json. Also records the run in MLflow (mlflow.db and mlruns/), registers the
+calibrated model and, if it passes the promotion rule, exports it to models/champion/.
 """
 
 import json
@@ -17,11 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from credit_zero.features.build import FEATURES_PATH
+from credit_zero.models.champion import AUC_METRIC, PDModel
 from credit_zero.models.real import (
     LGBM_PARAMS,
     SEED,
     age_band,
     bootstrap_auc_gain,
+    data_fingerprint,
     feature_sets,
     group_report,
     make_splits,
@@ -30,6 +33,13 @@ from credit_zero.models.real import (
     text_to_category,
     train_lightgbm,
     train_logistic,
+    validation_metrics,
+)
+from credit_zero.models.registry import (
+    git_state,
+    log_and_register,
+    print_result,
+    typical_applicant,
 )
 from credit_zero.models.train import calibrate, calibration_table
 
@@ -51,6 +61,10 @@ NAMES = {
 
 
 def main() -> None:
+    git = git_state(ROOT)  # before this script writes any file
+    if git["dirty"]:
+        print("WARNING: uncommitted changes, so the commit hash does not fully describe this run\n")
+
     table = text_to_category(pd.read_parquet(FEATURES_PATH))
     splits = make_splits(table)
     splits.to_parquet(SPLITS_PATH, index=False)
@@ -135,6 +149,43 @@ def main() -> None:
     MODEL_PATH.parent.mkdir(exist_ok=True)
     joblib.dump({"booster": boosters["c"], "calibrator": iso, "features": features["c"]}, MODEL_PATH)
     print_details(results)
+
+    model = PDModel.from_training(boosters["c"], iso, train)
+    valid = validation_metrics(stop, calib, model.predict)
+    result = log_and_register(
+        ROOT,
+        model,
+        example=typical_applicant(train, model),
+        params={
+            "model_type": "LightGBM + isotonic calibration",
+            **{f"lgbm_{k}": v for k, v in LGBM_PARAMS.items()},
+            "boosting_rounds": rounds["c"],
+            "split_seed": SEED,
+            "features": ", ".join(features["c"]),
+            "n_features": len(features["c"]),
+            "rows_total": len(table),
+            **{f"rows_{name}": n for name, n in results["split_sizes"].items()},
+            "validation_data": data_fingerprint(stop, calib),
+        },
+        metrics={
+            **valid,
+            **{
+                f"test_{metric}_{s}": scores["c_calibrated"][s][metric]
+                for s in segments
+                for metric in ["auc", "ks", "brier"]
+            },
+        },
+        texts={
+            "calibration_table.csv": pd.concat(
+                {s: pd.DataFrame(rows) for s, rows in results["calibration_bins"].items()},
+                names=["segment", "bin"],
+            ).to_csv(),
+            "top_features.csv": pd.DataFrame(results["top_features"]).to_csv(index=False),
+        },
+        files=[RESULTS_PATH, ROOT / "docs" / "model_card.md"],
+        git=git,
+    )
+    print_result(result, valid[AUC_METRIC])
 
 
 def print_scores(scores: dict) -> None:

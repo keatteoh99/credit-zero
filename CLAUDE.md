@@ -37,6 +37,9 @@ connect to a lending decision (approve / refer / decline) and its business effec
   changed, update its rule too. Hard rules stop the build; soft checks only print warnings.
 - Strict category checks apply to training only. At scoring time an unknown category must not crash
   the API: refer the applicant, with a reason.
+- Commit before running `scripts/train_real.py`, so the run records a commit that matches the code.
+- Only `models/registry.py` may import MLflow (a dev dependency). The API loads `models/champion/`
+  through `models/champion.py`, which must work without it.
 - Report every model metric three ways: overall, thin-file, with history.
 - Prefer simple, readable code over clever code. The owner must be able to explain every line
   in an interview.

@@ -27,4 +27,5 @@ kaggle.json
 
 # ML artefacts (tracked with MLflow later)
 /mlruns/
+/mlflow.db*
 /models/

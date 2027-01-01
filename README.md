@@ -116,6 +116,21 @@ uv run python scripts/policy_real.py       # policy comparison and chart
 uv run python scripts/build_demo_real.py   # demo page
 ```
 
+## How to view experiments
+
+Every run of `scripts/train_real.py` is recorded with MLflow on your own computer: settings, metrics, calibration table, top features, model card and the model itself. No server or account is needed.
+
+```bash
+uv run mlflow ui    # then open http://127.0.0.1:5000
+```
+
+- **Experiments → credit-zero** lists the runs. Select two or more to compare them.
+- **Models → credit-zero-pd** lists the registered versions. The one in use has the alias `champion`.
+
+A new version becomes champion only if its validation AUC is at most 0.002 lower than the champion's and its thin-file calibration gap is at most 0.2 percentage points larger. The test set plays no part in this. The champion is also exported to `models/champion/` as plain files that load without MLflow.
+
+The records (`mlflow.db`, `mlruns/`) and `models/` are git-ignored, so a fresh clone starts empty. Our training code turns off MLflow's usage reporting. To turn it off for the viewer as well, set the environment variable `MLFLOW_DISABLE_TELEMETRY=true` first.
+
 ## End-to-end demo (simulated data)
 
 Runs the whole flow on 20,000 simulated applicants: statements → extraction → PD model →
