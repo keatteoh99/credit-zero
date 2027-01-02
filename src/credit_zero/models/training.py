@@ -8,6 +8,7 @@ import pandas as pd
 from credit_zero.models.champion import PDModel, typical_applicant
 from credit_zero.models.real import (
     LGBM_PARAMS,
+    MONOTONE,
     SEED,
     age_band,
     bootstrap_auc_gain,
@@ -114,6 +115,7 @@ def train_and_evaluate(paths: Paths) -> TrainingRun:
     results = {
         "seed": SEED,
         "lightgbm_params": LGBM_PARAMS,
+        "monotone_constraints": MONOTONE,
         "split_sizes": splits["split"].value_counts().to_dict(),
         "models": {
             m: {
@@ -148,6 +150,7 @@ def train_and_evaluate(paths: Paths) -> TrainingRun:
     settings = {
         "model_type": "LightGBM + isotonic calibration",
         **{f"lgbm_{k}": v for k, v in LGBM_PARAMS.items()},
+        "monotone_constraints": ", ".join(f"{f}: {d:+d}" for f, d in MONOTONE.items()),
         "split_seed": SEED,
         "features": ", ".join(features["c"]),
     }

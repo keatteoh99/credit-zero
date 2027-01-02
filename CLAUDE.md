@@ -47,6 +47,8 @@ connect to a lending decision (approve / refer / decline) and its business effec
   through `models/champion.py`, which must work without it.
 - The Docker image installs only the `api` dependency group. Code used by the API must not import
   anything else (a test checks this). If a feature changes, update `api/schemas.py` and `api/reasons.py`.
+- The PD may only fall as an external score rises, and only rise with lateness (`MONOTONE` in
+  `models/real.py`). If a new feature measures lateness or a score, add it there.
 - Report every model metric three ways: overall, thin-file, with history.
 - Prefer simple, readable code over clever code. The owner must be able to explain every line
   in an interview.

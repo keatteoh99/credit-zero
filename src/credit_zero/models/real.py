@@ -34,6 +34,19 @@ LGBM_PARAMS = {
     "verbose": -1,
 }
 
+# Features that may move the PD in one direction only, all else equal:
+# -1 = a higher value can only lower the PD, 1 = a higher value can only raise it.
+MONOTONE = {
+    "EXT_SOURCE_1": -1,
+    "EXT_SOURCE_2": -1,
+    "EXT_SOURCE_3": -1,
+    "inst_late_share": 1,
+    "inst_late_share_12m": 1,
+    "inst_days_late_mean": 1,
+    "inst_days_late_max": 1,
+    "bureau_max_days_overdue": 1,
+}
+
 
 def make_splits(table: pd.DataFrame, seed: int = SEED) -> pd.DataFrame:
     """Assign every applicant to one split, stratified on TARGET.
@@ -98,12 +111,20 @@ def train_logistic(train: pd.DataFrame, features: list[str]) -> Pipeline:
     return model.fit(train[features], train["TARGET"])
 
 
-def train_lightgbm(train: pd.DataFrame, stop: pd.DataFrame, features: list[str]) -> lgb.Booster:
-    """Add trees until the early-stopping set has not improved for 100 rounds."""
+def train_lightgbm(
+    train: pd.DataFrame, stop: pd.DataFrame, features: list[str], monotone: dict = MONOTONE
+) -> lgb.Booster:
+    """Add trees until the early-stopping set has not improved for 100 rounds.
+
+    `monotone` holds the features with a fixed direction; {} trains without constraints.
+    """
+    params = dict(LGBM_PARAMS)
+    if monotone:
+        params["monotone_constraints"] = [monotone.get(f, 0) for f in features]  # 0 = free
     train_data = lgb.Dataset(train[features], train["TARGET"])
     stop_data = lgb.Dataset(stop[features], stop["TARGET"], reference=train_data)
     return lgb.train(
-        LGBM_PARAMS,
+        params,
         train_data,
         num_boost_round=3000,
         valid_sets=[stop_data],

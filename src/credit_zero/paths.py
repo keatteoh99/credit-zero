@@ -42,6 +42,10 @@ class Paths:
         return self.reports / "age_ablation.json"
 
     @property
+    def monotone_results(self) -> Path:
+        return self.reports / "monotone_check.json"
+
+    @property
     def policy_results(self) -> Path:
         return self.reports / "policy_results.json"
 

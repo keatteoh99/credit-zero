@@ -1,0 +1,411 @@
+{
+ "compared_with": {
+  "name": "credit-zero-pd",
+  "version": "3",
+  "commit": "b6d605d995f72a32a48b193a2a51cc43659aea09",
+  "trained": "2027-01-01"
+ },
+ "same_as_champion": {
+  "unconstrained": true,
+  "constrained": false
+ },
+ "constraints": {
+  "EXT_SOURCE_1": -1,
+  "EXT_SOURCE_2": -1,
+  "EXT_SOURCE_3": -1,
+  "inst_late_share": 1,
+  "inst_late_share_12m": 1,
+  "inst_days_late_mean": 1,
+  "inst_days_late_max": 1,
+  "bureau_max_days_overdue": 1
+ },
+ "boosting_rounds": {
+  "unconstrained": 357,
+  "constrained": 424
+ },
+ "validation": {
+  "unconstrained": {
+   "valid_auc_overall": 0.7739294678744106,
+   "valid_ks_overall": 0.41016528546290604,
+   "valid_brier_overall": 0.06721097414996709,
+   "valid_calibration_gap_overall": 0.0002248256979391211,
+   "valid_auc_thin_file": 0.7384456392344623,
+   "valid_ks_thin_file": 0.36902114429487765,
+   "valid_brier_thin_file": 0.08706572957690367,
+   "valid_calibration_gap_thin_file": 0.0026359683294560066,
+   "valid_auc_with_history": 0.7796876682612612,
+   "valid_ks_with_history": 0.41550017883137846,
+   "valid_brier_with_history": 0.06387570504477369,
+   "valid_calibration_gap_with_history": 0.00018020621276389204
+  },
+  "constrained": {
+   "valid_auc_overall": 0.7755306204519749,
+   "valid_ks_overall": 0.4171790939204709,
+   "valid_brier_overall": 0.06743815491245995,
+   "valid_calibration_gap_overall": 0.00019665256428784417,
+   "valid_auc_thin_file": 0.7344606438784453,
+   "valid_ks_thin_file": 0.352461965124341,
+   "valid_brier_thin_file": 0.08736588044942903,
+   "valid_calibration_gap_thin_file": 0.0018530611766289645,
+   "valid_auc_with_history": 0.7821727535830711,
+   "valid_ks_with_history": 0.42662712721954804,
+   "valid_brier_with_history": 0.06409062804088461,
+   "valid_calibration_gap_with_history": 8.159656804961057e-05
+  }
+ },
+ "passes_promotion_rule": true,
+ "promotion_checks": [
+  "OK: validation AUC 0.7755 against 0.7739 (may be at most 0.002 lower)",
+  "OK: thin-file calibration gap 0.19% against 0.26% (may be at most 0.2 points larger)"
+ ],
+ "test": {
+  "unconstrained": {
+   "overall": {
+    "auc": 0.7693642123947365,
+    "ks": 0.4117802271301305,
+    "brier": 0.06709508070798512,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7536509539033518,
+    "ks": 0.3768018396993662,
+    "brier": 0.07868909404757206,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7713851345002324,
+    "ks": 0.4172469072020555,
+    "brier": 0.06516841211110223,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  },
+  "constrained": {
+   "overall": {
+    "auc": 0.7694168947118404,
+    "ks": 0.41579838895840443,
+    "brier": 0.06709130532666219,
+    "n": 46127,
+    "default_rate": 0.08073362672621241
+   },
+   "thin_file": {
+    "auc": 0.7557160752011837,
+    "ks": 0.38426720511526163,
+    "brier": 0.07837420339819323,
+    "n": 6573,
+    "default_rate": 0.09584664536741214
+   },
+   "with_history": {
+    "auc": 0.7712295150559486,
+    "ks": 0.4179088859899418,
+    "brier": 0.06521633720651823,
+    "n": 39554,
+    "default_rate": 0.07822217727663447
+   }
+  }
+ },
+ "auc_change": {
+  "validation": {
+   "overall": {
+    "gain": 0.0011281437790713333,
+    "low": -0.0011721613638552757,
+    "high": 0.0033925930076703437,
+    "rounds": 1000
+   },
+   "thin_file": {
+    "gain": -0.0025443794722865842,
+    "low": -0.00750424760424769,
+    "high": 0.002425531531978958,
+    "rounds": 1000
+   }
+  },
+  "test": {
+   "overall": {
+    "gain": 5.268231710386928e-05,
+    "low": -0.0014483104397040453,
+    "high": 0.0016281434684315553,
+    "rounds": 1000
+   },
+   "thin_file": {
+    "gain": 0.0020651212978318734,
+    "low": -0.0014914459269794954,
+    "high": 0.005531560523664183,
+    "rounds": 1000
+   }
+  }
+ },
+ "calibration_by_segment": {
+  "overall": {
+   "n": 46127,
+   "unconstrained": 0.08033534990240188,
+   "constrained": 0.08054185796377827,
+   "actual": 0.08073362672621241
+  },
+  "thin_file": {
+   "n": 6573,
+   "unconstrained": 0.10259221815190679,
+   "constrained": 0.10326152884403932,
+   "actual": 0.09584664536741214
+  },
+  "with_history": {
+   "n": 39554,
+   "unconstrained": 0.07663675064558853,
+   "constrained": 0.07676635114535395,
+   "actual": 0.07822217727663447
+  }
+ },
+ "wrong_way": {
+  "unconstrained": [
+   {
+    "feature": "EXT_SOURCE_1",
+    "raised_by": 0.05,
+    "n": 2243,
+    "wrong_way": 0.01069995541685243,
+    "wrong_way_over_1_point": 0.0017833259028087382,
+    "largest_wrong_move": 0.017509356683850008
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.05,
+    "n": 4987,
+    "wrong_way": 0.014638058953278524,
+    "wrong_way_over_1_point": 0.0054140765991578105,
+    "largest_wrong_move": 0.05530642750373682
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.1,
+    "n": 4987,
+    "wrong_way": 0.009424503709645078,
+    "wrong_way_over_1_point": 0.00481251253258472,
+    "largest_wrong_move": 0.05530642750373682
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.2,
+    "n": 4987,
+    "wrong_way": 0.00300782033286545,
+    "wrong_way_over_1_point": 0.0014036494886705434,
+    "largest_wrong_move": 0.04720918101199795
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "raised_by": 0.05,
+    "n": 4001,
+    "wrong_way": 0.02649337665583604,
+    "wrong_way_over_1_point": 0.007998000499875032,
+    "largest_wrong_move": 0.11819950926474315
+   },
+   {
+    "feature": "inst_late_share",
+    "raised_by": 0.1,
+    "n": 4741,
+    "wrong_way": 0.07108205020037967,
+    "wrong_way_over_1_point": 0.02446741193840962,
+    "largest_wrong_move": 0.08141160027952482
+   },
+   {
+    "feature": "inst_late_share_12m",
+    "raised_by": 0.1,
+    "n": 3536,
+    "wrong_way": 0.032805429864253395,
+    "wrong_way_over_1_point": 0.012160633484162896,
+    "largest_wrong_move": 0.08141160027952482
+   },
+   {
+    "feature": "inst_days_late_mean",
+    "raised_by": 5,
+    "n": 4741,
+    "wrong_way": 0.10841594600295297,
+    "wrong_way_over_1_point": 0.025522041763341066,
+    "largest_wrong_move": 0.10328185328185324
+   },
+   {
+    "feature": "inst_days_late_max",
+    "raised_by": 10,
+    "n": 4741,
+    "wrong_way": 0.023623708078464457,
+    "wrong_way_over_1_point": 0.007382408774520143,
+    "largest_wrong_move": 0.08141160027952482
+   },
+   {
+    "feature": "bureau_max_days_overdue",
+    "raised_by": 30,
+    "n": 4303,
+    "wrong_way": 0.05577504066930049,
+    "wrong_way_over_1_point": 0.006042296072507553,
+    "largest_wrong_move": 0.03750318341567768
+   }
+  ],
+  "constrained": [
+   {
+    "feature": "EXT_SOURCE_1",
+    "raised_by": 0.05,
+    "n": 2243,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.05,
+    "n": 4987,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.1,
+    "n": 4987,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "raised_by": 0.2,
+    "n": 4987,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "raised_by": 0.05,
+    "n": 4001,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "inst_late_share",
+    "raised_by": 0.1,
+    "n": 4741,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "inst_late_share_12m",
+    "raised_by": 0.1,
+    "n": 3536,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "inst_days_late_mean",
+    "raised_by": 5,
+    "n": 4741,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "inst_days_late_max",
+    "raised_by": 10,
+    "n": 4741,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   },
+   {
+    "feature": "bureau_max_days_overdue",
+    "raised_by": 30,
+    "n": 4303,
+    "wrong_way": 0.0,
+    "wrong_way_over_1_point": 0.0,
+    "largest_wrong_move": 0.0
+   }
+  ]
+ },
+ "age_band_at_equal_approval": {
+  "unconstrained": [
+   {
+    "group": "under 30",
+    "n": 6720,
+    "default_rate": 0.10952380952380952,
+    "mean_pd": 0.11302608750162953,
+    "approval_rate": 0.559970238095238,
+    "approval_rate_good_borrowers": 0.6016042780748663
+   },
+   {
+    "group": "30-39",
+    "n": 12481,
+    "default_rate": 0.09766845605320086,
+    "mean_pd": 0.09647482931989275,
+    "approval_rate": 0.6535534011697781,
+    "approval_rate_good_borrowers": 0.693571301722607
+   },
+   {
+    "group": "40-49",
+    "n": 11357,
+    "default_rate": 0.07484370872589592,
+    "mean_pd": 0.07584058643522737,
+    "approval_rate": 0.7510786299198732,
+    "approval_rate_good_borrowers": 0.7818597125725707
+   },
+   {
+    "group": "50-59",
+    "n": 10171,
+    "default_rate": 0.06459541834627863,
+    "mean_pd": 0.06099059251480636,
+    "approval_rate": 0.8210598761183757,
+    "approval_rate_good_borrowers": 0.8421273912129493
+   },
+   {
+    "group": "60+",
+    "n": 5398,
+    "default_rate": 0.04853649499814746,
+    "mean_pd": 0.04929699331820668,
+    "approval_rate": 0.8871804371989626,
+    "approval_rate_good_borrowers": 0.9003115264797508
+   }
+  ],
+  "constrained": [
+   {
+    "group": "under 30",
+    "n": 6720,
+    "default_rate": 0.10952380952380952,
+    "mean_pd": 0.1131319981511505,
+    "approval_rate": 0.5644345238095239,
+    "approval_rate_good_borrowers": 0.6067847593582888
+   },
+   {
+    "group": "30-39",
+    "n": 12481,
+    "default_rate": 0.09766845605320086,
+    "mean_pd": 0.09671147991802267,
+    "approval_rate": 0.6553160804422723,
+    "approval_rate_good_borrowers": 0.6950808026993429
+   },
+   {
+    "group": "40-49",
+    "n": 11357,
+    "default_rate": 0.07484370872589592,
+    "mean_pd": 0.07621450704642553,
+    "approval_rate": 0.7499339614334771,
+    "approval_rate_good_borrowers": 0.781288664699724
+   },
+   {
+    "group": "50-59",
+    "n": 10171,
+    "default_rate": 0.06459541834627863,
+    "mean_pd": 0.06064353144047049,
+    "approval_rate": 0.8196834136269787,
+    "approval_rate_good_borrowers": 0.8418120664284213
+   },
+   {
+    "group": "60+",
+    "n": 5398,
+    "default_rate": 0.04853649499814746,
+    "mean_pd": 0.0495266293611719,
+    "approval_rate": 0.8825490922563912,
+    "approval_rate_good_borrowers": 0.8958333333333334
+   }
+  ]
+ }
+}
