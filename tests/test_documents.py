@@ -10,7 +10,14 @@ import pytest
 from credit_zero.documents import wording as w
 from credit_zero.documents.build import build_samples, build_set, plan_cases
 from credit_zero.documents.render import money, render_documents
-from credit_zero.documents.transactions import Case, application_form, ground_truth, make_applicant
+from credit_zero.documents.transactions import (
+    Case,
+    Month,
+    Transaction,
+    application_form,
+    ground_truth,
+    make_applicant,
+)
 from credit_zero.simulate import simulate_applicants
 
 
@@ -134,6 +141,19 @@ def test_income_leaves_out_own_account_transfers(design, seed):
 def test_income_equals_inflow_without_own_transfers():
     truth = ground_truth(build(Case("X1", "C", "C")))
     assert truth["avg_monthly_income"] == truth["avg_monthly_inflow"]
+    assert truth["income_volatility"] == truth["inflow_volatility"]
+
+
+def test_income_volatility_leaves_out_own_account_transfers():
+    def month(name, income, own):
+        return Month(name, [Transaction(1, "x", income, "income"), Transaction(2, "x", own, "own_transfer")])
+
+    a = build(Case("X1", "A", "A"))
+    # Income of 100 and 300: mean 200, standard deviation 100. Inflow is 300 in both months.
+    a.months = [month("2026-01", 10000, 20000), month("2026-02", 30000, 0)]
+    truth = ground_truth(a)
+    assert truth["income_volatility"] == 0.5
+    assert truth["inflow_volatility"] == 0
 
 
 def test_customer_payments_can_show_another_persons_name():

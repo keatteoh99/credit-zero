@@ -9,6 +9,7 @@
   "monthly_rent": 1050.0,
   "bounced_count": 1,
   "inflow_volatility": 0.4005,
+  "income_volatility": 0.4042,
   "declared_income": 7770,
   "planted": {
     "income_mismatch": true,

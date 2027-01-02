@@ -238,7 +238,9 @@ def ground_truth(a: Applicant) -> dict:
         "avg_balance": round(float(np.mean([m.closing for m in a.months])) / 100, 2),
         "monthly_rent": round(rent / len(a.months), 2),
         "bounced_count": sum(t.kind == "bounce" for t in transactions),
+        # Month-to-month variation: standard deviation divided by the mean
         "inflow_volatility": round(float(inflows.std() / inflows.mean()), 4),
+        "income_volatility": round(float(income.std() / income.mean()), 4),
         "declared_income": a.declared_income,
         "planted": {
             "income_mismatch": a.case.inflate_income,

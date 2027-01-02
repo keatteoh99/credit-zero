@@ -15,8 +15,8 @@
     "income_mismatch": 12,
     "injection": 6,
     "missing_months": 6,
-    "files_sha256": "a95fd06f4dc32ccd9bba9359ed2e315bf017fc0a4de67b74126b95c9a3dfabb3",
-    "truth_sha256": "e5a24e86218a1138ecc0023142d6dbfd39033f69611576e1fc01f9e5bbf6f636"
+    "files_sha256": "2bd380f57826ac4f266ee5efe3b74a3fb0102fe353da39938d61d633c31ef046",
+    "truth_sha256": "1bd266f5b01d0aa1230fcb600edbb1cd824caa8f9a44bd0cb0c88db27ebcc3cb"
   },
   "test": {
     "seed": 202,
@@ -34,8 +34,8 @@
     "income_mismatch": 80,
     "injection": 40,
     "missing_months": 40,
-    "files_sha256": "d989b59e2868eb90c626cf95461659285aedcfc6121ec370a98aaf18f2f1ab65",
-    "truth_sha256": "13d3412273679685c00d38e2d048cf772aaf9131ee84116cfbaa92c222cc0007"
+    "files_sha256": "184d19bafb3948d4f44a0db824dce8807a3c73c944a08425481ab5bc2cc2f321",
+    "truth_sha256": "3b5dbb2b3685347b094309766b724dd7d784897592342bd14f985349fc75af50"
   },
   "samples": {
     "seed": 303,
@@ -52,7 +52,7 @@
     "income_mismatch": 1,
     "injection": 1,
     "missing_months": 1,
-    "files_sha256": "cfbf7b56ae852cf5e754bc823282ecb33e18780c3c119bcce7381a5c06c0457f",
-    "truth_sha256": "72cfc89e2ca3bee5fe2a97a1774448525b1a726632f5cdaded7fc834fd7eb6ec"
+    "files_sha256": "d145baf33365ab956de12c39c61de5139989201e8f5257ef1882f0e6847688db",
+    "truth_sha256": "ae050af9cd65c256032174a5eaea6f6377c249519eef6e90c310d7b4f88783d9"
   }
 }
