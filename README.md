@@ -24,7 +24,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 | --- | --- | --- |
 | 1 | Framing, data, risk models, policy simulator, demo | Complete |
 | 2 | MLOps: pipelines, registry, serving, CI | Complete |
-| 3 | Document extraction agent + eval harness | In progress (synthetic documents done) |
+| 3 | Document extraction agent + eval harness | In progress (documents, baseline and evaluation harness done) |
 | 4 | Credit memo agent + end-to-end integration | Not started |
 | 5 | Monitoring, deployment, write-up | Not started |
 
@@ -88,6 +88,7 @@ credit-zero/
 │   ├── api/              # scoring API
 │   ├── data/             # loading and cleaning
 │   ├── documents/        # synthetic bank statements and registrations (PDF)
+│   ├── extraction/       # statement readers and the evaluation harness
 │   ├── features/         # feature engineering
 │   ├── models/           # training, calibration, explainability, model registry
 │   ├── policy/           # decision rules and policy simulator
@@ -218,6 +219,23 @@ uv run python scripts/build_documents.py   # about 2 minutes; writes data/synthe
 ```
 
 [`reports/synthetic_documents.json`](reports/synthetic_documents.json) records what each set contains and a fingerprint that shows whether it has changed.
+
+## Statement reader evaluation
+
+Every reader gets the same documents and is scored the same way on 8 fields (such as income, rent and bounced payments) and 3 red flags. The headline is the share of fields correct among **all** applicants, so sending a document to a person counts as not read.
+
+The rule-based baseline on the dev set (60 synthetic applicants):
+
+| | All | A. Digital | B. Malay | C. E-wallet | D. Scanned |
+| --- | --- | --- | --- | --- | --- |
+| Fields correct, all applicants | 75% | 100% | 100% | 100% | 0% |
+| Sent to a person | 25% | 0% | 0% | 0% | 100% |
+
+It reads clean text perfectly here because its rules were written for these layouts and phrases. It cannot read scans, and the held-out test set will show how it copes with new wording. The [targets for the LLM agent](docs/claude_code_prompts_phase3.md#phase-3-gate) were fixed before any reader was scored.
+
+```bash
+uv run python scripts/evaluate_extraction.py   # a few seconds; writes reports/extraction_baseline.json
+```
 
 ## End-to-end demo (simulated data)
 

@@ -926,6 +926,7 @@ dev = [
 ]
 documents = [
     { name = "pillow" },
+    { name = "pydantic" },
     { name = "pypdfium2" },
     { name = "reportlab" },
 ]
@@ -960,6 +961,7 @@ dev = [
 ]
 documents = [
     { name = "pillow", specifier = ">=13.0.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pypdfium2", specifier = ">=5.16.1" },
     { name = "reportlab", specifier = ">=5.2.0" },
 ]

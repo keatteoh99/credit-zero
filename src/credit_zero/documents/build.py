@@ -16,6 +16,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from credit_zero.documents import wording as w
 from credit_zero.documents.render import render_documents
 from credit_zero.documents.transactions import Case, application_form, ground_truth, make_applicant
 from credit_zero.simulate import simulate_applicants
@@ -119,12 +120,33 @@ def write_set(rows: list, cases: list[Case], seed: int, folder: Path, workers: i
     }
 
 
-def build_set(name: str, folder: Path, n: int | None = None, workers: int = 1) -> dict:
-    """Build the dev or test set. Tests pass a small n."""
+def _plan_set(name: str, n: int | None) -> tuple[list[SimpleNamespace], list[Case], int]:
     settings = SETS[name]
     n, seed = n or settings["n"], settings["seed"]
     cases = plan_cases(n, settings["prefix"], settings["test_wording"], np.random.default_rng(seed))
-    return {"seed": seed, **write_set(_people(n, seed), cases, seed, folder, workers)}
+    return _people(n, seed), cases, seed
+
+
+def build_set(name: str, folder: Path, n: int | None = None, workers: int = 1) -> dict:
+    """Build the dev or test set. Tests pass a small n."""
+    rows, cases, seed = _plan_set(name, n)
+    return {"seed": seed, **write_set(rows, cases, seed, folder, workers)}
+
+
+def applicants_with_new_wording(name: str, n: int | None = None) -> set[str]:
+    """Applicants whose statement has a rent, bounced-payment or own-account phrase not used in dev.
+
+    Rebuilt from the seed, because a scan has no text to search.
+    """
+    new = {phrase for phrases in (w.RENT_TEST_ONLY, w.BOUNCE_TEST_ONLY, w.OWN_TRANSFER_TEST_ONLY)
+           for design in phrases.values() for phrase in design}
+    rows, cases, seed = _plan_set(name, n)
+    found = set()
+    for i, (row, case) in enumerate(zip(rows, cases, strict=True)):
+        applicant = make_applicant(row, case, np.random.default_rng([seed, i]))
+        if any(t.description in new for m in applicant.months for t in m.transactions):
+            found.add(case.applicant_id)
+    return found
 
 
 def build_samples(folder: Path) -> dict:

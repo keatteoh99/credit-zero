@@ -16,6 +16,7 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Scoring API: `uv run uvicorn --factory credit_zero.api.app:create_app` (or Docker, see README)
 - Simulated end-to-end demo: `uv run python scripts/run_demo.py`
 - Synthetic documents (dev, test, samples): `uv run python scripts/build_documents.py`
+- Score a statement reader on dev: `uv run python scripts/evaluate_extraction.py`
 
 ## Data
 - Real data: Home Credit Default Risk (Kaggle) in `data/raw/`
@@ -28,6 +29,10 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - `data/synthetic/test/` is held out: use it only for the final Phase 3 evaluation. Never open it, or
   tune a prompt or parser on it. Tune on `data/synthetic/dev/`.
 - A reader may see only `applicants/<id>/`, never `truth/`.
+- Every reader returns `extraction/schema.py`'s `Extraction` and is scored by `extraction/evaluate.py`.
+- The baseline's phrases must all appear in dev. Do not add phrases from the `TEST_ONLY` lists in
+  `documents/wording.py` to a rule or a prompt.
+- `extract.py` is the old reader for the simulated demo only.
 - Changing `src/credit_zero/documents/` or `simulate_applicants()` changes both sets, so earlier results
   no longer compare. The build script warns when this happens.
 - Thin-file = applicant has no row in `bureau.csv` (see `docs/decisions_log.md`).
