@@ -21,6 +21,15 @@ class Paths:
         return self.root / "data" / "processed" / "splits.parquet"
 
     @property
+    def synthetic(self) -> Path:
+        """The dev and test sets of synthetic documents."""
+        return self.root / "data" / "synthetic"
+
+    @property
+    def sample_documents(self) -> Path:
+        return self.root / "examples" / "documents"
+
+    @property
     def champion(self) -> Path:
         return self.root / "models" / "champion"
 
@@ -52,6 +61,10 @@ class Paths:
     @property
     def profit_chart(self) -> Path:
         return self.reports / "profit_by_cutoff.png"
+
+    @property
+    def document_sets(self) -> Path:
+        return self.reports / "synthetic_documents.json"
 
     @property
     def demo(self) -> Path:

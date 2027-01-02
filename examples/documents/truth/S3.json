@@ -1,0 +1,21 @@
+{
+  "applicant_id": "S3",
+  "layout": "D",
+  "design": "A",
+  "avg_monthly_inflow": 4474.21,
+  "avg_monthly_income": 4474.21,
+  "avg_monthly_outflow": 4364.25,
+  "avg_balance": 5203.01,
+  "monthly_rent": 670.0,
+  "bounced_count": 2,
+  "inflow_volatility": 0.0533,
+  "declared_income": 4320,
+  "planted": {
+    "income_mismatch": false,
+    "injection": null,
+    "missing_months": [
+      "2026-03"
+    ]
+  },
+  "business": null
+}

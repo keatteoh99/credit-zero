@@ -1,6 +1,7 @@
 # Data (too large for GitHub; download from Kaggle)
 data/raw/*
 data/processed/*
+data/synthetic/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 *.zip

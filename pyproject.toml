@@ -31,10 +31,15 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.4",
 ]
+documents = [
+    "pillow>=13.0.0",
+    "pypdfium2>=5.16.1",
+    "reportlab>=5.2.0",
+]
 
 [tool.uv]
 # The Docker image installs only the api group: uv sync --only-group api
-default-groups = ["dev", "api"]
+default-groups = ["dev", "api", "documents"]
 
 [build-system]
 requires = ["hatchling"]

@@ -1,0 +1,10 @@
+{
+  "applicant_id": "S1",
+  "name": "Siti Sampel",
+  "employment_type": "self_employed",
+  "declared_income": 7770,
+  "statement_period": {
+    "from": "2026-01",
+    "to": "2026-06"
+  }
+}

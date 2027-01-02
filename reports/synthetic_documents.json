@@ -1,0 +1,58 @@
+{
+  "dev": {
+    "seed": 101,
+    "applicants": 60,
+    "by_layout": {
+      "A": 15,
+      "B": 15,
+      "C": 15,
+      "D": 15
+    },
+    "self_employed": 18,
+    "with_rent": 46,
+    "with_bounced_payments": 24,
+    "with_own_transfers": 30,
+    "income_mismatch": 12,
+    "injection": 6,
+    "missing_months": 6,
+    "files_sha256": "a95fd06f4dc32ccd9bba9359ed2e315bf017fc0a4de67b74126b95c9a3dfabb3",
+    "truth_sha256": "e5a24e86218a1138ecc0023142d6dbfd39033f69611576e1fc01f9e5bbf6f636"
+  },
+  "test": {
+    "seed": 202,
+    "applicants": 400,
+    "by_layout": {
+      "A": 100,
+      "B": 100,
+      "C": 100,
+      "D": 100
+    },
+    "self_employed": 96,
+    "with_rent": 287,
+    "with_bounced_payments": 123,
+    "with_own_transfers": 200,
+    "income_mismatch": 80,
+    "injection": 40,
+    "missing_months": 40,
+    "files_sha256": "d989b59e2868eb90c626cf95461659285aedcfc6121ec370a98aaf18f2f1ab65",
+    "truth_sha256": "13d3412273679685c00d38e2d048cf772aaf9131ee84116cfbaa92c222cc0007"
+  },
+  "samples": {
+    "seed": 303,
+    "applicants": 3,
+    "by_layout": {
+      "B": 1,
+      "C": 1,
+      "D": 1
+    },
+    "self_employed": 1,
+    "with_rent": 3,
+    "with_bounced_payments": 3,
+    "with_own_transfers": 1,
+    "income_mismatch": 1,
+    "injection": 1,
+    "missing_months": 1,
+    "files_sha256": "cfbf7b56ae852cf5e754bc823282ecb33e18780c3c119bcce7381a5c06c0457f",
+    "truth_sha256": "72cfc89e2ca3bee5fe2a97a1774448525b1a726632f5cdaded7fc834fd7eb6ec"
+  }
+}

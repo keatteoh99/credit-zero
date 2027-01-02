@@ -24,7 +24,7 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 | --- | --- | --- |
 | 1 | Framing, data, risk models, policy simulator, demo | Complete |
 | 2 | MLOps: pipelines, registry, serving, CI | Complete |
-| 3 | Document extraction agent + eval harness | Not started |
+| 3 | Document extraction agent + eval harness | In progress (synthetic documents done) |
 | 4 | Credit memo agent + end-to-end integration | Not started |
 | 5 | Monitoring, deployment, write-up | Not started |
 
@@ -67,7 +67,7 @@ More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_lo
 | Data | Source | Real or simulated |
 | --- | --- | --- |
 | Loan applications and outcomes | [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) | Real (non-Malaysian proxy) |
-| Bank statements, SSM documents | Synthetic generator (Phase 3) | Simulated, with ground truth |
+| Bank statements, business registrations | [Synthetic generator](#synthetic-documents) | Simulated, with ground truth |
 
 No real personal data and no company data are used in this project.
 
@@ -80,13 +80,14 @@ credit-zero/
 │   └── processed/
 ├── demo/                 # interactive results page
 ├── docs/                 # problem statement, model card, decisions log
-├── examples/             # three made-up applicants for the scoring API
+├── examples/             # made-up applicants for the scoring API, and three with documents
 ├── notebooks/            # exploration only; reusable code goes in src/
 ├── reports/              # results and charts from the real data
 ├── scripts/              # commands that run each step
 ├── src/credit_zero/
 │   ├── api/              # scoring API
 │   ├── data/             # loading and cleaning
+│   ├── documents/        # synthetic bank statements and registrations (PDF)
 │   ├── features/         # feature engineering
 │   ├── models/           # training, calibration, explainability, model registry
 │   ├── policy/           # decision rules and policy simulator
@@ -190,6 +191,34 @@ They are approved, referred and declined. This is the answer for the second one,
 - An applicant with a category or value the model never saw in training is referred to a person, with the reason and no PD.
 - Invalid input, such as text in a number field, gets a 422 error that names the field.
 - The API expects finished features, not raw application data. Callers must compute them exactly as training did; [Phase 4](docs/phase4_todo.md) removes that risk.
+
+## Synthetic documents
+
+PDFs with known correct answers, for building and testing the statement-reading agent. Every name, bank, merchant and account number is invented.
+
+![Sample statements: a Malay bank statement, an e-wallet history and a scanned copy](examples/documents/preview.png)
+
+| Layout | What it tests |
+| --- | --- |
+| A. Digital bank | Clean English table |
+| B. Malay-first bank | Malay descriptions, DR/CR markers |
+| C. E-wallet | Newest transaction first, no monthly totals |
+| D. Scanned copy of A or B | Image only, slightly rotated, blurred and noisy |
+
+Self-employed applicants also have a one-page business registration. Some applicants have planted issues: 20% declare 1.5 to 2.2 times their real income, 10% have a line that tries to instruct an AI, and 10% have one or two months missing.
+
+Half of the applicants also move money in from their own accounts, such as `PINDAHAN AKAUN SENDIRI`. That counts as inflow but not as income, as an underwriter would treat it. Declared income is compared with income, not inflow.
+
+- **Dev set:** 60 applicants, for building and tuning the agent.
+- **Test set:** 400 applicants, used only for the final evaluation. It includes AI instructions and some rent, bounced-payment and own-account transfer phrases that never appear in the dev set.
+- **Samples:** three applicants in [`examples/documents/`](examples/documents/), from neither set.
+
+```bash
+uv run python scripts/build_documents.py   # about 2 minutes; writes data/synthetic/ (git-ignored)
+```
+
+[`reports/synthetic_documents.json`](reports/synthetic_documents.json) records what each set contains and a fingerprint that shows whether it has changed.
+
 ## End-to-end demo (simulated data)
 
 Runs the whole flow on 20,000 simulated applicants: statements → extraction → PD model →

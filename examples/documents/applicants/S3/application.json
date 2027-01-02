@@ -1,0 +1,10 @@
+{
+  "applicant_id": "S3",
+  "name": "Farid Fiksyen",
+  "employment_type": "salaried",
+  "declared_income": 4320,
+  "statement_period": {
+    "from": "2026-01",
+    "to": "2026-06"
+  }
+}

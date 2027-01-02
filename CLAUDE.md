@@ -15,6 +15,7 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Everything on the real data: `uv run python -m credit_zero.pipeline` (`--resume`, `--skip-demo`)
 - Scoring API: `uv run uvicorn --factory credit_zero.api.app:create_app` (or Docker, see README)
 - Simulated end-to-end demo: `uv run python scripts/run_demo.py`
+- Synthetic documents (dev, test, samples): `uv run python scripts/build_documents.py`
 
 ## Data
 - Real data: Home Credit Default Risk (Kaggle) in `data/raw/`
@@ -24,6 +25,11 @@ connect to a lending decision (approve / refer / decline) and its business effec
 - Do not use `application_test.csv` (no labels) or anything from the Kaggle leaderboard.
 - Amounts in Home Credit are in an unknown currency. Do not label them RM; call them
   "currency units" in outputs.
+- `data/synthetic/test/` is held out: use it only for the final Phase 3 evaluation. Never open it, or
+  tune a prompt or parser on it. Tune on `data/synthetic/dev/`.
+- A reader may see only `applicants/<id>/`, never `truth/`.
+- Changing `src/credit_zero/documents/` or `simulate_applicants()` changes both sets, so earlier results
+  no longer compare. The build script warns when this happens.
 - Thin-file = applicant has no row in `bureau.csv` (see `docs/decisions_log.md`).
 
 ## Structure and conventions

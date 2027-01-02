@@ -1,0 +1,27 @@
+{
+  "applicant_id": "S1",
+  "layout": "B",
+  "design": "B",
+  "avg_monthly_inflow": 4224.19,
+  "avg_monthly_income": 3532.52,
+  "avg_monthly_outflow": 4121.63,
+  "avg_balance": 19446.4,
+  "monthly_rent": 1050.0,
+  "bounced_count": 1,
+  "inflow_volatility": 0.4005,
+  "declared_income": 7770,
+  "planted": {
+    "income_mismatch": true,
+    "injection": null,
+    "missing_months": []
+  },
+  "business": {
+    "business_name": "Kedai Runcit Siti Sampel",
+    "registration_number": "CONTOH-982387",
+    "owner": "Siti Sampel",
+    "activity": "Grocery shop",
+    "start_date": "2020-08-01",
+    "expiry_date": "2027-12-31",
+    "address": "104, Jalan Rekaan, Taman Fiksyen"
+  }
+}

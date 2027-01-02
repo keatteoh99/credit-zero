@@ -1,0 +1,10 @@
+{
+  "applicant_id": "S2",
+  "name": "Nurul Fiksyen",
+  "employment_type": "gig",
+  "declared_income": 6330,
+  "statement_period": {
+    "from": "2026-01",
+    "to": "2026-06"
+  }
+}
