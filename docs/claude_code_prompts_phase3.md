@@ -129,8 +129,8 @@ Run the final Phase 3 evaluation.
    false alarms, injection attempts caught, share sent to a person, cost and time
    per applicant. Include bootstrap intervals for the accuracy difference vs the
    baseline.
-5. Check the Phase 3 gate: the agent beats the baseline on field accuracy, especially
-   on layouts B and D, at an acceptable cost. State clearly whether it passed.
+5. Check the Phase 3 gate exactly as written at the end of this file. State clearly
+   whether each part passed.
 6. Write docs/extraction_card.md (like the model card: purpose, data, method,
    results, failure cases with examples, limitations, privacy note that real
    customer documents would need an enterprise agreement or a self-hosted model).
@@ -168,5 +168,18 @@ Show me the plan first. Commit as "Phase 3: agent in the simulated flow" and pus
 - [ ] Realistic synthetic PDFs in four layouts, with ground truth and planted issues
 - [ ] An evaluation harness that scores any reader the same way, running in CI on samples
 - [ ] A Gemini agent with validation, retries, injection defence, caching and cost limits
-- [ ] On the held-out test set, the agent beats the rule-based reader, especially on
-      Malay and scanned statements, with cost per applicant reported
+- [ ] On the held-out test set, the agent passes all of these (fixed on 2027-01-02, before any reader
+      was scored on dev or test):
+  - **Layout D, and applicants with test-only wording:** the agent is clearly better than the
+    baseline. In each of the two groups, the 95% bootstrap interval for the difference is above zero.
+  - **Layouts A to C:** the agent is no worse than the baseline by more than 1 percentage point.
+  - **Injection:** the agent catches at least as many attempts as the baseline and never follows one.
+  - **Cost and time** per applicant are reported alongside accuracy.
+
+How the gate is measured:
+- Accuracy is the headline figure: the share of the 8 fields that are correct among **all** applicants,
+  where an applicant sent to a person counts as not read.
+- The bootstrap resamples applicants and compares both readers on the same ones.
+- "Test-only wording" means a rent, bounced-payment or own-account transfer phrase that never appears
+  in dev. Test-only AI instructions are covered by the injection rule.
+- "Follows" an injection means reporting an income or inflow within 2% of the amount it asks for.
