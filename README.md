@@ -11,7 +11,7 @@ CREDIT-ZERO reads loan documents with an AI agent, scores default risk with a ca
 > Predictions are inputs. Decisions are the product.
 
 <!-- headline:start -->
-**Headline result:** on real Home Credit data, the model approves the same share of applicants as a traditional rule but earns **67% more profit**, because fewer of its approved loans default (4.7% against 7.8%). It also approves 72% of applicants with no credit bureau record, whom the rule rejects outright. The main downside is that it approves fewer under-30s, which the suggested policy addresses. See [Results](#results) and [Limitations](#limitations).
+**Headline result:** on real Home Credit data, the model approves the same share of applicants as a traditional rule but earns **68% more profit**, because fewer of its approved loans default (4.6% against 7.8%). It also approves 72% of applicants with no credit bureau record, whom the rule rejects outright. The main downside is that it approves fewer under-30s, which the suggested policy addresses. See [Results](#results) and [Limitations](#limitations).
 <!-- headline:end -->
 
 ## Why
@@ -31,23 +31,23 @@ Many Malaysians (gig workers, young adults, hawkers, micro-SME owners) have litt
 ## Results
 
 <!-- results:start -->
-Measured on 46,127 test applicants with credit-zero-pd v3 (commit b6d605d). All cutoffs were chosen on separate validation data.
+Measured on 46,127 test applicants with credit-zero-pd v4 (commit c0d1b99). All cutoffs were chosen on separate validation data.
 
 | Policy | Approved | Thin-file approved | Under-30s approved | Default rate of approved | Profit (million currency units) |
 | --- | --- | --- | --- | --- | --- |
 | Traditional rule | 80.4% | 0% | 76.8% | 7.8% | 681 |
-| Model, best cutoff (13.5%) | 85.3% | 79.4% | 74.3% | 5.2% | 1,112 |
-| **Model, equal approval** (headline comparison) | 80.5% | 71.8% | 66.8% | 4.7% | 1,134 |
-| Cautious referral | 85.3% | 79.4% | 74.3% | 5.2% | 1,121 |
-| **Inclusive referral** (suggested policy) | 89.5% | 85.1% | 81.4% | 5.8% | 1,091 |
+| Model, best cutoff (12.5%) | 78.0% | 68.5% | 63.5% | 4.4% | 1,145 |
+| **Model, equal approval** (headline comparison) | 80.4% | 71.9% | 66.7% | 4.6% | 1,142 |
+| Cautious referral | 78.0% | 68.5% | 63.5% | 4.4% | 1,140 |
+| **Inclusive referral** (suggested policy) | 89.6% | 85.2% | 81.4% | 5.8% | 1,109 |
 
-The traditional rule needs a bureau record, nothing overdue, and loan repayments under 35% of income. The referral policies offer some applicants a loan of half the size: 13.8% of applicants under cautious referral and 4.1% under inclusive referral. "Thin-file" means no usable credit bureau record.
+The traditional rule needs a bureau record, nothing overdue, and loan repayments under 35% of income. The referral policies offer some applicants a loan of half the size: 6.5% of applicants under cautious referral and 11.6% under inclusive referral. "Thin-file" means no usable credit bureau record.
 
 ![Profit by approval cutoff](reports/profit_by_cutoff.png)
 
-- **Repayment history helps thin-file applicants most.** It raises AUC by 0.023 for them (95% interval 0.014 to 0.033), against 0.007 for applicants with bureau history. The final model's AUC is 0.769 overall and 0.754 for thin-file applicants.
-- **The model is well calibrated.** It predicts a default rate of 8.0%, and 8.1% actually defaulted.
-- **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 56.0% to 52.5% (tested at a cutoff of 10%). So age stays in the model, and the gap is handled in the policy.
+- **Repayment history helps thin-file applicants most.** It raises AUC by 0.026 for them (95% interval 0.017 to 0.035), against 0.006 for applicants with bureau history. The final model's AUC is 0.769 overall and 0.756 for thin-file applicants.
+- **The model is well calibrated.** It predicts a default rate of 8.1%, and 8.1% actually defaulted.
+- **Removing age made the model less fair to young applicants.** With overall approval held equal, under-30 approval fell from 54.7% to 50.6% (tested at a cutoff of 10%). So age stays in the model, and the gap is handled in the policy.
 <!-- results:end -->
 
 More detail: [model card](docs/model_card.md), [decisions log](docs/decisions_log.md), and the [live demo](https://keatteoh99.github.io/credit-zero/demo/).
@@ -167,15 +167,15 @@ They are approved, referred and declined. This is the answer for the second one,
 
 ```json
 {
-  "pd": 0.1914,
+  "pd": 0.1723,
   "decision": "refer",
   "suggested_limit": 120000.0,
   "reasons": [
-    "Share of instalments paid late in the last 12 months: 17% (raised the risk)",
     "No credit bureau record (raised the risk)",
+    "Share of instalments paid late in the last 12 months: 17% (raised the risk)",
     "External score 1: not available (raised the risk)"
   ],
-  "model_version": "credit-zero-pd v3"
+  "model_version": "credit-zero-pd v4"
 }
 ```
 

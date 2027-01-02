@@ -1,9 +1,9 @@
 {
  "model": {
   "name": "credit-zero-pd",
-  "version": "3",
-  "commit": "b6d605d995f72a32a48b193a2a51cc43659aea09",
-  "trained": "2027-01-01"
+  "version": "4",
+  "commit": "c0d1b993345aa9dc3b8b8898a54ba05cd12a6ec4",
+  "trained": "2027-01-02"
  },
  "seed": 42,
  "lightgbm_params": {
@@ -19,6 +19,16 @@
   "force_row_wise": true,
   "seed": 42,
   "verbose": -1
+ },
+ "monotone_constraints": {
+  "EXT_SOURCE_1": -1,
+  "EXT_SOURCE_2": -1,
+  "EXT_SOURCE_3": -1,
+  "inst_late_share": 1,
+  "inst_late_share_12m": 1,
+  "inst_days_late_mean": 1,
+  "inst_days_late_max": 1,
+  "bureau_max_days_overdue": 1
  },
  "split_sizes": {
   "train": 215257,
@@ -56,25 +66,25 @@
   "b": {
    "name": "LightGBM, application",
    "n_features": 20,
-   "boosting_rounds": 352,
+   "boosting_rounds": 263,
    "overall": {
-    "auc": 0.75355602790705,
-    "ks": 0.3804767096789277,
-    "brier": 0.06805538796567977,
+    "auc": 0.7530934506918969,
+    "ks": 0.3848330984424348,
+    "brier": 0.06822511714987807,
     "n": 46127,
     "default_rate": 0.08073362672621241
    },
    "thin_file": {
-    "auc": 0.7293352990980451,
-    "ks": 0.33613775309888383,
-    "brier": 0.08003287505468326,
+    "auc": 0.7290869076330965,
+    "ks": 0.33550956307140056,
+    "brier": 0.08005461071235666,
     "n": 6573,
     "default_rate": 0.09584664536741214
    },
    "with_history": {
-    "auc": 0.75660807763757,
-    "ks": 0.38837654391686205,
-    "brier": 0.06606499451277943,
+    "auc": 0.7562072788945106,
+    "ks": 0.39173856217030034,
+    "brier": 0.06625931694797252,
     "n": 39554,
     "default_rate": 0.07822217727663447
    }
@@ -82,25 +92,25 @@
   "c": {
    "name": "LightGBM, all features",
    "n_features": 40,
-   "boosting_rounds": 357,
+   "boosting_rounds": 424,
    "overall": {
-    "auc": 0.7693642123947365,
-    "ks": 0.4117802271301305,
-    "brier": 0.06709508070798512,
+    "auc": 0.7694168947118404,
+    "ks": 0.41579838895840443,
+    "brier": 0.06709130532666219,
     "n": 46127,
     "default_rate": 0.08073362672621241
    },
    "thin_file": {
-    "auc": 0.7536509539033518,
-    "ks": 0.3768018396993662,
-    "brier": 0.07868909404757206,
+    "auc": 0.7557160752011837,
+    "ks": 0.38426720511526163,
+    "brier": 0.07837420339819323,
     "n": 6573,
     "default_rate": 0.09584664536741214
    },
    "with_history": {
-    "auc": 0.7713851345002324,
-    "ks": 0.4172469072020555,
-    "brier": 0.06516841211110223,
+    "auc": 0.7712295150559486,
+    "ks": 0.4179088859899418,
+    "brier": 0.06521633720651823,
     "n": 39554,
     "default_rate": 0.07822217727663447
    }
@@ -108,25 +118,25 @@
   "d": {
    "name": "LightGBM, all except EXT_SOURCE",
    "n_features": 36,
-   "boosting_rounds": 315,
+   "boosting_rounds": 380,
    "overall": {
-    "auc": 0.7227565229878427,
-    "ks": 0.32967425647512477,
-    "brier": 0.06967286154165485,
+    "auc": 0.7216575846717369,
+    "ks": 0.3240802733872188,
+    "brier": 0.06974291123275285,
     "n": 46127,
     "default_rate": 0.08073362672621241
    },
    "thin_file": {
-    "auc": 0.708104773122441,
-    "ks": 0.3228840652868922,
-    "brier": 0.08156572734855409,
+    "auc": 0.7093656936665518,
+    "ks": 0.3194065847776095,
+    "brier": 0.0813751973863055,
     "n": 6573,
     "default_rate": 0.09584664536741214
    },
    "with_history": {
-    "auc": 0.7244615327881436,
-    "ks": 0.3313152595524897,
-    "brier": 0.06769653027430518,
+    "auc": 0.7229309661330248,
+    "ks": 0.32584874871506475,
+    "brier": 0.06780988254065341,
     "n": 39554,
     "default_rate": 0.07822217727663447
    }
@@ -134,25 +144,25 @@
   "e": {
    "name": "LightGBM, application + bureau",
    "n_features": 32,
-   "boosting_rounds": 362,
+   "boosting_rounds": 539,
    "overall": {
-    "auc": 0.7601744695981805,
-    "ks": 0.39726521969279827,
-    "brier": 0.06766181985668014,
+    "auc": 0.7608167581722438,
+    "ks": 0.39941565120904116,
+    "brier": 0.0676697766964801,
     "n": 46127,
     "default_rate": 0.08073362672621241
    },
    "thin_file": {
-    "auc": 0.7303245915562927,
-    "ks": 0.3405406921307982,
-    "brier": 0.08012294809113576,
+    "auc": 0.7292888258562161,
+    "ks": 0.33566100173874025,
+    "brier": 0.08023462458058374,
     "n": 6573,
     "default_rate": 0.09584664536741214
    },
    "with_history": {
-    "auc": 0.7642483053392672,
-    "ks": 0.4064913386764892,
-    "brier": 0.06559105594190347,
+    "auc": 0.7651557382309859,
+    "ks": 0.4088691115924829,
+    "brier": 0.06558177686985793,
     "n": 39554,
     "default_rate": 0.07822217727663447
    }
@@ -160,25 +170,25 @@
   "c_calibrated": {
    "name": "Model c, calibrated",
    "n_features": 40,
-   "boosting_rounds": 357,
+   "boosting_rounds": 424,
    "overall": {
-    "auc": 0.7690169327641911,
-    "ks": 0.409210806857519,
-    "brier": 0.06705638761701857,
+    "auc": 0.769121869936396,
+    "ks": 0.41513214984662156,
+    "brier": 0.06707808027643215,
     "n": 46127,
     "default_rate": 0.08073362672621241
    },
    "thin_file": {
-    "auc": 0.7537861002272914,
-    "ks": 0.3700936676201694,
-    "brier": 0.07863854465588288,
+    "auc": 0.7556637260322268,
+    "ks": 0.37969600089741434,
+    "brier": 0.07837381678226554,
     "n": 6573,
     "default_rate": 0.09584664536741214
    },
    "with_history": {
-    "auc": 0.7709276948890869,
-    "ks": 0.41303336558894627,
-    "brier": 0.06513168927509475,
+    "auc": 0.7708379799027084,
+    "ks": 0.4175700956782561,
+    "brier": 0.06520097869244969,
     "n": 39554,
     "default_rate": 0.07822217727663447
    }
@@ -186,199 +196,194 @@
  },
  "repayment_history_auc_gain": {
   "overall": {
-   "gain": 0.009189742796556044,
-   "low": 0.006433035363660952,
-   "high": 0.011903928437648769,
+   "gain": 0.00860013653959657,
+   "low": 0.00585529221359968,
+   "high": 0.011258580739250165,
    "rounds": 1000
   },
   "thin_file": {
-   "gain": 0.023326362347059093,
-   "low": 0.01371723797410957,
-   "high": 0.0329203220927567,
+   "gain": 0.02642724934496754,
+   "low": 0.017380704578084383,
+   "high": 0.034939713152672205,
    "rounds": 1000
   },
   "with_history": {
-   "gain": 0.007136829160965141,
-   "low": 0.004279321022174165,
-   "high": 0.010085210438381181,
+   "gain": 0.0060737768249626845,
+   "low": 0.0030598813470407603,
+   "high": 0.00890284117177736,
    "rounds": 1000
   }
  },
  "calibration_by_segment": {
   "overall": {
    "n": 46127,
-   "predicted_raw": 0.08046046088618779,
-   "predicted": 0.08033534990240188,
+   "predicted_raw": 0.0805823328751373,
+   "predicted": 0.08054185796377827,
    "actual": 0.08073362672621241
   },
   "thin_file": {
    "n": 6573,
-   "predicted_raw": 0.1022166191898479,
-   "predicted": 0.10259221815190679,
+   "predicted_raw": 0.10265999997801223,
+   "predicted": 0.10326152884403932,
    "actual": 0.09584664536741214
   },
   "with_history": {
    "n": 39554,
-   "predicted_raw": 0.0768450685483722,
-   "predicted": 0.07663675064558853,
+   "predicted_raw": 0.07691351288557374,
+   "predicted": 0.07676635114535395,
    "actual": 0.07822217727663447
   }
  },
  "calibration_bins": {
   "overall": [
    {
-    "predicted": 0.008366053427894139,
-    "observed": 0.01085061034683201,
-    "n": 5161
+    "predicted": 0.010807001733500065,
+    "observed": 0.014117342313171868,
+    "n": 7721
    },
    {
-    "predicted": 0.018214546913974346,
-    "observed": 0.020293398533007333,
-    "n": 4090
+    "predicted": 0.01877728710432649,
+    "observed": 0.021798365122615803,
+    "n": 1835
    },
    {
-    "predicted": 0.02811939340379102,
-    "observed": 0.029646386474580306,
-    "n": 8399
+    "predicted": 0.024013560687819898,
+    "observed": 0.02769593400117855,
+    "n": 5091
    },
    {
-    "predicted": 0.0414257549602485,
-    "observed": 0.04158145875937287,
-    "n": 1467
+    "predicted": 0.036138964296867755,
+    "observed": 0.03688430698739977,
+    "n": 4365
    },
    {
-    "predicted": 0.047421990341442996,
-    "observed": 0.04630558341691742,
-    "n": 5982
+    "predicted": 0.05183114468518465,
+    "observed": 0.04837993786063027,
+    "n": 9012
    },
    {
-    "predicted": 0.0605139691945859,
-    "observed": 0.06011220945765429,
-    "n": 3743
+    "predicted": 0.07194093523236976,
+    "observed": 0.07151539708265803,
+    "n": 4936
    },
    {
-    "predicted": 0.07806468757748884,
-    "observed": 0.07584878401155791,
-    "n": 4153
+    "predicted": 0.12208729820776439,
+    "observed": 0.1211324570273003,
+    "n": 4945
    },
    {
-    "predicted": 0.11626968053874118,
-    "observed": 0.12056596253487445,
-    "n": 5018
+    "predicted": 0.16543932281469143,
+    "observed": 0.1678832116788321,
+    "n": 3973
    },
    {
-    "predicted": 0.1703863731889903,
-    "observed": 0.17107989868754317,
-    "n": 4343
-   },
-   {
-    "predicted": 0.30050213801991604,
-    "observed": 0.294351630867144,
-    "n": 3771
+    "predicted": 0.29043130902962194,
+    "observed": 0.28665568369028005,
+    "n": 4249
    }
   ],
   "thin_file": [
    {
-    "predicted": 0.016875505127731272,
-    "observed": 0.013819095477386936,
-    "n": 796
+    "predicted": 0.016878307836697977,
+    "observed": 0.014527845036319613,
+    "n": 826
    },
    {
-    "predicted": 0.030219840055691588,
-    "observed": 0.021374045801526718,
-    "n": 655
+    "predicted": 0.03075111958155221,
+    "observed": 0.02626641651031895,
+    "n": 533
    },
    {
-    "predicted": 0.04314513338323202,
-    "observed": 0.03851444291609354,
-    "n": 727
+    "predicted": 0.04279571842207297,
+    "observed": 0.030223390275952694,
+    "n": 761
    },
    {
-    "predicted": 0.05292636142437581,
-    "observed": 0.04793028322440087,
-    "n": 459
+    "predicted": 0.056639877535399924,
+    "observed": 0.050716648291069456,
+    "n": 907
    },
    {
-    "predicted": 0.06431825687855959,
-    "observed": 0.0506155950752394,
-    "n": 731
+    "predicted": 0.07117078230958866,
+    "observed": 0.07032348804500703,
+    "n": 711
    },
    {
-    "predicted": 0.08031730008944868,
-    "observed": 0.10291595197255575,
-    "n": 583
+    "predicted": 0.08911227116849313,
+    "observed": 0.08502024291497975,
+    "n": 247
    },
    {
-    "predicted": 0.11314902789041471,
-    "observed": 0.10113960113960115,
-    "n": 702
+    "predicted": 0.12091938770655644,
+    "observed": 0.10696920583468396,
+    "n": 617
    },
    {
-    "predicted": 0.13624142702957898,
-    "observed": 0.12103746397694524,
-    "n": 694
+    "predicted": 0.1409878581051601,
+    "observed": 0.12777777777777777,
+    "n": 720
    },
    {
-    "predicted": 0.2005318733178535,
-    "observed": 0.18446601941747573,
-    "n": 721
+    "predicted": 0.1887198846159099,
+    "observed": 0.17963224893917965,
+    "n": 707
    },
    {
-    "predicted": 0.342662891882745,
-    "observed": 0.33663366336633666,
-    "n": 505
+    "predicted": 0.33512804000577395,
+    "observed": 0.3290441176470588,
+    "n": 544
    }
   ],
   "with_history": [
    {
-    "predicted": 0.008312416060559795,
-    "observed": 0.011009174311926606,
-    "n": 4905
+    "predicted": 0.01072669664622456,
+    "observed": 0.014094143404488233,
+    "n": 7308
    },
    {
-    "predicted": 0.018074234064617337,
-    "observed": 0.02040253653156879,
-    "n": 3627
+    "predicted": 0.018777717144678265,
+    "observed": 0.02304964539007092,
+    "n": 1692
    },
    {
-    "predicted": 0.024498962912091544,
-    "observed": 0.026246719160104987,
-    "n": 3429
+    "predicted": 0.024012033274828946,
+    "observed": 0.029124103455770486,
+    "n": 4601
    },
    {
-    "predicted": 0.03074280201624131,
-    "observed": 0.03421425200566305,
-    "n": 4238
+    "predicted": 0.03457921337043245,
+    "observed": 0.03862478777589134,
+    "n": 2356
    },
    {
-    "predicted": 0.043040993100342595,
-    "observed": 0.041339985744832504,
-    "n": 4209
+    "predicted": 0.0428405856680798,
+    "observed": 0.040914036996735584,
+    "n": 4595
    },
    {
-    "predicted": 0.05725102578159291,
-    "observed": 0.06022036474164134,
-    "n": 5264
+    "predicted": 0.056639877535399924,
+    "observed": 0.05331833520809899,
+    "n": 4445
    },
    {
-    "predicted": 0.07803264522135878,
-    "observed": 0.0711743772241993,
-    "n": 3372
+    "predicted": 0.07088977591853199,
+    "observed": 0.07172495554238292,
+    "n": 3374
    },
    {
-    "predicted": 0.11156798915543166,
-    "observed": 0.11555232558139535,
-    "n": 2752
+    "predicted": 0.11173391343142731,
+    "observed": 0.1090440755580996,
+    "n": 3494
    },
    {
-    "predicted": 0.14845249959820955,
-    "observed": 0.16153055983564457,
-    "n": 3894
+    "predicted": 0.15078015848658907,
+    "observed": 0.1600415692387633,
+    "n": 3849
    },
    {
-    "predicted": 0.27947807701463717,
-    "observed": 0.27251552795031053,
-    "n": 3864
+    "predicted": 0.2801447110996365,
+    "observed": 0.27682291666666664,
+    "n": 3840
    }
   ]
  },
@@ -386,77 +391,77 @@
   {
    "feature": "EXT_SOURCE_2",
    "source": "application",
-   "mean_abs_shap": 0.3273653264667655
+   "mean_abs_shap": 0.34379814143580656
   },
   {
    "feature": "EXT_SOURCE_3",
    "source": "application",
-   "mean_abs_shap": 0.2942290898942835
+   "mean_abs_shap": 0.3200145415276276
   },
   {
    "feature": "EXT_SOURCE_1",
    "source": "application",
-   "mean_abs_shap": 0.19512236567159935
+   "mean_abs_shap": 0.20670012875416094
   },
   {
    "feature": "credit_to_goods",
    "source": "application",
-   "mean_abs_shap": 0.1379371034617252
+   "mean_abs_shap": 0.14401669402648093
   },
   {
    "feature": "employment_years",
    "source": "application",
-   "mean_abs_shap": 0.13666174307280263
+   "mean_abs_shap": 0.14184862042324095
   },
   {
    "feature": "bureau_debt_to_credit",
    "source": "bureau",
-   "mean_abs_shap": 0.13285076408616245
-  },
-  {
-   "feature": "inst_late_share_12m",
-   "source": "installments",
-   "mean_abs_shap": 0.10409828985645181
+   "mean_abs_shap": 0.13943308436608595
   },
   {
    "feature": "NAME_EDUCATION_TYPE",
    "source": "application",
-   "mean_abs_shap": 0.09872133456917737
+   "mean_abs_shap": 0.10750098472760246
+  },
+  {
+   "feature": "inst_late_share_12m",
+   "source": "installments",
+   "mean_abs_shap": 0.10086082944008211
   },
   {
    "feature": "annuity_to_income",
    "source": "application",
-   "mean_abs_shap": 0.08508327208727894
+   "mean_abs_shap": 0.09865139349826602
   },
   {
    "feature": "age_years",
    "source": "application",
-   "mean_abs_shap": 0.0758151663512876
+   "mean_abs_shap": 0.0824812610355118
   },
   {
    "feature": "AMT_CREDIT",
    "source": "application",
-   "mean_abs_shap": 0.0680663574957866
+   "mean_abs_shap": 0.07539814727654404
   },
   {
    "feature": "owns_car",
    "source": "application",
-   "mean_abs_shap": 0.05586757389747043
+   "mean_abs_shap": 0.05881950186471352
+  },
+  {
+   "feature": "inst_days_late_mean",
+   "source": "installments",
+   "mean_abs_shap": 0.05550763124553474
   },
   {
    "feature": "bureau_ever_overdue_share",
    "source": "bureau",
-   "mean_abs_shap": 0.051224683955236605
-  },
-  {
-   "feature": "bureau_active_count",
-   "source": "bureau",
-   "mean_abs_shap": 0.05000576826930302
+   "mean_abs_shap": 0.05028167105704336
   },
   {
    "feature": "bureau_days_since_last_credit",
    "source": "bureau",
-   "mean_abs_shap": 0.0499556239049126
+   "mean_abs_shap": 0.04996462788938137
   }
  ],
  "fairness": {
@@ -466,17 +471,17 @@
     "group": "F",
     "n": 30429,
     "default_rate": 0.06960465345558513,
-    "mean_pd": 0.07460316300899392,
-    "approval_rate": 0.7570409806434651,
-    "approval_rate_good_borrowers": 0.7851718413337572
+    "mean_pd": 0.07479743614455367,
+    "approval_rate": 0.7439284892701041,
+    "approval_rate_good_borrowers": 0.7725972236939705
    },
    {
     "group": "M",
     "n": 15698,
     "default_rate": 0.10230602624538157,
-    "mean_pd": 0.09144661980809121,
-    "approval_rate": 0.6723149445789273,
-    "approval_rate_good_borrowers": 0.7119642350269657
+    "mean_pd": 0.0916768440471765,
+    "approval_rate": 0.6609759204994267,
+    "approval_rate_good_borrowers": 0.7017456713028669
    }
   ],
   "age_band": [
@@ -484,41 +489,41 @@
     "group": "under 30",
     "n": 6720,
     "default_rate": 0.10952380952380952,
-    "mean_pd": 0.11348926671929017,
-    "approval_rate": 0.559970238095238,
-    "approval_rate_good_borrowers": 0.6016042780748663
+    "mean_pd": 0.11334085581721746,
+    "approval_rate": 0.5470238095238096,
+    "approval_rate_good_borrowers": 0.5905748663101604
    },
    {
     "group": "30-39",
     "n": 12481,
     "default_rate": 0.09766845605320086,
-    "mean_pd": 0.09644383966380364,
-    "approval_rate": 0.6535534011697781,
-    "approval_rate_good_borrowers": 0.693571301722607
+    "mean_pd": 0.09635996665653525,
+    "approval_rate": 0.6428972037496995,
+    "approval_rate_good_borrowers": 0.6827384123601492
    },
    {
     "group": "40-49",
     "n": 11357,
     "default_rate": 0.07484370872589592,
-    "mean_pd": 0.0756295082388799,
-    "approval_rate": 0.7510786299198732,
-    "approval_rate_good_borrowers": 0.7818597125725707
+    "mean_pd": 0.0762803474481596,
+    "approval_rate": 0.7370784538170292,
+    "approval_rate_good_borrowers": 0.7684400875606738
    },
    {
     "group": "50-59",
     "n": 10171,
     "default_rate": 0.06459541834627863,
-    "mean_pd": 0.06073660149680364,
-    "approval_rate": 0.8210598761183757,
-    "approval_rate_good_borrowers": 0.8421273912129493
+    "mean_pd": 0.060765615200622645,
+    "approval_rate": 0.8084750761970307,
+    "approval_rate_good_borrowers": 0.8310910237544671
    },
    {
     "group": "60+",
     "n": 5398,
     "default_rate": 0.04853649499814746,
-    "mean_pd": 0.04864560038117448,
-    "approval_rate": 0.8871804371989626,
-    "approval_rate_good_borrowers": 0.9003115264797508
+    "mean_pd": 0.049364951683772064,
+    "approval_rate": 0.8742126713597629,
+    "approval_rate_good_borrowers": 0.8874610591900312
    }
   ]
  }

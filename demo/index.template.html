@@ -228,7 +228,7 @@ pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,Menlo,monospac
   <div class="wrap" style="max-width:720px"><table><caption id="t5c"></caption>
     <thead><tr><th>Applicants</th><th>AUC gain</th><th>95% interval</th></tr></thead><tbody id="gain"></tbody></table></div>
   <div class="pair">
-    <figure><figcaption id="f2c"></figcaption><svg id="calchart" height="330" role="img" aria-label="Actual default rate against predicted default rate for ten groups of applicants"></svg></figure>
+    <figure><figcaption id="f2c"></figcaption><svg id="calchart" height="330" role="img" aria-label="Actual default rate against predicted default rate for groups of applicants from lowest to highest risk"></svg></figure>
     <div class="wrap"><table><caption id="t6c"></caption>
       <thead><tr><th>Risk group</th><th>Predicted (%)</th><th>Actual (%)</th></tr></thead><tbody id="cal"></tbody></table></div>
   </div>
@@ -339,7 +339,7 @@ $('defs').innerHTML=[
 /* ---------- cutoff analysis ---------- */
 const sw=REAL.sweep,slider=$('cutoff');slider.max=sw.length-1;
 const chosen=sw.reduce((a,b)=>Math.abs(b.cutoff-C.best)<Math.abs(a.cutoff-C.best)?b:a);slider.value=sw.indexOf(chosen);
-$('sim-lede').textContent=`A lower cutoff reduces losses but declines more good borrowers. A higher cutoff approves more applicants but increases losses. A loan breaks even at a default risk of ${pct(A.break_even_pd)}, assuming an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss on default. The ${pct(C.best)} cutoff was chosen on validation data, so it is close to the test peak but not exactly on it.`;
+$('sim-lede').textContent=`A lower cutoff reduces losses but declines more good borrowers. A higher cutoff approves more applicants but increases losses. A loan breaks even at a default risk of ${pct(A.break_even_pd)}, assuming an ${pct(A.margin,0)} net margin and a ${pct(A.lgd,0)} loss on default. The ${pct(C.best)} cutoff was chosen on validation data, not on the test results shown here.`;
 cap('f1c','Figure 1',`Profit is nearly flat for cutoffs from ${pct(n0)} to ${pct(n1)}, and stays above the traditional rule for all cutoffs from ${pct(sw.find((s,i)=>sw.slice(i).every(q=>q.profit>rule.overall.profit)).cutoff)} upwards. Profit in million currency units, test set.`);
 const svg=$('chart');
 function draw(){
@@ -347,7 +347,7 @@ function draw(){
  const y1=Math.max(...sw.map(s=>s.profit))*1.05,X=v=>l+v/.4*(W-l-r),Y=v=>t+(1-v/y1)*(H-t-b);
  const path=sw.map((s,k)=>(k?'L':'M')+X(s.cutoff).toFixed(1)+' '+Y(s.profit).toFixed(1)).join('');
  const yt=[0,.25,.5,.75,1].map(v=>v*1e9).filter(v=>v<=y1),xt=W<500?[0,.1,.2,.3,.4]:[0,.05,.1,.15,.2,.25,.3,.35,.4];
- const rb=rule.overall.profit,[b0,b1]=C.inclusive,at=sw.find(s=>s.cutoff>=.3);
+ const rb=rule.overall.profit,[b0,b1]=C.inclusive;
  svg.innerHTML=`<rect x="${X(b0)}" y="${t}" width="${X(b1)-X(b0)}" height="${H-t-b}" fill="var(--rec)" opacity=".2"/>
  ${yt.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--grey)'}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${mil(v)}</text>`).join('')}
  ${xt.map(v=>`<text x="${X(v)}" y="${H-b+18}" text-anchor="${v===.4?'end':'middle'}">${Math.round(v*100)}%</text>`).join('')}
@@ -358,7 +358,7 @@ function draw(){
  <line x1="${X(C.best)}" x2="${X(C.best)}" y1="${t}" y2="${H-b}" stroke="var(--grey)"/>
  <text x="${X(C.best)}" y="${t-10}" text-anchor="middle">Chosen on validation, ${pct(C.best)}</text>
  <path d="${path}" fill="none" stroke="var(--model)" stroke-width="2.25" stroke-linejoin="round"/>
- <text x="${X(.385)}" y="${Y(at.profit)+20}" text-anchor="end" style="fill:var(--ink)">Model policy</text>
+ <text x="${X(.385)}" y="${Y(Math.max(...sw.filter(x=>x.cutoff>=.25).map(x=>x.profit)))-10}" text-anchor="end" style="fill:var(--ink)">Model policy</text>
  <circle cx="${X(c.cutoff)}" cy="${Y(c.profit)}" r="6" fill="var(--model)" stroke="var(--ink)" stroke-width="2"/>`;
 }
 function upd(){
